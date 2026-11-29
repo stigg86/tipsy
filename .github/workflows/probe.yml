@@ -1,0 +1,16 @@
+name: Fetch brand font (manual)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  font:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p assets
+          curl -sSLf -o assets/BricolageGrotesque.ttf "https://github.com/google/fonts/raw/main/ofl/bricolagegrotesque/BricolageGrotesque%5Bopsz,wdth,wght%5D.ttf"
+          curl -sSLf -o assets/OFL-BricolageGrotesque.txt "https://github.com/google/fonts/raw/main/ofl/bricolagegrotesque/OFL.txt"
+          ls -la assets
+          git config user.name "tipsy-bot"; git config user.email "tipsy-bot@users.noreply.github.com"
+          git add assets && git commit -m "Add brand font (Bricolage Grotesque, SIL Open Font Licence)" && git pull --rebase && git push
