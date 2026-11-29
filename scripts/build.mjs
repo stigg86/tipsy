@@ -399,7 +399,9 @@ async function loadBet365() {
   const MAP = { 101: { 101: "1", 102: "X", 103: "2" }, 104: { 104: "BY", 105: "BN" }, 1010: { 1010: "O25", 1011: "U25" }, 1012: { 1012: "O35", 1013: "U35" },
     // corners over/under 8.5 / 9.5 / 10.5 and bookings (cards) over/under 2.5 / 3.5 / 4.5
     10799: { 10799: "CO8.5", 10800: "CU8.5" }, 10803: { 10803: "CO9.5", 10804: "CU9.5" }, 10807: { 10807: "CO10.5", 10808: "CU10.5" },
-    10922: { 10922: "KO2.5", 10923: "KU2.5" }, 10926: { 10926: "KO3.5", 10927: "KU3.5" }, 10930: { 10930: "KO4.5", 10931: "KU4.5" } };
+    10922: { 10922: "KO2.5", 10923: "KU2.5" }, 10926: { 10926: "KO3.5", 10927: "KU3.5" }, 10930: { 10930: "KO4.5", 10931: "KU4.5" },
+    // double chance: home or draw, draw or away, home or away
+    101902: { 101902: "1X", 101904: "X2", 101903: "12" } };
   const events = [];
   for (const f of list) {
     const mk = f.bookmakerOdds?.bet365?.markets; const h = teams.names[f.participant1Id], a = teams.names[f.participant2Id];
@@ -411,7 +413,8 @@ async function loadBet365() {
       const m = mk[mid]; if (!m || m.marketActive === false) continue;
       const got = Object.entries(outs).map(([oid, key]) => [key, m.outcomes?.[oid]?.players?.["0"]?.price]);
       if (!got.every(([, pr]) => pr > 1)) continue;
-      const over = got.reduce((t, [, pr]) => t + 1 / pr, 0);
+      // each outcome of a double chance covers two results, so its prices add up to about 2, not 1
+      const over = got.reduce((t, [, pr]) => t + 1 / pr, 0) / (mid === "101902" ? 2 : 1);
       if (over < 1 || over > 1.15) continue;
       for (const [key, pr] of got) p[key] = pr;
     }
