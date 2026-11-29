@@ -267,6 +267,9 @@ section[data-sec]>h2:first-child{margin-top:10px}
 .rbd .betlist{padding:0 0 6px}.wkhead{display:grid;grid-template-columns:1fr auto 48px;gap:10px;padding:10px 0 4px;font-size:13px;font-weight:600;color:var(--ink);border-top:1px solid var(--line)}.wkhead b{text-align:right}
 .upset{font-size:12px;color:var(--bad);margin:-4px 0 4px 32px}
 .recbreak small{display:block;margin-top:6px;font-size:12px}
+.tiph{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tiph .xbtn{margin-left:auto}
+.xbtn{display:inline-block;font:600 13px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.recbreak .xbtn{margin-top:10px}
 .howbox{margin:24px 0 8px;border-top:1px solid var(--line);padding-top:12px}.howbox>summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--mute)}
 .profh{font-size:15px;margin:14px 0 6px}
 .accrows .wrow b{white-space:nowrap}
@@ -324,7 +327,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
   <p class="upd">Updated <span id="updated">…</span> · <a href="#how" id="howlink">how it works</a></p>
 
   <section data-sec="tips">
-  <h2>Top tips · <span id="lgname"></span></h2>
+  <h2 class="tiph">Top tips · <span id="lgname"></span><a class="xbtn" id="xTips" target="_blank" rel="noopener" hidden>Post on 𝕏</a></h2>
   <div class="tabs" id="tabs">
     <button class="tab on" data-m="result">Match result</button>
     <button class="tab" data-m="goals">Goals 2.5</button>
@@ -563,7 +566,18 @@ function pickFor(m){
     return {m,p:b.p,what:b.label,sub:sub+` · exp ${(r.lh+r.la).toFixed(1)} goals`,key:b.key}}
   if(mode==="cards"){if(!r.kMu)return null;const x=market(m,"KO3.5"),y=market(m,"KU3.5"),b=x.p>=y.p?x:y;return {m,p:b.p,what:b.label,sub:sub+` · exp ${r.kMu.toFixed(1)}`,key:b.key}}
 }
+// ready-made posts for X: opens the X app/website with the text filled in (free, no API needed)
+const xIntent=t=>"https://x.com/intent/post?text="+encodeURIComponent(t);
+const X_FOOT="\n\nEvery tip saved before kick-off, free 👇\ntipsy-tips.com\n18+ | BeGambleAware.org";
+function fitTweet(head,lines,foot=X_FOOT){let out=[];for(const l of lines){const t=head+out.concat(l).join("\n")+foot;if([...t].length+12>270)break; /* X counts links as 23 characters and emoji as 2 */out.push(l);}return head+out.join("\n")+foot;}
+function tipsTweet(){
+  const now=Date.now(),soon=now+48*3600e3;
+  const list=LG.flatMap(L=>(L.matches||[]).filter(m=>m._r&&new Date(m.date).getTime()<soon)).map(m=>pickFor(m)).filter(x=>x&&x.p>=.6).sort((a,b)=>b.p-a.p).slice(0,5);
+  if(!list.length)return null;
+  return fitTweet("Tipsy's strongest tips ⚽\n\n",list.map(x=>`✅ ${x.what} (${pc(x.p)}) · ${x.m.h} v ${x.m.a}`));
+}
 function renderPicks(){
+  const xt=tipsTweet(),xb=document.getElementById("xTips");if(xb){xb.hidden=!xt||mode!=="result";if(xt)xb.href=xIntent(xt);}
   const list=inView().map(pickFor).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,cur<0?8:5);
   document.getElementById("picks").innerHTML=list.length?list.map((x,i)=>{const g=grade(x.p);return `
     <div class="pick" data-go="${x.m.id}"><span class="rank">${i+1}</span>
@@ -974,7 +988,7 @@ document.addEventListener("click",e=>{
   const sb=t.closest(".sectabs [data-sec]");
   if(sb)track("tab/"+sb.dataset.sec,"Tab: "+sb.textContent.trim());
   if(sb){showSec(sb.dataset.sec);return;}
-  if(t.closest("#record .recbreak"))return; // league rows open on their own
+  if(t.closest("#record .recbreak"))return; // league rows and the post button work on their own
   if(t.closest("#record")){document.getElementById("record").classList.toggle("open");return;}
   if(t.closest("#howlink")){e.preventDefault();const hb=document.querySelector(".howbox");hb.open=true;hb.scrollIntoView({behavior:"smooth"});return;}
   const lg=t.closest(".lgtab");
@@ -1075,6 +1089,17 @@ function weekGroups(bets){
       bs.map(b=>betRowHTML(b)+(!b.won&&b.p>=.7?'<div class="upset">Upset: Tipsy had this at '+pc(b.p)+'</div>':"")).join("");}).join("");
 }
 
+function weekTweet(g){
+  const TUE=Date.UTC(2026,0,6),wk=e=>Math.floor((new Date(e.date)-TUE)/(7*864e5)),last=Math.max(...g.map(wk));
+  const w=g.filter(e=>wk(e)===last);if(w.length<3)return null;
+  const won=e=>TM.settle(e.tip.key,e.res.hg,e.res.ag),n=w.filter(won).length,by={};
+  for(const e of w){const b=by[e.lg]??=[0,0];b[1]++;if(won(e))b[0]++;}
+  const up=w.filter(e=>!won(e)&&e.tip.p>=.7).sort((a,b)=>b.tip.p-a.tip.p)[0];
+  const lines=Object.entries(by).sort((a,b)=>b[1][1]-a[1][1]).map(([l,[x,y]])=>`${l}: ${x}/${y}`);
+  if(up)lines.push(`Ouch: ${up.h} ${up.res.hg}–${up.res.ag} ${up.a} (we had ${keyLabel(up,up.tip.key)} at ${pc(up.tip.p)})`);
+  return fitTweet(`Tipsy this week ⚽ ${n} of ${w.length} right (${Math.round(n/w.length*100)}%)\n\n`,lines,"\n\nWins and losses all on the site 👇\ntipsy-tips.com\n18+ | BeGambleAware.org");
+}
+
 function renderRecord(h){
   const el=document.getElementById("record");if(!el)return;
   const all=(h&&h.entries)||[],g=all.filter(e=>e.res&&e.tip);
@@ -1092,7 +1117,8 @@ function renderRecord(h){
     <span class="txt"><b>Tipsy's football tips are right</b><small>${wins} of ${g.length} matches · tap for each league</small></span><span class="chev">›</span>
     <div class="recbreak">${order.map(n=>`<details class="rbd"><summary class="rb"><span>${esc(n)} <span class="chev">›</span></span><span class="mute">${by[n].w} of ${by[n].n}</span><b>${Math.round(by[n].w/by[n].n*100)}%</b></summary>
       <div class="betlist">${weekGroups(by[n].bets)}</div></details>`).join("")}
-      <small class="mute">All football, using Tipsy's main tip for each match. Other sports aren't included.</small></div>`;
+      <small class="mute">All football, using Tipsy's main tip for each match. Other sports aren't included.</small>
+      ${weekTweet(g)?`<a class="xbtn" target="_blank" rel="noopener" href="${xIntent(weekTweet(g))}">Post this week's results on 𝕏</a>`:""}</div>`;
 }
 // results by sport: football from Tipsy's own tips, other sports from the Best tab's picks (Pinnacle price, £5 each)
 function sportTable(h,hos){
