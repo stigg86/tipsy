@@ -578,7 +578,10 @@ function tipsTweet(){
 }
 function renderPicks(){
   const xt=tipsTweet(),xb=document.getElementById("xTips");if(xb){xb.hidden=!xt||mode!=="result";if(xt)xb.href=xIntent(xt);}
-  const list=inView().map(pickFor).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,cur<0?8:5);
+  const n=cur<0?8:5,all=inView().map(pickFor).filter(Boolean),first=Math.min(...all.map(x=>new Date(x.m.date).getTime()));
+  /* soonest games first: best tips from the next 2 days, widening only if there aren't enough */
+  let list=[];for(const d of [2,4,7,14,1e4]){list=all.filter(x=>new Date(x.m.date).getTime()<first+d*864e5);if(list.length>=n)break;}
+  list=list.sort((a,b)=>b.p-a.p).slice(0,n);
   document.getElementById("picks").innerHTML=list.length?list.map((x,i)=>{const g=grade(x.p);return `
     <div class="pick" data-go="${x.m.id}"><span class="rank">${i+1}</span>
       <div class="what"><b>${esc(x.what)}</b><small>${esc(x.sub)}</small><small class="oline">${oddsTxt(x.m,x.key,x.p)} ${betLink(x.m,x.key,bestBook(x.m,x.key))}</small></div>
