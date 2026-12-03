@@ -103,6 +103,16 @@ footer{font-size:11.5px;color:var(--mute);margin-top:22px;text-align:center}
 .accsum .stat b{font-size:20px}
 .accnote{font-size:12px;color:var(--mute);margin-top:8px}
 
+.stakebox{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;margin-top:10px;background:var(--panel2);border-radius:9px;padding:9px 10px}
+.stakebox label{font-size:13px;font-weight:600}
+.stakein{display:flex;align-items:center;gap:4px;font:600 16px "Space Grotesk";justify-self:end}
+.stakein input{width:86px;font:600 16px "Space Grotesk";padding:6px 8px;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:inherit;text-align:right}
+.stakeout{grid-column:1/-1;font-size:15px}
+.stakeout b{font-family:"Space Grotesk";font-size:20px}
+.stsrc{display:block;font-size:11.5px;margin-top:2px}
+.stakein input::-webkit-inner-spin-button,.stakein input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stakein input{-moz-appearance:textfield;border-color:var(--line)}
+
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
 header.pitch{position:relative;overflow:hidden;padding:0;border:0;margin-bottom:18px;
@@ -821,6 +831,28 @@ function whereToBet(){
   return `<details class="where" id="whereBox" ${whereOpen||accaBook?"open":""}><summary>${accaBook?`🏦 <b>${esc(accaBook)}</b> ${fmt(rows.find(r=>r.b===accaBook)?.p||0)}`:sumTxt}<small class="mute"> · compare bookies</small></summary>${head}${list}<div class="accnote">${note} Prices change, so check on the bookie's site.</div></details>`;
 }
 
+// stake box: type your bet amount, see what the acca would pay back
+let STAKE_IN=10;try{const v=parseFloat(localStorage.getItem("tipsyStake"));if(v>0)STAKE_IN=v;}catch(e){}
+function accaPrice(comb,mixed){
+  if(accaBook){let p=1;for(const l of legs){const m=MATCH[l.mid],v=m&&priceAt(m,l.key,accaBook);if(!v){p=0;break;}p*=v;}if(p)return {p,src:`at ${accaBook}'s price`};}
+  const L=legs.map(l=>{const m=MATCH[l.mid];return m&&{m,x:market(m,l.key)}}).filter(Boolean);
+  if(L.length===legs.length&&L.every(({x})=>x.o&&x.o.all)){
+    const books=new Set();L.forEach(({x})=>x.o.all.forEach(r=>books.add(r[0])));let best=null;
+    for(const b of books){let p=1,ok=true;for(const {m,x} of L){const v=priceAt(m,x.key,b);if(!v){ok=false;break;}p*=v;}if(ok&&(!best||p>best.p))best={p,b};}
+    if(best)return {p:best.p,src:`at ${best.b}'s price`};
+  }
+  if(mixed)return {p:mixed,src:"using the best price for each leg (they're at different bookies)"};
+  return comb>0?{p:1/comb,src:"at Tipsy's fair odds (no bookie prices every leg in our data)"}:null;
+}
+const gbp=v=>"£"+(v>=1e5?Math.round(v).toLocaleString():v.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2}));
+function stakeTxt(ap){const r=STAKE_IN*ap.p;return `Returns <b>${gbp(r)}</b> <small class="mute">(profit ${gbp(r-STAKE_IN)})</small><small class="mute stsrc">${esc(ap.src)}</small>`;}
+let lastAP=null;
+function stakeBox(comb,mixed){
+  lastAP=accaPrice(comb,mixed);if(!lastAP)return"";
+  return `<div class="stakebox"><label for="stakeIn">Your stake</label><span class="stakein">£<input id="stakeIn" type="number" inputmode="decimal" min="0" step="0.5" value="${STAKE_IN}"></span><div id="stakeOut" class="stakeout">${stakeTxt(lastAP)}</div></div>`;
+}
+document.addEventListener("input",e=>{if(e.target.id!=="stakeIn")return;const v=parseFloat(e.target.value);STAKE_IN=v>0?v:0;try{localStorage.setItem("tipsyStake",STAKE_IN)}catch(_){}
+  const o=document.getElementById("stakeOut");if(o&&lastAP)o.innerHTML=stakeTxt(lastAP);});
 function renderAcca(){
   setTimeout(()=>{refreshAccaBtns();const w=document.getElementById("whereBox");if(w)w.addEventListener("toggle",()=>{whereOpen=w.open;if(!w.open)accaBook=null;})},0);
   const el=document.getElementById("acca");
@@ -844,6 +876,7 @@ function renderAcca(){
     ${allPriced?`<div class="accsum"><div class="stat"><small>Best bookie price</small><b>${price>=1000?Math.round(price).toLocaleString():price.toFixed(2)}</b></div>
       <div class="stat"><small>Edge (blend)</small><b style="color:${bcomb*price-1>=0?"var(--home)":"var(--bad)"}">${bcomb*price-1>=0?"+":""}${Math.round((bcomb*price-1)*100)}%</b></div></div>
 `:""}
+    ${stakeBox(comb,allPriced?price:0)}
     ${undoBook&&JSON.stringify(legs)===undoBook.after?`<div class="undo">Removed ${undoBook.n} bet${undoBook.n===1?"":"s"} ${esc(undoBook.book)} doesn't offer. <button class="btn ghost" data-undo>Undo</button></div>`:""}
     ${whereToBet()}
     ${autoNote?`<div class="warn">${esc(autoNote)}</div>`:""}
