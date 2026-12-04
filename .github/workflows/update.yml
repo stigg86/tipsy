@@ -50,6 +50,15 @@ jobs:
           FORCE_ALLSPORTS: ${{ github.event.inputs.force_all == 'true' && '1' || '' }}
         run: node scripts/allsports.mjs
 
+      - name: Tweet today's tips (once a day, 3h before first kick-off)
+        continue-on-error: true
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/tweet.mjs
+
       - name: Commit if changed
         run: |
           git config user.name "tipsy-bot"
