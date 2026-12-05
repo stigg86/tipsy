@@ -33,7 +33,9 @@ const HANDLES = {
   "888sport": "@888sport", "Betfair Sportsbook": "@Betfair", "Betfair": "@Betfair",
   "BoyleSports": "@BoyleSports", "LiveScore Bet": "@livescorebetuk", "Betway": "@betway", "Virgin Bet": "@VirginBet",
 };
-const who = b => HANDLES[b] || String(b).replace(/ \(UK\)$/, "");
+// Automated posts name the bookie in plain text: X's automation rules don't allow unsolicited automated @mentions,
+// and tagging the same brand every day looks like spam. Set TAG_BOOKIES=1 to put the @ handles back.
+const who = b => (process.env.TAG_BOOKIES && HANDLES[b]) || String(b).replace(/ \(UK\)$/, "");
 const FLAG = { PL: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", PD: "🇪🇸", BL1: "🇩🇪", FL1: "🇫🇷", SA: "🇮🇹", CL: "🏆" };
 
 const now = process.env.NOW_ISO ? Date.parse(process.env.NOW_ISO) : Date.now();
