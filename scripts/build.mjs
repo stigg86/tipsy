@@ -692,7 +692,7 @@ async function main() {
   // the site's tip for each extra market (same choice as the Tips tab), saved so they get a record too
   function extraPicks(mk, r, code) {
     const get = k => mk.find(x => x.key === k), pick = (a, b) => { const x = get(a), y = get(b); if (!x || !y) return null; const z = x.p >= y.p ? x : y; return { key: z.key, p: r4(z.p), b: z.o?.b ?? null, k: z.o?.k ?? null }; };
-    const out = { goals: pick("O25", "U25"), btts: pick("BY", "BN") };
+    const out = { goals: pick("O25", "U25"), btts: pick("BY", "BN"), goals15: pick("O15", "U15"), goals35: pick("O35", "U35") };
     // corners & cards are settled from Football-Data.co.uk, which has no Champions League file
     const c = code !== "CL" && r.cMu && pick("CO9.5", "CU9.5"), k = code !== "CL" && r.kMu && pick("KO3.5", "KU3.5");
     if (c) out.corners = { ...c, mu: Math.round(r.cMu * 10) / 10 };

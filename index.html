@@ -1165,15 +1165,15 @@ function weekTweet(g){
 }
 
 // extra bets: value picks and the Tips-tab pick for goals, BTTS, corners and cards, each with its own record
-const XMK=[["value","💰","Value bets"],["goals","⚽","Over/Under 2.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
+const XMK=[["value","💰","Value bets"],["goals15","⚽","Over/Under 1.5 goals"],["goals","⚽","Over/Under 2.5 goals"],["goals35","⚽","Over/Under 3.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
 function extraBets(h){
   const out={};for(const [k] of XMK)out[k]=[];
   const stat=(e,key)=>/^C[OU]/.test(key)&&e.res.c!=null?` · ${e.res.c} corners`:/^K[OU]/.test(key)&&e.res.k!=null?` · ${e.res.k} cards`:"";
   for(const e of ((h&&h.entries)||[]).filter(e=>e.res)){
     const add=(mk,key,b,p)=>{const w=TM.settleRes(key,e.res);if(w==null)return;out[mk].push({won:w,what:keyLabel(e,key),match:scoreLine(e)+stat(e,key),date:e.date,price:b>1?b:null,p:p??null});};
     for(const v of e.value||[])add("value",v.key,v.b,null);
-    for(const mk of ["goals","btts","corners","cards"]){const x=e.x&&e.x[mk];if(x)add(mk,x.key,x.b,x.p);}
-    // older predictions: goals and BTTS % were saved before kick-off but without a price, so the pick is rebuilt from them
+    for(const mk of ["goals15","goals","goals35","btts","corners","cards"]){const x=e.x&&e.x[mk];if(x)add(mk,x.key,x.b,x.p);}
+    // older predictions: goals and BTTS % were saved before kick-off; rebuilt here when no saved pick exists
     if(!e.x&&e.p){if(e.p.O25!=null){const o=e.p.O25>=.5;add("goals",o?"O25":"U25",null,o?e.p.O25:1-e.p.O25);}
       if(e.p.BY!=null){const y=e.p.BY>=.5;add("btts",y?"BY":"BN",null,y?e.p.BY:1-e.p.BY);}}
   }
@@ -1210,7 +1210,7 @@ function renderRecord(h){
     b.bets.push({won,what:keyLabel(e,e.tip.key),match:scoreLine(e),date:e.date,price:e.tip.b>1?e.tip.b:null,p:e.tip.p});}
   const order=LG.map(L=>L.name).filter(n=>by[n]).concat(Object.keys(by).filter(n=>!LG.some(L=>L.name===n)));
   // headline follows the open tab: match results, or the extra markets (value bets are judged on profit, so they're left out of the %)
-  const XB=extraBets(h),xs=["goals","btts","corners","cards"].flatMap(k=>XB[k]),xw=xs.filter(b=>b.won).length;
+  const XB=extraBets(h),xs=["goals15","goals","goals35","btts","corners","cards"].flatMap(k=>XB[k]),xw=xs.filter(b=>b.won).length;
   REC_HEAD={main:{big:Math.round(wins/g.length*100)+"%",b:"Tipsy's football tips are right",s:`${wins} of ${g.length} matches · tap for each league`},
     extra:{big:xs.length?Math.round(xw/xs.length*100)+"%":"–",b:"Tipsy's extra bets are right",s:`${xw} of ${xs.length} goals, BTTS, corners & cards tips · value bets judged on profit`}};
   el.innerHTML=`<span class="big">${REC_HEAD.main.big}</span>
