@@ -85,6 +85,7 @@ const FDUK_ALIAS = { "Nott'm Forest": "Nottingham Forest", "Man City": "Manchest
   "Ath Madrid": "Atletico Madrid", "Sociedad": "Real Sociedad", "Vallecano": "Rayo Vallecano", "Espanol": "Espanyol", "Celta": "Celta Vigo", "Betis": "Real Betis",
   "M'gladbach": "Borussia Monchengladbach", "Ein Frankfurt": "Eintracht Frankfurt", "FC Koln": "Koln", "Paris SG": "Paris Saint-Germain", "Sheffield United": "Sheffield United",
   "La Coruna": "Deportivo La Coruna", "Sp Gijon": "Sporting Gijon", "Bayern Munich": "Bayern Munchen" };
+const GAMESTATS = {}; // "homeId-awayId" → { c: corners, k: cards } for finished league games
 async function loadMatchStats(code, fdTeams, cache) {
   const div = FDUK[code]; if (!div) return {};
   const now = new Date(), y = now.getUTCMonth() >= 6 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
@@ -120,9 +121,11 @@ async function loadMatchStats(code, fdTeams, cache) {
     if (sc >= .5) pairs.push({ t: t.id, name, sc: sc + Math.max(jac(full, t.name), jac(full, t.shortName || "")) });
   }
   pairs.sort((a, b) => b.sc - a.sc);
-  const out = {}, used = new Set();
-  for (const p of pairs) { if (out[p.t] || used.has(p.name)) continue; used.add(p.name);
+  const out = {}, used = new Set(), idOf = {};
+  for (const p of pairs) { if (out[p.t] || used.has(p.name)) continue; used.add(p.name); idOf[p.name] = p.t;
     const x = S[p.name]; out[p.t] = { cn: [shr(x.cf, x.n, avgC), shr(x.ca, x.n, avgC)], cd: [shr(x.kf, x.n, avgK), shr(x.ka, x.n, avgK)] }; }
+  // each finished game's total corners and cards, to settle corners/cards tips (home v away is unique within a league season)
+  for (const g of rows) if (idOf[g.h] && idOf[g.a]) GAMESTATS[`${idOf[g.h]}-${idOf[g.a]}`] = { c: g.hc + g.ac, k: g.hk + g.ak };
   const missing = fdTeams.filter(t => !out[t.id]).map(t => t.shortName || t.name);
   console.log(`  corners/cards: ${L} matches, ${Object.keys(out).length}/${fdTeams.length} teams${missing.length ? " (no match: " + missing.join(", ") + ")" : ""}`);
   return out;
@@ -638,7 +641,7 @@ async function buildLeague(code, cache, prev) {
       inj: { h: injSide(m.homeTeam), a: injSide(m.awayTeam) } };
   });
 
-  const results = {}; for (const m of done) results[m.id] = { hg: m.score.fullTime.home, ag: m.score.fullTime.away };
+  const results = {}; for (const m of done) results[m.id] = { hg: m.score.fullTime.home, ag: m.score.fullTime.away, ...(GAMESTATS[`${m.homeTeam.id}-${m.awayTeam.id}`] || {}) };
   // league table now, plus every fixture still to play (for the season simulation)
   const table = {};
   const row = t => (table[teamName(t)] ??= { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 });
@@ -686,6 +689,16 @@ async function main() {
     console.log(`  Champions League: corners & cards from domestic leagues for ${k}/${Object.keys(CLg.teams || {}).length} teams`);
   }
 
+  // the site's tip for each extra market (same choice as the Tips tab), saved so they get a record too
+  function extraPicks(mk, r, code) {
+    const get = k => mk.find(x => x.key === k), pick = (a, b) => { const x = get(a), y = get(b); if (!x || !y) return null; const z = x.p >= y.p ? x : y; return { key: z.key, p: r4(z.p), b: z.o?.b ?? null, k: z.o?.k ?? null }; };
+    const out = { goals: pick("O25", "U25"), btts: pick("BY", "BN") };
+    // corners & cards are settled from Football-Data.co.uk, which has no Champions League file
+    const c = code !== "CL" && r.cMu && pick("CO9.5", "CU9.5"), k = code !== "CL" && r.kMu && pick("KO3.5", "KU3.5");
+    if (c) out.corners = { ...c, mu: Math.round(r.cMu * 10) / 10 };
+    if (k) out.cards = { ...k, mu: Math.round(r.kMu * 10) / 10 };
+    return out;
+  }
   // --- accuracy tracking: save each prediction until kick-off, then attach the result ---
   const hist = await readJSON("data/history.json", { entries: [] });
   const byId = new Map((hist.entries || []).map(e => [e.id, e]));
@@ -724,11 +737,16 @@ async function main() {
         pure: { 1: r4(r.pure.pH), X: r4(r.pure.pD), 2: r4(r.pure.pA), O25: r4(r.pure.o25), BY: r4(r.pure.btts) },
         mkt: hasMkt ? { 1: r4(TM.mktProb(m, "1")), X: r4(TM.mktProb(m, "X")), 2: r4(TM.mktProb(m, "2")) } : null,
         tip: { key: tipKey, p: r4(tip.p), b: tip.o?.b ?? null, k: tip.o?.k ?? null }, // best bookie price just before kick-off score: { hg: r.pred[0], ag: r.pred[1], p: r4(r.pred[2]) },
-        value, res: byId.get(m.id)?.res || null });
+        value, x: extraPicks(mk, r, L.code), res: byId.get(m.id)?.res || null });
     }
   }
   let graded = 0;
-  for (const e of byId.values()) { if (!e.res && results[e.id]) e.res = results[e.id]; if (e.res) graded++; }
+  for (const e of byId.values()) {
+    const r = results[e.id];
+    if (!e.res && r) e.res = r;
+    else if (e.res && r && e.res.c == null && r.c != null) e.res = { ...e.res, c: r.c, k: r.k }; // corners & cards arrive a day or two after the score
+    if (e.res) graded++;
+  }
   const entries = [...byId.values()].sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-3000);
   await fs.writeFile("data/history.json", JSON.stringify({ updated: new Date().toISOString(), entries }));
   console.log(`History: ${entries.length} predictions saved, ${graded} with results`);

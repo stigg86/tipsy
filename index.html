@@ -130,6 +130,11 @@ footer{font-size:11.5px;color:var(--mute);margin-top:22px;text-align:center}
 .xfollow:hover,.xfollow:focus-visible{background:rgba(255,255,255,.24)}
 footer a{color:inherit}
 
+.rtabs{display:flex;gap:6px;margin:4px 0 8px}
+.rtabs button{flex:1;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 13.5px inherit;font-family:inherit;cursor:pointer}
+.rtabs button.on{background:var(--panel2);color:var(--ink);border-color:var(--panel2)}
+.rbsub{font-size:12.5px;color:var(--mute);margin:12px 0 2px;font-weight:600}
+
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
 header.pitch{position:relative;overflow:hidden;padding:0;border:0;margin-bottom:18px;
@@ -1042,6 +1047,8 @@ document.addEventListener("click",e=>{
   const sb=t.closest(".sectabs [data-sec]");
   if(sb)track("tab/"+sb.dataset.sec,"Tab: "+sb.textContent.trim());
   if(sb){showSec(sb.dataset.sec);return;}
+  const rt=t.closest("#record [data-rt]");if(rt){const box=rt.closest(".recbreak");box.querySelectorAll("[data-rt]").forEach(b=>b.classList.toggle("on",b===rt));
+    box.querySelectorAll("[data-rp]").forEach(p=>p.hidden=p.dataset.rp!==rt.dataset.rt);return;}
   if(t.closest("#record .recbreak"))return; // league rows and the post button work on their own
   if(t.closest("#record")){document.getElementById("record").classList.toggle("open");return;}
   if(t.closest("#howlink")){e.preventDefault();const hb=document.querySelector(".howbox");hb.open=true;hb.scrollIntoView({behavior:"smooth"});return;}
@@ -1096,7 +1103,8 @@ document.addEventListener("change",e=>{
 const STAKE=5; // £ per bet in the profit tracker
 // ----- tappable bet lists (shared by the Record tab) -----
 const keyLabel=(e,k)=>({"1":`${e.h} to win`,"2":`${e.a} to win`,"X":"Draw","1X":`${e.h} or draw`,"X2":`${e.a} or draw`,"12":"Home or Away (no draw)",
-  "BY":"Both teams to score","BN":"Not both teams to score"}[k]||(/^O(\d)(\d)$/.test(k)?`Over ${k[1]}.${k[2]} goals`:/^U(\d)(\d)$/.test(k)?`Under ${k[1]}.${k[2]} goals`:k));
+  "BY":"Both teams to score","BN":"Not both teams to score","H1Y":"Goal in the 1st half","H1N":"No goal in the 1st half","G30Y":"Goal before 30 mins","G30N":"No goal before 30 mins",
+  "HH1":"More goals in the 1st half","HH2":"More goals in the 2nd half","HHX":"Same goals in each half"}[k]||(/^(C|K)(O|U)(\d+\.5)$/.test(k)?`${k[1]==="O"?"Over":"Under"} ${k.slice(2)} ${k[0]==="C"?"corners":"cards"}`:null)||(/^O(\d)(\d)$/.test(k)?`Over ${k[1]}.${k[2]} goals`:/^U(\d)(\d)$/.test(k)?`Under ${k[1]}.${k[2]} goals`:k));
 const scoreLine=e=>`${e.h} ${e.res.hg}–${e.res.ag} ${e.a}`;
 function betRowHTML(b,icon=""){const pl=b.price?(b.won?(b.price-1)*STAKE:-STAKE):null;
   return `<div class="betres ${b.won?"won":"lost"}"><span class="mk">${b.won?"✓":"✗"}</span><span class="bw"><b>${icon?icon+" ":""}${esc(b.what)}</b><small>${esc(b.match)} · ${new Date(b.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}${b.price?` · ${b.price.toFixed(2)}`:" · no price"}${b.p!=null?` · ${pc(b.p)}`:""}</small></span><span class="bp" style="color:${pl==null?"var(--mute)":moneyCol(pl)}">${pl==null?"–":money(pl)}</span></div>`;}
@@ -1154,6 +1162,38 @@ function weekTweet(g){
   return fitTweet(`Tipsy this week ⚽ ${n} of ${w.length} right (${Math.round(n/w.length*100)}%)\n\n`,lines,"\n\nWins and losses all on the site 👇\ntipsy-tips.com\n18+ | BeGambleAware.org");
 }
 
+// extra bets: value picks and the Tips-tab pick for goals, BTTS, corners and cards, each with its own record
+const XMK=[["value","💰","Value bets"],["goals","⚽","Over/Under 2.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
+function extraBets(h){
+  const out={};for(const [k] of XMK)out[k]=[];
+  const stat=(e,key)=>/^C[OU]/.test(key)&&e.res.c!=null?` · ${e.res.c} corners`:/^K[OU]/.test(key)&&e.res.k!=null?` · ${e.res.k} cards`:"";
+  for(const e of ((h&&h.entries)||[]).filter(e=>e.res)){
+    const add=(mk,key,b,p)=>{const w=TM.settleRes(key,e.res);if(w==null)return;out[mk].push({won:w,what:keyLabel(e,key),match:scoreLine(e)+stat(e,key),date:e.date,price:b>1?b:null,p:p??null});};
+    for(const v of e.value||[])add("value",v.key,v.b,null);
+    for(const mk of ["goals","btts","corners","cards"]){const x=e.x&&e.x[mk];if(x)add(mk,x.key,x.b,x.p);}
+    // older predictions: goals and BTTS % were saved before kick-off but without a price, so the pick is rebuilt from them
+    if(!e.x&&e.p){if(e.p.O25!=null){const o=e.p.O25>=.5;add("goals",o?"O25":"U25",null,o?e.p.O25:1-e.p.O25);}
+      if(e.p.BY!=null){const y=e.p.BY>=.5;add("btts",y?"BY":"BN",null,y?e.p.BY:1-e.p.BY);}}
+  }
+  return out;
+}
+function extraPane(h,hos){
+  const X=extraBets(h);
+  const rows=XMK.map(([k,icon,name])=>{const bs=X[k],w=bs.filter(b=>b.won).length,pl=bs.reduce((t,b)=>t+(b.price?(b.won?(b.price-1)*STAKE:-STAKE):0),0);
+    if(!bs.length)return `<div class="rb"><span>${icon} ${name}</span><span class="mute">starts now</span><b class="mute">–</b></div>`;
+    return `<details class="rbd"><summary class="rb"><span>${icon} ${name} <span class="chev">›</span></span><span class="mute">${w} of ${bs.length}</span><b>${Math.round(w/bs.length*100)}%</b></summary>
+      ${k==="value"?`<small class="mute">Value bets win less often but pay more. At £${STAKE} a bet: <b style="color:${moneyCol(pl)}">${money(pl)}</b></small>`:""}
+      <div class="betlist">${weekGroups(bs)}</div></details>`;}).join("");
+  // other sports: Best-tab picks, settled from ESPN
+  const E=((hos&&hos.entries)||[]).filter(e=>e.res&&e.price>1),bySp={};
+  for(const e of E)(bySp[e.sport]??=[]).push({won:e.won,what:`${e.pick} to win`,match:e.res.score?`${e.h} ${e.res.score.replace("-","–")} ${e.a}`:`${e.h} v ${e.a}`,date:e.start,price:e.price,p:e.p});
+  const sp=Object.entries(bySp).sort((a,b)=>b[1].length-a[1].length).map(([s,bs])=>{const w=bs.filter(b=>b.won).length;
+    return `<details class="rbd"><summary class="rb"><span>${SPORT_ICON[s]||"🏅"} ${esc(s==="Soccer"?"Football (other leagues)":SPORT_NAME[s]||s)} <span class="chev">›</span></span><span class="mute">${w} of ${bs.length}</span><b>${Math.round(w/bs.length*100)}%</b></summary>
+      <div class="betlist">${weekGroups(bs)}</div></details>`;}).join("");
+  return rows+(sp?`<div class="rbsub">Other sports (Best tab)</div>${sp}`:"")+
+    `<small class="mute">Every bet is saved before kick-off. Value bets are the Value tab's picks; the others are the Tips tab's pick for each match. Corners and cards are settled a day or two after the game, once the match stats are out.</small>`;
+}
+
 function renderRecord(h){
   const el=document.getElementById("record");if(!el)return;
   const all=(h&&h.entries)||[],g=all.filter(e=>e.res&&e.tip);
@@ -1169,11 +1209,14 @@ function renderRecord(h){
   const order=LG.map(L=>L.name).filter(n=>by[n]).concat(Object.keys(by).filter(n=>!LG.some(L=>L.name===n)));
   el.innerHTML=`<span class="big">${Math.round(wins/g.length*100)}%</span>
     <span class="txt"><b>Tipsy's football tips are right</b><small>${wins} of ${g.length} matches · tap for each league</small></span><span class="chev">›</span>
-    <div class="recbreak">${order.map(n=>`<details class="rbd"><summary class="rb"><span>${esc(n)} <span class="chev">›</span></span><span class="mute">${by[n].w} of ${by[n].n}</span><b>${Math.round(by[n].w/by[n].n*100)}%</b></summary>
+    <div class="recbreak"><div class="rtabs" role="tablist"><button class="on" data-rt="main">Match results</button><button data-rt="extra">Extra bets</button></div>
+    <div class="rpane" data-rp="main">${order.map(n=>`<details class="rbd"><summary class="rb"><span>${esc(n)} <span class="chev">›</span></span><span class="mute">${by[n].w} of ${by[n].n}</span><b>${Math.round(by[n].w/by[n].n*100)}%</b></summary>
       <div class="betlist">${weekGroups(by[n].bets)}</div></details>`).join("")}
       <small class="mute">All football, using Tipsy's main tip for each match. Other sports aren't included.</small>
-      ${weekTweet(g)?`<a class="xbtn" target="_blank" rel="noopener" href="${xIntent(weekTweet(g))}">Post this week's results on 𝕏</a>`:""}</div>`;
+      ${weekTweet(g)?`<a class="xbtn" target="_blank" rel="noopener" href="${xIntent(weekTweet(g))}">Post this week's results on 𝕏</a>`:""}</div>
+    <div class="rpane" data-rp="extra" hidden>${extraPane(h,HOS)}</div></div>`;
 }
+let HOS=null;
 // results by sport: football from Tipsy's own tips, other sports from the Best tab's picks (Pinnacle price, £5 each)
 function sportTable(h,hos){
   const pctTxt=(a,b)=>b?Math.round(a/b*100)+"%":"–";
@@ -1207,7 +1250,7 @@ function sportTable(h,hos){
 }
 
 function renderAccuracy(h,hos){
-  renderRecord(h);
+  HOS=hos;renderRecord(h);
   const el=document.getElementById("acc");if(!el)return;
   const g=(h&&h.entries||[]).filter(e=>e.res);
   if(!g.length){el.innerHTML=`<div class="empty">Tipsy saves every prediction before kick-off and checks it against the result. Scores appear here once this round has been played.</div>`+sportTable(h,hos);return;}

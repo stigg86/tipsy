@@ -227,6 +227,15 @@
     }
   }
 
+  // settle any saved bet from a result object {hg, ag, c (total corners), k (total cards)}; null if it can't be settled yet
+  function settleRes(key, res) {
+    if (!res) return null;
+    const r = settle(key, res.hg, res.ag); if (r != null) return r;
+    const m = /^(C|K)(O|U)(\d+\.5)$/.exec(key); if (!m) return null;
+    const n = m[1] === "C" ? res.c : res.k; if (n == null) return null;
+    return m[2] === "O" ? n > +m[3] : n < +m[3];
+  }
+
   G.TipsyModel = { timing, simulateSeason, WX, RHO, W_MARKET_TIP, W_MODEL_VALUE, formPPG, formFactor, pois, nbOver, prepLeague, outFor, playerHit, scoreProbs,
-    mktProb, fitMarket, lambdas, model, markets, blendP, credible, edgeOf, grade, resultTip, settle };
+    mktProb, fitMarket, lambdas, model, markets, blendP, credible, edgeOf, grade, resultTip, settle, settleRes };
 })(typeof window !== "undefined" ? window : globalThis);
