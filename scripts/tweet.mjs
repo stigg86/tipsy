@@ -46,6 +46,8 @@ const today = ukDay(now), dow = ukDow(now);
 const bst = ukHour(Date.parse(today + "T12:00:00Z")) === 13;
 const ukAt = h => Date.parse(today + `T${String(h).padStart(2, "0")}:00:00Z`) - (bst ? 3600e3 : 0);
 const pct = p => Math.round(p * 100) + "%";
+const dayNo = Math.floor(Date.parse(today) / 864e5);
+const pickLine = (...opts) => opts[dayNo % opts.length];   // vary the wording day to day so posts don't look copy-pasted
 
 let state = { posts: [] };
 try { state = JSON.parse(fs.readFileSync(STATE, "utf8")); } catch {}
@@ -109,11 +111,12 @@ function tipsPost() {
     const bb = bestBook(legs);
     if (bb) {
       const first = firstKO(legs);
-      const head = ukHour(first) >= 17 ? `${ukDow(first)} night tips ⚽` : `${ukDow(first)}'s tips ⚽`;
+      const when = ukHour(first) >= 17 ? `${ukDow(first)} night` : ukDow(first);
+      const head = pickLine(`${when} tips ⚽`, `Tipsy's picks for ${when} ⚽`, `${when}'s strongest tips 📈`, `${when}: what the model likes ⚽`);
       const lines = [...legs].sort((a, b) => a.t - b.t).map(l => `${FLAG[l.code] || "⚽"} ${label(l.key, l.e.h, l.e.a)} @ ${l.all.get(bb.b).toFixed(2)}`);
       const acca = legs.length > 1 ? `${legs.length}-fold best odds @ ${bb.p.toFixed(2)} with ${who(bb.b)}` : `Best odds with ${who(bb.b)}`;
-      const text = `${head}\n\n${lines.join("\n")}\n\n${acca}\n\nFree 👉 ${SITE}\n18+ BeGambleAware`;
-      if (xLen(text) <= 280) return { type: "tips", text, at: first - 3 * 3600e3, meta: { legs: legs.map(l => ({ id: l.e.id, key: l.key })), price: bb.p, book: bb.b } };
+      const text = `${head}\n\n${lines.join("\n")}\n\n${acca}${FOOT}`;
+      if (xLen(text) <= 280) return { type: "tips", text, at: first - 3 * 3600e3, reply: pickLine(`Every tip, the % behind it and the full record, free 👇\n${SITE}`, `All of today's tips and every result so far 👇\n${SITE}`, `More markets, the value finder and the full record 👇\n${SITE}`), meta: { legs: legs.map(l => ({ id: l.e.id, key: l.key })), price: bb.p, book: bb.b } };
     }
     legs = legs.slice(0, -1);
   }
@@ -125,7 +128,7 @@ function valuePost() {
   const x = upcoming.flatMap(u => (u.e.value || []).map(v => ({ ...u, v }))).filter(x => label(x.v.key, x.e.h, x.e.a)).sort((a, b) => b.v.edge - a.v.edge)[0];
   if (!x) return null;
   const p = (1 + x.v.edge) / x.v.b, imp = 1 / x.v.b, what = label(x.v.key, x.e.h, x.e.a);
-  const text = `💰 Value bet of the day\n\n${FLAG[x.code] || "⚽"} ${x.e.h} v ${x.e.a}, ${ukTime(x.t)}\n${what} @ ${x.v.b.toFixed(2)} with ${who(x.v.k)}\n\n` +
+  const text = `${pickLine("💰 Value bet of the day", "💰 Today's biggest edge", "💰 Where the bookies look generous today", "💰 Value pick")}\n\n${FLAG[x.code] || "⚽"} ${x.e.h} v ${x.e.a}, ${ukTime(x.t)}\n${what} @ ${x.v.b.toFixed(2)} with ${who(x.v.k)}\n\n` +
     `Tipsy makes it ${(p * 100).toFixed(1)}%, the price says ${(imp * 100).toFixed(1)}%.\nExpected return: +${Math.round(x.v.edge * 100)}% a bet. Wins less often, pays more over time.${FOOT}`;
   return { type: "value", text, at: Math.min(ukAt(12), x.t - 2 * 3600e3), reply: `Every value bet Tipsy flags is tracked, wins and losses 👇\n${SITE}`,
     meta: { id: x.e.id, key: x.v.key, b: x.v.b, what } };
@@ -138,7 +141,7 @@ function builderPost() {
   const k = upcoming.filter(u => u.e.x?.cards).sort((a, b) => b.e.x.cards.mu - a.e.x.cards.mu).slice(0, 3);
   if (c.length < 2 || k.length < 2) return null;
   const row = (u, mk) => `${FLAG[u.code] || "⚽"} ${u.e.h} v ${u.e.a}: ${u.e.x[mk].mu.toFixed(1)}`;
-  const text = fit(`📊 Doing a bet builder? Tipsy's numbers for today\n\n`,
+  const text = fit(`${pickLine("📊 Doing a bet builder? Tipsy's numbers for today", "📊 Corners and cards: today's busiest games", "📊 Bet builder angles for today")}\n\n`,
     ["🚩 Most corners expected", ...c.map(u => row(u, "corners")), "", "🟨 Most cards expected", ...k.map(u => row(u, "cards"))], FOOT);
   return text && { type: "builder", text, at: Math.min(ukAt(11), firstKO([...c, ...k]) - 2 * 3600e3) };
 }
@@ -171,7 +174,7 @@ function treblesPost() {
   if (!S || !Lg) return null;
   for (const f of [label, short]) {
   const line = (l, b) => `${FLAG[l.code] || "⚽"} ${f(l.key, l.e.h, l.e.a)} @ ${l.all.get(b).toFixed(2)}`;
-  const text = `Saturday trebles ⚽\n\n🛡️ Safe\n${S.legs.map(l => line(l, S.bb.b)).join("\n")}\n= ${S.bb.p.toFixed(2)} with ${who(S.bb.b)}\n\n` +
+  const text = `${pickLine("Saturday trebles ⚽", "Two trebles for Saturday ⚽", "Saturday: one safe, one cheeky ⚽")}\n\n🛡️ Safe\n${S.legs.map(l => line(l, S.bb.b)).join("\n")}\n= ${S.bb.p.toFixed(2)} with ${who(S.bb.b)}\n\n` +
     `🎯 Long shot\n${Lg.legs.map(l => line(l, Lg.bb.b)).join("\n")}\n= ${Lg.bb.p.toFixed(2)} with ${who(Lg.bb.b)}${FOOT}`;
   if (xLen(text) > 280) continue;
   return { type: "trebles", text, at: firstKO([...S.legs, ...Lg.legs]) - 2.5 * 3600e3, reply: `Both built from Tipsy's model, every tip tracked 👇\n${SITE}`,
@@ -186,7 +189,7 @@ function tablePost() {
   const rows = tips.leagues.find(l => l.code === "PL")?.sim?.rows; if (!rows?.length) return null;
   const top = (f, n) => [...rows].sort((a, b) => b[f] - a[f]).slice(0, n).filter(r => r[f] >= .01);
   const list = (rs, f) => rs.map(r => `${r.t} ${pct(r[f])}`).join(", ");
-  const text = fit(`🔮 The Premier League, played out 10,000 times by Tipsy\n\n`,
+  const text = fit(`${pickLine("🔮 The Premier League, played out 10,000 times by Tipsy", "🔮 How the Premier League finishes, from 10,000 simulations", "🔮 Tipsy played the rest of the season 10,000 times")}\n\n`,
     [`🏆 Title: ${list(top("title", 3), "title")}`, `🔝 Top 4: ${list(top("top4", 7).filter(r => r.top4 < .995).slice(0, 5), "top4")}`, `⬇️ Relegation: ${list(top("rel", 4), "rel")}`], FOOT);
   return text && { type: "table", text, at: ukAt(12) };
 }
@@ -206,8 +209,8 @@ function recapPost() {
   const lines = [row("⚽ Match results", T.res), row("🥅 Goals O/U 2.5", T.goals), row("🤝 BTTS", T.btts), row("🚩 Corners", T.corners), row("🟨 Cards", T.cards),
     T.value.n ? `💰 Value bets: ${T.value.w}/${T.value.n}, ${T.value.pl >= 0 ? "+" : "−"}£${Math.abs(T.value.pl).toFixed(0)} at £5 a bet` : null].filter(Boolean);
   const fmt = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-  const text = fit(`📊 Tipsy's week, ${fmt(start)}–${fmt(end - 864e5)}\n\n`, lines, `\n\nEvery tip saved before kick-off, wins and losses 👉 ${SITE}${FOOT}`);
-  return text && { type: "recap", text, at: ukAt(10) };
+  const text = fit(`${pickLine("📊 Tipsy's week", "📊 How Tipsy did", "📊 The receipts")}, ${fmt(start)}–${fmt(end - 864e5)}\n\n`, lines, `\n\nEvery tip saved before kick-off, wins and losses.${FOOT}`);
+  return text && { type: "recap", text, at: ukAt(10), reply: `Every single tip, week by week 👇\n${SITE}` };
 }
 
 // quote-tweet our own posts when they land
