@@ -126,16 +126,19 @@ function open() {
   } catch { return null; }
 }
 async function refresh(rt) {
-  const r = await fetch("https://api.x.com/2/oauth2/token", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      Authorization: "Basic " + Buffer.from(`${process.env.X_CLIENT_ID}:${process.env.X_CLIENT_SECRET}`).toString("base64"),
-    },
-    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: process.env.X_CLIENT_ID }),
-  });
-  const j = await r.json().catch(() => ({}));
-  return r.ok && j.access_token ? j : null;
+  // confidential client (Basic auth) first, then as a public client
+  for (const basic of [true, false]) {
+    const headers = { "Content-Type": "application/x-www-form-urlencoded" };
+    if (basic) headers.Authorization = "Basic " + Buffer.from(`${process.env.X_CLIENT_ID.trim()}:${process.env.X_CLIENT_SECRET.trim()}`).toString("base64");
+    const r = await fetch("https://api.x.com/2/oauth2/token", {
+      method: "POST", headers,
+      body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: process.env.X_CLIENT_ID.trim() }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && j.access_token) return j;
+    console.log(`Refresh (${basic ? "with" : "without"} client secret, token ${rt.length} chars): ${r.status} ${j.error || ""} ${j.error_description || ""}`);
+  }
+  return null;
 }
 // try the saved (newest) refresh token first, then the one in the GitHub secret
 let tok = null;
