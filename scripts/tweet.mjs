@@ -202,14 +202,14 @@ function recapPost() {
   const end = Date.parse(today + "T00:00:00Z"), start = end - 7 * 864e5;
   const wk = hist.filter(e => e.res && Date.parse(e.date) >= start && Date.parse(e.date) < end);
   if (wk.length < 5) return null;
-  const tally = pick => { let n = 0, w = 0, pl = 0; for (const e of wk) for (const b of pick(e)) { const r = TM.settleRes(b.key, e.res); if (r == null) continue; n++; if (r) w++; if (b.b > 1) pl += r ? (b.b - 1) * 5 : -5; } return { n, w, pl }; };
+  const tally = pick => { let n = 0, w = 0, sum = 0, np = 0; for (const e of wk) for (const b of pick(e)) { const r = TM.settleRes(b.key, e.res); if (r == null) continue; n++; if (r) w++; if (b.b > 1) { sum += b.b; np++; } } return { n, w, avg: np ? sum / np : 0 }; };
     // goals & BTTS picks saved before Dec 2026 only have the %: rebuild the pick from it (no price)
   const old = (e, f, yes, no) => e.p?.[f] != null ? [{ key: e.p[f] >= .5 ? yes : no }] : [];
   const T = { res: tally(e => e.tip ? [{ key: e.tip.key, b: e.tip.b }] : []), goals: tally(e => e.x?.goals ? [e.x.goals] : old(e, "O25", "O25", "U25")), btts: tally(e => e.x?.btts ? [e.x.btts] : old(e, "BY", "BY", "BN")),
     corners: tally(e => e.x?.corners ? [e.x.corners] : []), cards: tally(e => e.x?.cards ? [e.x.cards] : []), value: tally(e => e.value || []) };
   const row = (n, t) => t.n ? `${n}: ${t.w}/${t.n} (${pct(t.w / t.n)})` : null;
   const lines = [row("⚽ Match results", T.res), row("🥅 Goals O/U 2.5", T.goals), row("🤝 BTTS", T.btts), row("🚩 Corners", T.corners), row("🟨 Cards", T.cards),
-    T.value.n ? `💰 Value bets: ${T.value.w}/${T.value.n}, ${T.value.pl >= 0 ? "+" : "−"}£${Math.abs(T.value.pl).toFixed(0)} at £5 a bet` : null].filter(Boolean);
+    T.value.n ? `💰 Value bets: ${T.value.w}/${T.value.n}, average odds ${T.value.avg.toFixed(2)}` : null].filter(Boolean);
   const fmt = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
   const text = fit(`${pickLine("📊 Tipsy's week", "📊 How Tipsy did", "📊 The receipts")}, ${fmt(start)}–${fmt(end - 864e5)}\n\n`, lines, `\n\nEvery tip saved before kick-off, wins and losses.${FOOT}`);
   return text && { type: "recap", text, at: ukAt(10), reply: `Every single tip, week by week 👇\n${SITE}` };
