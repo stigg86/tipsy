@@ -6,6 +6,12 @@
    "at": "2026-12-05T16:06:46Z",
    "book": "bet365",
    "text": "(test post)"
+  },
+  {
+   "type": "builder",
+   "key": "2026-12-05",
+   "at": "2026-12-05T19:40:00Z",
+   "skipped": true
   }
  ]
 }
