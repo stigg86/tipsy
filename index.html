@@ -1290,6 +1290,9 @@ fetch("data/tips.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.js
   mark.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!reduce){e.preventDefault();play();}});
 })();
 
+// phones keep old tabs open for days: if the page comes back after 20+ minutes away, reload it so tips and results are fresh
+let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>20*60e3)location.reload();});
+
 </script>
 <script data-goatcounter="https://tipsy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
