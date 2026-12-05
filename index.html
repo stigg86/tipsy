@@ -1048,7 +1048,9 @@ document.addEventListener("click",e=>{
   if(sb)track("tab/"+sb.dataset.sec,"Tab: "+sb.textContent.trim());
   if(sb){showSec(sb.dataset.sec);return;}
   const rt=t.closest("#record [data-rt]");if(rt){const box=rt.closest(".recbreak");box.querySelectorAll("[data-rt]").forEach(b=>b.classList.toggle("on",b===rt));
-    box.querySelectorAll("[data-rp]").forEach(p=>p.hidden=p.dataset.rp!==rt.dataset.rt);return;}
+    box.querySelectorAll("[data-rp]").forEach(p=>p.hidden=p.dataset.rp!==rt.dataset.rt);
+    const H=REC_HEAD&&REC_HEAD[rt.dataset.rt],rec=document.getElementById("record");
+    if(H){rec.querySelector(".big").textContent=H.big;rec.querySelector(".txt b").textContent=H.b;rec.querySelector(".txt small").textContent=H.s;}return;}
   if(t.closest("#record .recbreak"))return; // league rows and the post button work on their own
   if(t.closest("#record")){document.getElementById("record").classList.toggle("open");return;}
   if(t.closest("#howlink")){e.preventDefault();const hb=document.querySelector(".howbox");hb.open=true;hb.scrollIntoView({behavior:"smooth"});return;}
@@ -1207,8 +1209,12 @@ function renderRecord(h){
   const by={};for(const e of g){const b=by[e.lg||"Other"]??={n:0,w:0,bets:[]};const won=!!TM.settle(e.tip.key,e.res.hg,e.res.ag);b.n++;if(won)b.w++;
     b.bets.push({won,what:keyLabel(e,e.tip.key),match:scoreLine(e),date:e.date,price:e.tip.b>1?e.tip.b:null,p:e.tip.p});}
   const order=LG.map(L=>L.name).filter(n=>by[n]).concat(Object.keys(by).filter(n=>!LG.some(L=>L.name===n)));
-  el.innerHTML=`<span class="big">${Math.round(wins/g.length*100)}%</span>
-    <span class="txt"><b>Tipsy's football tips are right</b><small>${wins} of ${g.length} matches · tap for each league</small></span><span class="chev">›</span>
+  // headline follows the open tab: match results, or the extra markets (value bets are judged on profit, so they're left out of the %)
+  const XB=extraBets(h),xs=["goals","btts","corners","cards"].flatMap(k=>XB[k]),xw=xs.filter(b=>b.won).length;
+  REC_HEAD={main:{big:Math.round(wins/g.length*100)+"%",b:"Tipsy's football tips are right",s:`${wins} of ${g.length} matches · tap for each league`},
+    extra:{big:xs.length?Math.round(xw/xs.length*100)+"%":"–",b:"Tipsy's extra bets are right",s:`${xw} of ${xs.length} goals, BTTS, corners & cards tips · value bets judged on profit`}};
+  el.innerHTML=`<span class="big">${REC_HEAD.main.big}</span>
+    <span class="txt"><b>${REC_HEAD.main.b}</b><small>${REC_HEAD.main.s}</small></span><span class="chev">›</span>
     <div class="recbreak"><div class="rtabs" role="tablist"><button class="on" data-rt="main">Match results</button><button data-rt="extra">Extra bets</button></div>
     <div class="rpane" data-rp="main">${order.map(n=>`<details class="rbd"><summary class="rb"><span>${esc(n)} <span class="chev">›</span></span><span class="mute">${by[n].w} of ${by[n].n}</span><b>${Math.round(by[n].w/by[n].n*100)}%</b></summary>
       <div class="betlist">${weekGroups(by[n].bets)}</div></details>`).join("")}
@@ -1216,7 +1222,7 @@ function renderRecord(h){
       ${weekTweet(g)?`<a class="xbtn" target="_blank" rel="noopener" href="${xIntent(weekTweet(g))}">Post this week's results on 𝕏</a>`:""}</div>
     <div class="rpane" data-rp="extra" hidden>${extraPane(h,HOS)}</div></div>`;
 }
-let HOS=null;
+let HOS=null,REC_HEAD=null;
 // results by sport: football from Tipsy's own tips, other sports from the Best tab's picks (Pinnacle price, £5 each)
 function sportTable(h,hos){
   const pctTxt=(a,b)=>b?Math.round(a/b*100)+"%":"–";
