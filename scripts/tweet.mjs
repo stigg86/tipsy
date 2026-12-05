@@ -1,12 +1,16 @@
 // Posts the day's tips to X once a day, about 3 hours before the first kick-off.
 // Picks Tipsy's strongest tips for today, finds the one bookie that pays the most for all of them
 // as an accumulator, and tags that bookie's X account.
-// Needs four GitHub secrets: X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET.
-// Without them it does nothing. DRY_RUN=1 prints the tweet instead of posting it.
+// Uses OAuth 2.0 (new X apps can't use OAuth 1.0a). Needs three GitHub secrets:
+// X_CLIENT_ID, X_CLIENT_SECRET and X_REFRESH_TOKEN (from the console's "Generate OAuth 2.0 Access Token"
+// with tweet.write, users.read and "Include refresh token" ticked).
+// X swaps the refresh token for a new one every time it's used, so the latest one is kept in
+// data/x-token.enc, encrypted with a key made from the client secret (the repo is public).
+// Without the secrets it does nothing. DRY_RUN=1 prints the tweet instead of posting it.
 import fs from "node:fs";
 import crypto from "node:crypto";
 
-const KEYS = ["X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_SECRET"];
+const KEYS = ["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"];
 const DRY = !!process.env.DRY_RUN;
 if (!DRY && !KEYS.every(k => process.env[k])) { console.log("X keys not set, skipping tweet"); process.exit(0); }
 
@@ -104,19 +108,43 @@ if (!out) { console.log("Couldn't build a tweet"); process.exit(0); }
 const wait = out.first - LEAD_H * 3600e3 - now;
 console.log(out.text, `\n(${xLen(out.text)} chars, ${out.bb.b})`);
 if (DRY) process.exit(0);
-if (wait > 0) { console.log(`Too early: posting from ${new Date(out.first - LEAD_H * 3600e3).toISOString()}`); process.exit(0); }
+if (wait > 0 && !process.env.TWEET_NOW) { console.log(`Too early: posting from ${new Date(out.first - LEAD_H * 3600e3).toISOString()}`); process.exit(0); }
 
-// OAuth 1.0a user-context signature for POST /2/tweets (JSON body isn't signed)
+// ---- OAuth 2.0: swap the refresh token for an access token, save the new refresh token encrypted
+const TOK = "data/x-token.enc";
+const key = crypto.createHash("sha256").update("tipsy-x-token:" + process.env.X_CLIENT_SECRET).digest();
+function seal(txt) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", key, iv);
+  const enc = Buffer.concat([c.update(txt, "utf8"), c.final()]);
+  return JSON.stringify({ iv: iv.toString("base64"), tag: c.getAuthTag().toString("base64"), data: enc.toString("base64") });
+}
+function open() {
+  try {
+    const o = JSON.parse(fs.readFileSync(TOK, "utf8")), d = crypto.createDecipheriv("aes-256-gcm", key, Buffer.from(o.iv, "base64"));
+    d.setAuthTag(Buffer.from(o.tag, "base64"));
+    return Buffer.concat([d.update(Buffer.from(o.data, "base64")), d.final()]).toString("utf8");
+  } catch { return null; }
+}
+async function refresh(rt) {
+  const r = await fetch("https://api.x.com/2/oauth2/token", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Authorization: "Basic " + Buffer.from(`${process.env.X_CLIENT_ID}:${process.env.X_CLIENT_SECRET}`).toString("base64"),
+    },
+    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: rt, client_id: process.env.X_CLIENT_ID }),
+  });
+  const j = await r.json().catch(() => ({}));
+  return r.ok && j.access_token ? j : null;
+}
+// try the saved (newest) refresh token first, then the one in the GitHub secret
+let tok = null;
+for (const rt of [open(), process.env.X_REFRESH_TOKEN.trim()].filter(Boolean)) { tok = await refresh(rt); if (tok) break; }
+if (!tok) { console.log("X wouldn't refresh the login. Generate a new OAuth 2.0 token with a refresh token and update X_REFRESH_TOKEN."); process.exit(1); }
+if (tok.refresh_token) fs.writeFileSync(TOK, seal(tok.refresh_token));
+
 const url = "https://api.x.com/2/tweets";
-const enc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
-const oa = {
-  oauth_consumer_key: process.env.X_API_KEY, oauth_nonce: crypto.randomBytes(16).toString("hex"),
-  oauth_signature_method: "HMAC-SHA1", oauth_timestamp: String(Math.floor(now / 1000)),
-  oauth_token: process.env.X_ACCESS_TOKEN, oauth_version: "1.0",
-};
-const base = ["POST", enc(url), enc(Object.keys(oa).sort().map(k => `${enc(k)}=${enc(oa[k])}`).join("&"))].join("&");
-oa.oauth_signature = crypto.createHmac("sha1", `${enc(process.env.X_API_SECRET)}&${enc(process.env.X_ACCESS_SECRET)}`).update(base).digest("base64");
-const auth = "OAuth " + Object.keys(oa).sort().map(k => `${enc(k)}="${enc(oa[k])}"`).join(", ");
+const auth = "Bearer " + tok.access_token;
 
 const r = await fetch(url, { method: "POST", headers: { Authorization: auth, "Content-Type": "application/json" }, body: JSON.stringify({ text: out.text }) });
 const body = await r.text();

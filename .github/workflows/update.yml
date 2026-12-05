@@ -14,6 +14,10 @@ on:
         description: "Refresh all-sports best bets even if under 20 hours old (uses ~6 of 250 monthly OddsPapi requests)"
         required: false
         default: "false"
+      tweet_now:
+        description: "Post today's tips tweet now instead of waiting for 3 hours before kick-off"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -53,10 +57,10 @@ jobs:
       - name: Tweet today's tips (once a day, 3h before first kick-off)
         continue-on-error: true
         env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          TWEET_NOW: ${{ github.event.inputs.tweet_now == 'true' && '1' || '' }}
         run: node scripts/tweet.mjs
 
       - name: Commit if changed
