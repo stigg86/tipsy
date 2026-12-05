@@ -36,7 +36,8 @@ const today = ukDay(now);
 
 let state = { posts: [] };
 try { state = JSON.parse(fs.readFileSync(STATE, "utf8")); } catch {}
-if (!DRY && state.posts.some(p => p.day === today)) { console.log("Already tweeted today"); process.exit(0); }
+const CHECK = !!process.env.CHECK_X;
+if (!DRY && !CHECK && state.posts.some(p => p.day === today)) { console.log("Already tweeted today"); process.exit(0); }
 
 const hist = JSON.parse(fs.readFileSync("data/history.json", "utf8")).entries;
 const tips = JSON.parse(fs.readFileSync("data/tips.json", "utf8"));
@@ -108,7 +109,7 @@ if (!out) { console.log("Couldn't build a tweet"); process.exit(0); }
 const wait = out.first - LEAD_H * 3600e3 - now;
 console.log(out.text, `\n(${xLen(out.text)} chars, ${out.bb.b})`);
 if (DRY) process.exit(0);
-if (wait > 0 && !process.env.TWEET_NOW) { console.log(`Too early: posting from ${new Date(out.first - LEAD_H * 3600e3).toISOString()}`); process.exit(0); }
+if (wait > 0 && !process.env.TWEET_NOW && !CHECK) { console.log(`Too early: posting from ${new Date(out.first - LEAD_H * 3600e3).toISOString()}`); process.exit(0); }
 
 // ---- OAuth 2.0: swap the refresh token for an access token, save the new refresh token encrypted
 const TOK = "data/x-token.enc";
@@ -145,6 +146,7 @@ let tok = null;
 for (const rt of [open(), process.env.X_REFRESH_TOKEN.trim()].filter(Boolean)) { tok = await refresh(rt); if (tok) break; }
 if (!tok) { console.log("X wouldn't refresh the login. Generate a new OAuth 2.0 token with a refresh token and update X_REFRESH_TOKEN."); process.exit(1); }
 if (tok.refresh_token) fs.writeFileSync(TOK, seal(tok.refresh_token));
+if (CHECK) { console.log("X login OK, new refresh token saved"); process.exit(0); }
 
 const url = "https://api.x.com/2/tweets";
 const auth = "Bearer " + tok.access_token;
