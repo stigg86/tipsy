@@ -147,6 +147,10 @@ footer .rg{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:0
 .age18{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;font:800 12px Inter,sans-serif}
 footer .rg a{color:inherit;font-weight:600}
 
+.fmtsw{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.8);position:relative}
+.fmtsw button{font:600 12.5px Inter,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer}
+.fmtsw button.on{background:#fff;color:#123d24;border-color:#fff}
+
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
 header.pitch{position:relative;overflow:hidden;padding:0;border:0;margin-bottom:18px;
@@ -358,6 +362,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
       </svg>
     </h1>
     <p class="sub">Football tips from form, xG and bookmakers' prices for the Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and the Champions League. Tips, not bets.</p>
+    <div class="fmtsw" role="group" aria-label="Odds format"><span>Odds</span><button data-fmt="dec">🇪🇺 2.50</button><button data-fmt="frac">🇬🇧 6/4</button><button data-fmt="us">🇺🇸 +150</button></div>
     <a class="xfollow" href="https://x.com/tipsy__tips" target="_blank" rel="noopener">Follow <b>@tipsy__tips</b> on 𝕏 for the daily tips</a>
   </div>
 </header>
@@ -475,12 +480,23 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <h3 class="profh">About the data</h3>
     <div class="note">Fixtures, tables, last-5 form, top scorers, UK bookmaker odds and kick-off weather refresh automatically. Premier League team news and xG come from the official Fantasy Premier League feed, and injured, suspended or doubtful regulars are taken into account automatically. Team news for La Liga, Bundesliga and Ligue 1 isn't in the free data yet. Percentages are model estimates, not certainties. 18+ · BeGambleAware.org</div>
   </details>
-  <footer><div class="rg"><span class="age18" aria-label="18 plus only">18+</span><span>Tipsy is for adults only. These are model estimates, not certainties, and no bet is ever risk-free. Never stake what you can't afford to lose.<br>Need help with gambling? <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a> · <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare.org.uk</a> · National Gambling Helpline 0808 8020 133</span></div>
+  <footer><div class="rg"><span class="age18" aria-label="18 plus only">18+</span><span>Tipsy is for adults only. These are model estimates, not certainties, and no bet is ever risk-free. Never stake what you can't afford to lose.<br><span id="usrg" hidden><b>US:</b> 21+ and only where sports betting is legal. Gambling problem? Call 1-800-GAMBLER.<br></span>Need help with gambling? <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a> · <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare.org.uk</a> · National Gambling Helpline 0808 8020 133</span></div>
 <a href="https://x.com/tipsy__tips" target="_blank" rel="noopener">@tipsy__tips on 𝕏</a> · tipsy-tips.com<br>Sources: <span id="srcs"></span></footer>
 </div>
 
 <script src="model.js"></script>
 <script>
+// ---------- odds format: decimal (2.50), fractional (6/4) or American (+150) ----------
+// American also swaps in DraftKings prices (US sportsbook) where we have them; other bets keep the UK price, converted
+let FMT="dec";
+try{FMT=localStorage.getItem("tipsyFmt")||(/^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone||"")&&!/Sao_Paulo|Argentina|Bogota|Lima|Santiago|Caracas|Mexico/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?"us":"dec");}catch(e){}
+const ODD_FR=[[1,10],[1,9],[1,8],[1,7],[2,13],[1,6],[2,11],[1,5],[2,9],[1,4],[2,7],[3,10],[1,3],[4,11],[2,5],[4,9],[1,2],[8,15],[4,7],[8,13],[4,6],[8,11],[4,5],[5,6],[10,11],[1,1],[21,20],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[17,2],[9,1],[10,1],[11,1],[12,1],[14,1],[16,1],[18,1],[20,1],[25,1],[33,1],[40,1],[50,1],[66,1],[80,1],[100,1]];
+function od(d){
+  if(!(d>1))return "–";
+  if(FMT==="us")return d>=2?"+"+Math.round((d-1)*100).toLocaleString():"−"+Math.round(100/(d-1));
+  if(FMT==="frac"){const v=d-1;if(v>100)return Math.round(v)+"/1";let b=ODD_FR[0];for(const f of ODD_FR)if(Math.abs(f[0]/f[1]-v)<Math.abs(b[0]/b[1]-v))b=f;return b[0]===b[1]?"Evens":b[0]+"/"+b[1];}
+  return d>=1000?Math.round(d).toLocaleString():d.toFixed(2);
+}
 // ---------- Data & state ----------
 const TM=window.TipsyModel;
 const {WX,formPPG,mktProb,blendP,credible,edgeOf,grade,resultTip}=TM;
@@ -574,7 +590,7 @@ function renderCards(){
       <div class="bar" style="margin-top:8px">
         <div class="h" style="flex:${r.pH}">${pc(r.pH)}</div><div class="d" style="flex:${r.pD}">${pc(r.pD)}</div><div class="a" style="flex:${r.pA}">${pc(r.pA)}</div>
       </div>
-      ${m.odds&&m.odds["1"]?`<div class="cardodds">${[["1",m.h],["X","Draw"],["2",m.a]].map(([k,n])=>{const o=m.odds[k];return `<div><small>${esc(n)}</small><b>${o?o.b.toFixed(2):"–"}</b><small>${o?esc(o.k):""}</small></div>`}).join("")}</div>`:`<div class="mute" style="font-size:12px;margin-top:6px">No bookmaker prices for this match yet.</div>`}
+      ${m.odds&&m.odds["1"]?`<div class="cardodds">${[["1",m.h],["X","Draw"],["2",m.a]].map(([k,n])=>{const o=m.odds[k];return `<div><small>${esc(n)}</small><b>${o?od(o.b):"–"}</b><small>${o?esc(o.k):""}</small></div>`}).join("")}</div>`:`<div class="mute" style="font-size:12px;margin-top:6px">No bookmaker prices for this match yet.</div>`}
       <div class="stats stats6">
         <div class="stat"><small>xG home</small><b>${r.lh.toFixed(2)}</b></div>
         <div class="stat"><small>xG away</small><b>${r.la.toFixed(2)}</b></div>
@@ -591,7 +607,7 @@ function renderCards(){
     <details ${open} data-det="${m.id}">
       <summary>All bets, bookmaker prices and why</summary>
       <div class="adj">
-        <div class="mkts">${markets(m).filter(x=>x.o||!/^U|^CU|^KU|^BN/.test(x.key)).map(x=>{const e=edgeOf(x);return `<div class="mk ${e!=null&&e>=.05?"val":""}"><span>${esc(x.label)}${x.o?`<small> @${x.o.b.toFixed(2)}</small>`:""}</span><b>${pc(x.p)}</b></div>`}).join("")}</div>
+        <div class="mkts">${markets(m).filter(x=>x.o||!/^U|^CU|^KU|^BN/.test(x.key)).map(x=>{const e=edgeOf(x);return `<div class="mk ${e!=null&&e>=.05?"val":""}"><span>${esc(x.label)}${x.o?`<small> @${od(x.o.b)}</small>`:""}</span><b>${pc(x.p)}</b></div>`}).join("")}</div>
         <div class="pl"><div class="plh">Most likely scores</div><div class="chips">${r.scores.map(([i,j,p])=>`<span class="chip ${i===r.pred[0]&&j===r.pred[1]?"pick":""}"><b>${i}–${j}</b><span>${(p*100).toFixed(1)}%${(()=>{const c=csPrice(m,i,j);return c?` · ~${c.frac}`:""})()}</span></span>`).join("")}</div></div>
         ${scorersBlock(m)}
         ${priceTable(m)}
@@ -619,10 +635,10 @@ function pickFor(m){
 // chance of playing, blended with bet365's price). m.sc = { h: [...], a: [...] }, each { n, t, p, pf, b, bf }
 const scList=m=>m.sc?[...(m.sc.h||[]),...(m.sc.a||[])]:[];
 const topScorer=m=>scList(m).sort((a,b)=>b.p-a.p).find(x=>x.p>=.2)||null;
-const scOdds=(b,p)=>b?`<span class="odds">${b.toFixed(2)}</span> <span class="bk">bet365</span>`:`<span class="odds fair">fair odds ${(1/p).toFixed(2)} · no bookie price yet</span>`;
+const scOdds=(b,p)=>b?`<span class="odds">${od(b)}</span> <span class="bk">bet365</span>`:`<span class="odds fair">fair odds ${od((1/p))} · no bookie price yet</span>`;
 function scorersBlock(m){
   if(!m.sc)return "";
-  const col=(L,t)=>L&&L.length?`<div class="scol"><div class="plh">${esc(t)}</div>${L.slice(0,4).map(x=>`<div class="srow"><span>${esc(x.n)}</span><span><b>${pc(x.p)}</b>${x.b?` <small>@${x.b.toFixed(2)}</small>`:""}</span></div>`).join("")}</div>`:"";
+  const col=(L,t)=>L&&L.length?`<div class="scol"><div class="plh">${esc(t)}</div>${L.slice(0,4).map(x=>`<div class="srow"><span>${esc(x.n)}</span><span><b>${pc(x.p)}</b>${x.b?` <small>@${od(x.b)}</small>`:""}</span></div>`).join("")}</div>`:"";
   return `<div class="pl"><div class="plh">Likely goalscorers <small class="mute">(chance to score anytime · bet365 price)</small></div><div class="scols">${col(m.sc.h,m.h)}${col(m.sc.a,m.a)}</div></div>`;
 }
 // ready-made posts for X: opens the X app/website with the text filled in (free, no API needed)
@@ -651,8 +667,8 @@ function renderPicks(){
 // odds line for a bet: best bookmaker price, or fair odds when the free feed has no price
 function oddsTxt(m,key,p){
   const o=m.odds&&m.odds[key];
-  if(o)return `<span class="odds">${o.b.toFixed(2)}</span> <span class="bk">${esc(o.k)}</span>`;
-  return p?`<span class="odds fair">fair odds ${(1/p).toFixed(2)} · no bookie price in our data</span>`:"";
+  if(o)return `<span class="odds">${od(o.b)}</span> <span class="bk">${esc(o.k)}${FMT==="us"&&o.k!=="DraftKings"&&!/UK/.test(o.k)?" (UK)":""}</span>`;
+  return p?`<span class="odds fair">fair odds ${od((1/p))} · no bookie price in our data</span>`:"";
 }
 
 const poss=b=>/s$/i.test(b)?b+"'":b+"'s"; // Ladbrokes' / Coral's
@@ -702,7 +718,7 @@ function renderScores(){
       <span class="sh">${esc(m.h)}</span><span class="sbox">${i}<i>–</i>${j}</span><span class="sa">${esc(m.a)}</span>
       <small class="smeta">${Math.round(p*100)}% chance · also ${also}${cur<0?` · ${esc(m.L.name)}`:""} · ${esc(m.d)}</small>
       ${(()=>{const c=csPrice(m,i,j);return c?`<div class="csline">If ${i}–${j} comes in: about <b>${c.frac}</b> (${c.dec.toFixed(1)}) · £10 returns about <b>£${Math.round(10*c.dec)}</b></div>`:""})()}
-      ${m.odds&&m.odds["1"]?`<span class="sodds"><span><small>Home</small>${m.odds["1"].b.toFixed(2)}</span><span><small>Draw</small>${m.odds["X"]?m.odds["X"].b.toFixed(2):"–"}</span><span><small>Away</small>${m.odds["2"]?m.odds["2"].b.toFixed(2):"–"}</span></span>`:""}</div>`}).join("")+
+      ${m.odds&&m.odds["1"]?`<span class="sodds"><span><small>Home</small>${od(m.odds["1"].b)}</span><span><small>Draw</small>${m.odds["X"]?od(m.odds["X"].b):"–"}</span><span><small>Away</small>${m.odds["2"]?od(m.odds["2"].b):"–"}</span></span>`:""}</div>`}).join("")+
     (list.length>10?`<button class="btn ghost smore" id="scoresMore">${scoresAll?"Show fewer":`Show all ${list.length}`}</button>`:"");
 }
 
@@ -717,10 +733,10 @@ function priceTable(m){
   const list=[...books].sort((a,b)=>cols.reduce((s,[k])=>s+(priceAt(m,k,b)||0),0)<cols.reduce((s,[k])=>s+(priceAt(m,k,a)||0),0)?-1:1);
   return `<div class="ptwrap"><div class="plh">Bookmaker prices <small class="mute">· best in green · Home = ${esc(m.h)}</small></div>
   <table class="ptab"><thead><tr><th>Bookmaker</th>${cols.map(([,l])=>`<th>${l}</th>`).join("")}</tr></thead><tbody>${
-    list.map(b=>{return `<tr><td>${esc(b)}</td>${cols.map(([k])=>{const p=priceAt(m,k,b);return `<td class="${p&&p===m.odds[k].b?"best":""}">${p?p.toFixed(2):"–"}</td>`}).join("")}</tr>`}).join("")
+    list.map(b=>{return `<tr><td>${esc(b)}</td>${cols.map(([k])=>{const p=priceAt(m,k,b);return `<td class="${p&&p===m.odds[k].b?"best":""}">${p?od(p):"–"}</td>`}).join("")}</tr>`}).join("")
   }</tbody></table></div>`;
 }
-const topBooks=(o,n=3)=>o&&o.all?o.all.slice(0,n).map(([b,p])=>`${esc(b)} ${p.toFixed(2)}`).join(" · "):"";
+const topBooks=(o,n=3)=>o&&o.all?o.all.slice(0,n).map(([b,p])=>`${esc(b)} ${od(p)}`).join(" · "):"";
 
 // ---------- Value finder ----------
 let valueMode="likely"; // likely = 50%+ chance to win; all = any price
@@ -739,7 +755,7 @@ function renderValue(){
   const scHTML=scv.length?`<div class="rbsub">Goalscorer value (bet365)</div>`+scv.map(({m,x,first,p,b})=>`
     <div class="pick vrow" data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}">
       <div class="what"><b>${esc(x.n)} ${first?"first goalscorer":"to score"}</b><small>${esc(m.h)} v ${esc(m.a)} · ${esc(m.L.name)} · ${esc(m.d)}</small>
-        <small>${pc(p)} chance · fair odds ${(1/p).toFixed(2)} · bet365 ${b.toFixed(2)}</small></div>
+        <small>${pc(p)} chance · fair odds ${od((1/p))} · bet365 ${od(b)}</small></div>
       <div style="text-align:right"><span class="pct" style="color:var(--home)">+${Math.round((p*b-1)*100)}%</span></div>
     </div>`).join(""):"";
   document.querySelectorAll("[data-vmode]").forEach(b=>b.classList.toggle("on",b.dataset.vmode===valueMode));
@@ -748,7 +764,7 @@ function renderValue(){
   el.innerHTML=list.slice(0,10).map(({m,x,e,bp})=>`
     <div class="pick vrow" data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}">
       <div class="what"><b>${esc(x.label)}</b><small>${esc(m.h)} v ${esc(m.a)} · ${esc(m.L.name)} · ${esc(m.d)}</small>
-        <small>${pc(bp)} chance · fair odds ${(1/bp).toFixed(2)} · best ${x.o.b.toFixed(2)}</small>
+        <small>${pc(bp)} chance · fair odds ${od((1/bp))} · best ${od(x.o.b)}</small>
         <small class="books">💷 ${topBooks(x.o)}</small><small>${betLink(m,x.key,x.o.k)}</small></div>
       <div style="text-align:right"><span class="pct" style="color:var(--home)">+${(e*100).toFixed(e<.1?1:0)}%</span>
         <div style="margin-top:4px">${accaBtn(m.id,x.key)}</div></div>
@@ -869,7 +885,7 @@ function whereToBet(){
   const priced=L.filter(({x})=>x.o&&x.o.all);
   if(!priced.length)return `<div class="accnote">🏦 None of these legs have bookmaker prices in our data (other sports, and some football bets bet365 hasn't priced, aren't in our bookie feed). Turn on "Only bets with bookie prices" to compare bookies.</div>`;
   const books=new Set();priced.forEach(({x})=>x.o.all.forEach(r=>books.add(r[0])));
-  const fmt=p=>p>=1000?Math.round(p).toLocaleString():p.toFixed(2);
+  const fmt=p=>od(p);
   const rows=[...books].map(b=>{let p=1,c=0;for(const {m,x} of priced){const v=priceAt(m,x.key,b);if(v){p*=v;c++;}}return {b,p,c};})
     .filter(r=>r.c>0).sort((a,b)=>b.c-a.c||b.p-a.p);
   const full=rows.filter(r=>r.c===L.length);
@@ -877,7 +893,7 @@ function whereToBet(){
   const head=`<div class="plh">🏦 Where to place it <small class="mute">· price for the legs each bookie offers</small></div>`;
   const placeList=b=>`<div class="placelist"><div class="plh">${esc(poss(b))} price for each bet</div>${L.map(({m,x},j)=>{
       const p=priceAt(m,x.key,b);
-      return `<div class="prow"><span><b>${j+1}. ${esc(x.label)}</b><small>${esc(m.h)} v ${esc(m.a)}</small></span><b class="odds">${p?p.toFixed(2):"–"}</b></div>`}).join("")}
+      return `<div class="prow"><span><b>${j+1}. ${esc(x.label)}</b><small>${esc(m.h)} v ${esc(m.a)}</small></span><b class="odds">${p?od(p):"–"}</b></div>`}).join("")}
       <div class="accnote">Find these ${L.length} bets on ${esc(b)} and place them together as a ${L.length}-fold accumulator.</div></div>`;
   const list=rows.slice(0,6).map((r,i)=>r.c<L.length
     ?`<button class="wrow part" data-book="${esc(r.b)}"><span>${i+1}. ${esc(r.b)} <small class="mute">${r.c}/${L.length} bets</small><small class="tapnote">Tap to keep only the ${r.c} bet${r.c===1?"":"s"} ${esc(r.b)} offers</small></span><b>${fmt(r.p)}</b></button>`
@@ -923,15 +939,15 @@ function renderAcca(){
     return `<div class="leg"><span class="n">${i+1}</span>
       <div class="what"><b ${m.os?"":`data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}"`}>${esc(x.label)}</b><small>${esc(m.h)} v ${esc(m.a)}</small><small class="sportline">${sportTag(m)} · ${esc(m.L.name)} · ${esc(m.d)} ${esc(m.k)}</small>
 </div>
-      <span class="pct">${pc(x.p)}${x.o?`<small style="display:block;font:500 11px Inter;color:var(--mute)">${accaBook?`${priceAt(m,l.key,accaBook).toFixed(2)} · ${esc(accaBook)}`:`${x.o.b.toFixed(2)} · ${esc(x.o.k)}`}</small>`:""}</span><button class="legx" data-rm="${i}" aria-label="Remove">×</button></div>`;
+      <span class="pct">${pc(x.p)}${x.o?`<small style="display:block;font:500 11px Inter;color:var(--mute)">${accaBook?`${od(priceAt(m,l.key,accaBook))} · ${esc(accaBook)}`:`${od(x.o.b)} · ${esc(x.o.k)}`}</small>`:""}</span><button class="legx" data-rm="${i}" aria-label="Remove">×</button></div>`;
   }).join("");
   const same=Object.values(counts).some(c=>c>1);
   el.innerHTML=rows+`
     <div class="accsum">
       <div class="stat"><small>${legs.length}-fold · chance all land</small><b>${comb>=.001?(comb*100).toFixed(1)+"%":"<0.1%"}</b></div>
-      <div class="stat"><small>Fair odds (model)</small><b>${comb>0?(1/comb>=1000?Math.round(1/comb).toLocaleString():(1/comb).toFixed(2)):"–"}</b></div>
+      <div class="stat"><small>Fair odds (model)</small><b>${comb>0?(1/comb>=1000?Math.round(1/comb).toLocaleString():od((1/comb))):"–"}</b></div>
     </div>
-    ${allPriced?`<div class="accsum"><div class="stat"><small>Best bookie price</small><b>${price>=1000?Math.round(price).toLocaleString():price.toFixed(2)}</b></div>
+    ${allPriced?`<div class="accsum"><div class="stat"><small>Best bookie price</small><b>${price>=1000?Math.round(price).toLocaleString():od(price)}</b></div>
       <div class="stat"><small>Edge (blend)</small><b style="color:${bcomb*price-1>=0?"var(--home)":"var(--bad)"}">${bcomb*price-1>=0?"+":""}${Math.round((bcomb*price-1)*100)}%</b></div></div>
 `:""}
     ${stakeBox(comb,allPriced?price:0)}
@@ -979,7 +995,7 @@ function renderBest(){
   el.innerHTML=(shown.length?shown.map(({m,x,sport,tipsy})=>{const g=grade(x.p);return `
     <div class="pick ${tipsy?"":"os"}" ${tipsy?`data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}"`:""}><span class="rank sp" title="${esc(SPORT_NAME[sport]||sport)}">${SPORT_ICON[sport]||"🏅"}</span>
       <div class="what"><b>${esc(x.label)}</b><small>${esc(m.h)} v ${esc(m.a)} · ${esc(m.L.name)} · ${esc(m.d)} ${esc(m.k)}</small>
-        <small class="oline">${tipsy?oddsTxt(m,x.key,x.p)+' <span class="bk">· Tipsy model</span>':`<span class="odds fair">fair odds ${(1/x.p).toFixed(2)}</span> <span class="bk">· check your bookie</span>`}</small></div>
+        <small class="oline">${tipsy?oddsTxt(m,x.key,x.p)+' <span class="bk">· Tipsy model</span>':`<span class="odds fair">fair odds ${od((1/x.p))}</span> <span class="bk">· check your bookie</span>`}</small></div>
       <span class="pright"><span class="pct">${pc(x.p)}</span><span class="badge ${g[1]}">${g[0]}</span>${accaBtn(m.id,x.key)}</span></div>`}).join("")
     +(list.length>shown.length?`<button class="btn ghost" data-bmore style="margin-top:4px">Show ${list.length-shown.length} more</button>`:"")
     :`<div class="empty">${OS?"No strong favourites in the next day or so. Check back after the next update.":"The all-sports list arrives with the next daily update."}</div>`)
@@ -1036,7 +1052,7 @@ function renderCustom(){
     return `<details class="cm" data-cm="${m.id}" ${openCm.has(String(m.id))?"open":""}>
       <summary><span>${esc(m.h)} v ${esc(m.a)}${n?` <span class="cnt">· ${n} picked</span>`:""}</span><small>${cur<0?esc(m.L.name)+" · ":""}${esc(m.d)}</small></summary>
       <div class="cbets">${Object.entries(groups).map(([g,xs])=>`<h4>${esc(g)}</h4><div class="cbrow">${xs.map(x=>`
-        <button class="cb ${inAcca(m.id,x.key)?"on":""}" data-toggle="${m.id}|${x.key}"><b>${esc(x.label)}</b><span>${pc(x.p)}${x.o?` · ${x.o.b.toFixed(2)} ${esc(x.o.k)}`:` · fair ${(1/x.p).toFixed(2)}`}</span></button>`).join("")}</div>`).join("")}</div>
+        <button class="cb ${inAcca(m.id,x.key)?"on":""}" data-toggle="${m.id}|${x.key}"><b>${esc(x.label)}</b><span>${pc(x.p)}${x.o?` · ${od(x.o.b)} ${esc(x.o.k)}`:` · fair ${od((1/x.p))}`}</span></button>`).join("")}</div>`).join("")}</div>
     </details>`}).join("");
   el.querySelectorAll("details.cm").forEach(d=>d.addEventListener("toggle",()=>{d.open?openCm.add(d.dataset.cm):openCm.delete(d.dataset.cm)}));
 }
@@ -1145,7 +1161,7 @@ const keyLabel=(e,k)=>({"1":`${e.h} to win`,"2":`${e.a} to win`,"X":"Draw","1X":
 const scoreLine=e=>`${e.h} ${e.res.hg}–${e.res.ag} ${e.a}`;
 // one settled bet: green tick or red cross, and the odds it was at (no money figures)
 function betRowHTML(b,icon=""){
-  return `<div class="betres ${b.won?"won":"lost"}"><span class="mk">${b.won?"✓":"✗"}</span><span class="bw"><b>${icon?icon+" ":""}${esc(b.what)}</b><small>${esc(b.match)} · ${new Date(b.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}${b.p!=null?` · Tipsy ${pc(b.p)}`:""}</small></span><span class="bp">${b.price?"@ "+b.price.toFixed(2):'<span class="mute">no price</span>'}</span></div>`;}
+  return `<div class="betres ${b.won?"won":"lost"}"><span class="mk">${b.won?"✓":"✗"}</span><span class="bw"><b>${icon?icon+" ":""}${esc(b.what)}</b><small>${esc(b.match)} · ${new Date(b.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}${b.p!=null?` · Tipsy ${pc(b.p)}`:""}</small></span><span class="bp">${b.price?"@ "+od(b.price):'<span class="mute">no price</span>'}</span></div>`;}
 function tapRow(headInner,bets,icon=""){
   const bs=[...(bets||[])].sort((a,b)=>new Date(b.date)-new Date(a.date));
   if(!bs.length)return `<div class="wrow">${headInner}<span class="chev" style="visibility:hidden">›</span></div>`;
@@ -1320,7 +1336,7 @@ function renderAccuracy(h,hos){
     ${sportTable(h,hos)}
     <h3 class="profh">Football: profit if you'd staked £${STAKE} on every bet</h3>
     <div class="accrows">${[["Every main tip",PR.tips],["Strong tips only (60%+)",PR.strong],["Value bets",PR.value],["Tipsy's weekend acca (top 4 tips)",PR.acca]].map(([l,o])=>tapRow(`<span>${l}<small class="mute"> · ${o.n?`${o.w}/${o.n} won, £${o.n*STAKE} staked`:"none settled yet"}</small></span><b style="color:${o.n?moneyCol(o.pl):"inherit"}">${o.n?money(o.pl):"–"}</b>`,o.bets)).join("")}</div>
-    ${PR.acca.last?`<div class="accnote">Last weekend acca ${PR.acca.last.win?"won":"lost"} at ${PR.acca.last.price.toFixed(2)}: ${esc(PR.acca.last.legs.join(", "))}.</div>`:""}
+    ${PR.acca.last?`<div class="accnote">Last weekend acca ${PR.acca.last.win?"won":"lost"} at ${od(PR.acca.last.price)}: ${esc(PR.acca.last.legs.join(", "))}.</div>`:""}
     <div class="accnote">Uses the best bookie price saved just before kick-off. Tips with no bookie price aren't counted. Real returns will be a bit lower, since you won't always get the very best price.</div>
     <div class="accrows">${["Strong","Good","Lean","Avoid"].filter(k=>bucket[k]).map(k=>tapRow(`<span>${k} tips</span><b>${bucket[k][0]}/${bucket[k][1]} right</b>`,bucketBets[k])).join("")}
       ${vb?tapRow(`<span>Value bets won</span><b>${vw}/${vb}</b>`,PR.value.bets):""}
@@ -1337,6 +1353,10 @@ function init(d){
   LG.forEach(L=>{const n=(L.matches||[]).length;L.matches=(L.matches||[]).filter(m=>new Date(m.date).getTime()>now);gone+=n-L.matches.length;});
   DATA.startedGone=gone;
   LG.forEach(L=>{prepLeague(L);computeLeague(L);});
+  if(FMT==="us")for(const L of LG)for(const m of L.matches||[])if(m.us&&m.us.p){
+    m.odds=m.odds?{...m.odds}:{};
+    for(const [k,p] of Object.entries(m.us.p))m.odds[k]={b:p,k:"DraftKings",a:p,n:1,all:[["DraftKings",p]]};
+  }
 }
 
 const osLoad=fetch("data/allsports.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -1398,6 +1418,11 @@ fetch("data/tips.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.js
 
 // phones keep old tabs open for days: if the page comes back after 20+ minutes away, reload it so tips and results are fresh
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>20*60e3)location.reload();});
+
+// odds format buttons
+function paintFmt(){document.querySelectorAll("[data-fmt]").forEach(b=>b.classList.toggle("on",b.dataset.fmt===FMT));const u=document.getElementById("usrg");if(u)u.hidden=FMT!=="us";}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fmt]");if(!b||b.dataset.fmt===FMT)return;try{localStorage.setItem("tipsyFmt",b.dataset.fmt)}catch(_){}location.reload();});
+paintFmt();
 
 </script>
 <script data-goatcounter="https://tipsy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

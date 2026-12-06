@@ -445,6 +445,59 @@ async function loadBet365() {
   return out;
 }
 // add bet365 to a match's price lists (replacing any older bet365 price), then re-rank
+// DraftKings (US sportsbook) prices for match result, double chance, goals 2.5/3.5 and BTTS, once a day (1–2 OddsPapi requests).
+// Shown on the site when someone switches to American odds.
+let DK = null;
+async function loadDraftKings() {
+  const saved = await readJSON("data/draftkings.json", null);
+  if (!ODDSPAPI_KEY) return saved;
+  if (saved?.at && Date.now() - new Date(saved.at) < 20 * 3600e3 && !process.env.FORCE_B365) { console.log(`  DraftKings: reusing prices from ${saved.at}`); return saved; }
+  const opc = await readJSON("data/oddspapi-cache.json", {});
+  const month = new Date().toISOString().slice(0, 7);
+  const usage = { used: opc.month === month ? opc.used || 0 : 0 };
+  const ids = LEAGUES.map(c => OP_TOURN[c]).filter(Boolean);
+  if (usage.used + Math.ceil(ids.length / 5) > OP_CAP - 12) { console.warn(`  DraftKings: skipped, OddsPapi budget nearly used (${usage.used}/${OP_CAP})`); return saved; }
+  const teams = await readJSON("data/oddspapi-teams.json", { names: {} });
+  const list = [];
+  for (let i = 0; i < ids.length; i += 5) {
+    const od = await opGet("odds-by-tournaments", { tournamentIds: ids.slice(i, i + 5).join(","), bookmaker: "draftkings", oddsFormat: "decimal" }, usage);
+    if (Array.isArray(od)) list.push(...od);
+  }
+  const MAP = { 101: { 101: "1", 102: "X", 103: "2" }, 104: { 104: "BY", 105: "BN" }, 1010: { 1010: "O25", 1011: "U25" }, 1012: { 1012: "O35", 1013: "U35" },
+    101902: { 101902: "1X", 101904: "X2", 101903: "12" } };
+  const events = [];
+  for (const f of list) {
+    const mk = f.bookmakerOdds?.draftkings?.markets; const h = teams.names[f.participant1Id], a = teams.names[f.participant2Id];
+    if (!mk || !h || !a) continue;
+    const p = {}; let url = null;
+    for (const [mid, outs] of Object.entries(MAP)) {
+      const m = mk[mid]; if (!m || m.marketActive === false) continue;
+      const got = Object.entries(outs).map(([oid, key]) => [key, m.outcomes?.[oid]?.players?.["0"]]);
+      if (!got.every(([, pl]) => pl?.price > 1)) continue;
+      const over = got.reduce((t, [, pl]) => t + 1 / pl.price, 0) / (mid === "101902" ? 2 : 1);
+      if (over < 1 || over > 1.15) continue;
+      for (const [key, pl] of got) { p[key] = pl.price; url ??= (pl.betslip || "").split("?")[0] || null; }
+    }
+    if (Object.keys(p).length) events.push({ t: f.tournamentId, start: f.startTime, h, a, p, ...(url ? { u: url } : {}) });
+  }
+  await fs.writeFile("data/oddspapi-cache.json", JSON.stringify({ ...opc, month, used: usage.used }));
+  if (!events.length) { console.warn("  DraftKings: no prices this run"); return saved; }
+  const out = { at: new Date().toISOString(), events };
+  await fs.writeFile("data/draftkings.json", JSON.stringify(out));
+  console.log(`  DraftKings: ${events.length} matches priced (${usage.used}/${OP_CAP} OddsPapi requests this month)`);
+  return out;
+}
+function dkFor(code, m) {
+  const t = OP_TOURN[code]; if (!DK?.events || !t) return null;
+  let best = null, bestS = 0;
+  for (const e of DK.events) {
+    if (e.t !== t || Math.abs(new Date(e.start) - new Date(m.utcDate)) > 6 * 3600e3) continue;
+    const sh = Math.max(sim(e.h, m.homeTeam.name), sim(e.h, m.homeTeam.shortName || ""));
+    const sa = Math.max(sim(e.a, m.awayTeam.name), sim(e.a, m.awayTeam.shortName || ""));
+    if (sh >= .5 && sa >= .5 && sh + sa >= 1.5 && sh + sa > bestS) { bestS = sh + sa; best = e; }
+  }
+  return best ? { k: "DraftKings", p: best.p, ...(best.u ? { u: best.u } : {}) } : null;
+}
 function addBet365(code, m, o) {
   const t = OP_TOURN[code]; if (!B365 || !t) return o;
   let best = null, bestS = 0;
@@ -673,7 +726,7 @@ async function buildLeague(code, cache, prev) {
   const outMatches = next.map(m => {
     const wx = weather[m.id] || prevWx[m.id] || null; // keep last forecast if the weather service had a blip
     return { id: m.id, date: m.utcDate, ...ukDate(m.utcDate), h: teamName(m.homeTeam), a: teamName(m.awayTeam),
-      v: addr[m.homeTeam.id]?.venue || "", w: weatherKey(wx), wx, odds: addBet365(code, m, oddsByMatch[m.id] || null),
+      v: addr[m.homeTeam.id]?.venue || "", w: weatherKey(wx), wx, odds: addBet365(code, m, oddsByMatch[m.id] || null), us: dkFor(code, m),
       rest: { h: restDays(m.homeTeam.id, m.utcDate), a: restDays(m.awayTeam.id, m.utcDate) },
       inj: { h: injSide(m.homeTeam), a: injSide(m.awayTeam) },
       scp: { h: scorerPool(m.homeTeam), a: scorerPool(m.awayTeam) } };
@@ -706,6 +759,7 @@ async function main() {
   if (LEAGUES.includes("PL")) FPL = await loadFPL();
   ELO = await loadElo(cache);
   try { B365 = await loadBet365(); } catch (e) { console.warn("bet365:", e.message); }
+  try { DK = await loadDraftKings(); } catch (e) { console.warn("DraftKings:", e.message); }
   try { CL = (await fd("/competitions/CL/matches")).matches || []; console.log(`  Champions League: ${CL.length} matches (for rest days)`); }
   catch (e) { console.warn("Champions League:", e.message); CL = []; }
   const leagues = [];
