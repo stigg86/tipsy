@@ -139,6 +139,10 @@ footer a{color:inherit}
 .betres.won .bp{color:var(--home)}.betres.lost .bp{color:var(--bad)}
 .betres{padding-left:4px;padding-right:4px;border-radius:6px}
 
+.scols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.srow{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--line)}
+.srow small{color:var(--mute)}
+
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
 header.pitch{position:relative;overflow:hidden;padding:0;border:0;margin-bottom:18px;
@@ -372,6 +376,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <button class="tab" data-m="corners">Corners</button>
     <button class="tab" data-m="cards">Cards</button>
     <button class="tab" data-m="timing">Goal timing</button>
+    <button class="tab" data-m="scorer">Scorers</button>
   </div>
   <div class="picks" id="picks"></div>
   </section>
@@ -583,6 +588,7 @@ function renderCards(){
       <div class="adj">
         <div class="mkts">${markets(m).filter(x=>x.o||!/^U|^CU|^KU|^BN/.test(x.key)).map(x=>{const e=edgeOf(x);return `<div class="mk ${e!=null&&e>=.05?"val":""}"><span>${esc(x.label)}${x.o?`<small> @${x.o.b.toFixed(2)}</small>`:""}</span><b>${pc(x.p)}</b></div>`}).join("")}</div>
         <div class="pl"><div class="plh">Most likely scores</div><div class="chips">${r.scores.map(([i,j,p])=>`<span class="chip ${i===r.pred[0]&&j===r.pred[1]?"pick":""}"><b>${i}–${j}</b><span>${(p*100).toFixed(1)}%${(()=>{const c=csPrice(m,i,j);return c?` · ~${c.frac}`:""})()}</span></span>`).join("")}</div></div>
+        ${scorersBlock(m)}
         ${priceTable(m)}
         ${m.odds?'<div class="mute" style="font-size:11.5px">@ = best UK bookmaker price. Green = value (30% model + 70% bookies beats that price by 3%+).</div>':""}
         <ul class="why">${reasons(m,r).map(x=>`<li>${x}</li>`).join("")}</ul>
@@ -602,6 +608,17 @@ function pickFor(m){
   if(mode==="timing"){const b=["H1Y","H1N","G30Y","G30N","HH1","HH2"].map(k=>market(m,k)).filter(Boolean).sort((x,y)=>y.p-x.p)[0];if(!b)return null;
     return {m,p:b.p,what:b.label,sub:sub+` · exp ${(r.lh+r.la).toFixed(1)} goals`,key:b.key}}
   if(mode==="cards"){if(!r.kMu)return null;const x=market(m,"KO3.5"),y=market(m,"KU3.5"),b=x.p>=y.p?x:y;return {m,p:b.p,what:b.label,sub:sub+` · exp ${r.kMu.toFixed(1)}`,key:b.key}}
+  if(mode==="scorer"){const s=topScorer(m);if(!s)return null;return {m,p:s.p,what:`${s.n} to score`,sub:sub+` · ${s.t}`,key:null,sc:s}}
+}
+// goalscorers: worked out in the data update (team's expected goals split by each player's scoring rate and
+// chance of playing, blended with bet365's price). m.sc = { h: [...], a: [...] }, each { n, t, p, pf, b, bf }
+const scList=m=>m.sc?[...(m.sc.h||[]),...(m.sc.a||[])]:[];
+const topScorer=m=>scList(m).sort((a,b)=>b.p-a.p).find(x=>x.p>=.2)||null;
+const scOdds=(b,p)=>b?`<span class="odds">${b.toFixed(2)}</span> <span class="bk">bet365</span>`:`<span class="odds fair">fair odds ${(1/p).toFixed(2)} · no bookie price yet</span>`;
+function scorersBlock(m){
+  if(!m.sc)return "";
+  const col=(L,t)=>L&&L.length?`<div class="scol"><div class="plh">${esc(t)}</div>${L.slice(0,4).map(x=>`<div class="srow"><span>${esc(x.n)}</span><span><b>${pc(x.p)}</b>${x.b?` <small>@${x.b.toFixed(2)}</small>`:""}</span></div>`).join("")}</div>`:"";
+  return `<div class="pl"><div class="plh">Likely goalscorers <small class="mute">(chance to score anytime · bet365 price)</small></div><div class="scols">${col(m.sc.h,m.h)}${col(m.sc.a,m.a)}</div></div>`;
 }
 // ready-made posts for X: opens the X app/website with the text filled in (free, no API needed)
 const xIntent=t=>"https://x.com/intent/post?text="+encodeURIComponent(t);
@@ -621,9 +638,9 @@ function renderPicks(){
   list=list.sort((a,b)=>b.p-a.p).slice(0,n);
   document.getElementById("picks").innerHTML=list.length?list.map((x,i)=>{const g=grade(x.p);return `
     <div class="pick" data-go="${x.m.id}"><span class="rank">${i+1}</span>
-      <div class="what"><b>${esc(x.what)}</b><small>${esc(x.sub)}</small><small class="oline">${oddsTxt(x.m,x.key,x.p)} ${betLink(x.m,x.key,bestBook(x.m,x.key))}</small></div>
-      <span class="pright"><span class="pct">${pc(x.p)}</span><span class="badge ${g[1]}">${g[0]}</span>${accaBtn(x.m.id,x.key)}</span></div>`}).join(""):
-    `<div class="empty">${mode==="corners"||mode==="cards"?"Corner and card stats arrive with the first data update.":"No matches yet."}</div>`;
+      <div class="what"><b>${esc(x.what)}</b><small>${esc(x.sub)}</small><small class="oline">${x.sc?scOdds(x.sc.b,x.p):oddsTxt(x.m,x.key,x.p)+" "+betLink(x.m,x.key,bestBook(x.m,x.key))}</small></div>
+      <span class="pright"><span class="pct">${pc(x.p)}</span>${x.sc?"":`<span class="badge ${g[1]}">${g[0]}</span>${accaBtn(x.m.id,x.key)}`}</span></div>`}).join(""):
+    `<div class="empty">${mode==="corners"||mode==="cards"?"Corner and card stats arrive with the first data update.":mode==="scorer"?"Goalscorer chances arrive with the next data update.":"No matches yet."}</div>`;
 }
 
 // odds line for a bet: best bookmaker price, or fair odds when the free feed has no price
@@ -712,7 +729,16 @@ function renderValue(){
     if(likely?(bp>=.5&&e>=.01):(e>=.03&&x.pm>=.2))list.push({m,x,e,bp});
   }
   list.sort((a,b)=>b.e-a.e);
+  // goalscorer value (bet365 only): Tipsy's blended chance beats the price by 10%+ (scorer prices are sharp, so the bar is higher)
+  const scv=likely?[]:ms.flatMap(m=>scList(m).flatMap(x=>[x.b&&x.p>=.2&&x.p*x.b-1>=.1?{m,x,first:false,p:x.p,b:x.b}:null,x.bf&&x.pf>=.1&&x.pf*x.bf-1>=.15?{m,x,first:true,p:x.pf,b:x.bf}:null]).filter(Boolean)).sort((a,b)=>(b.p*b.b)-(a.p*a.b)).slice(0,6);
+  const scHTML=scv.length?`<div class="rbsub">Goalscorer value (bet365)</div>`+scv.map(({m,x,first,p,b})=>`
+    <div class="pick vrow" data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}">
+      <div class="what"><b>${esc(x.n)} ${first?"first goalscorer":"to score"}</b><small>${esc(m.h)} v ${esc(m.a)} · ${esc(m.L.name)} · ${esc(m.d)}</small>
+        <small>${pc(p)} chance · fair odds ${(1/p).toFixed(2)} · bet365 ${b.toFixed(2)}</small></div>
+      <div style="text-align:right"><span class="pct" style="color:var(--home)">+${Math.round((p*b-1)*100)}%</span></div>
+    </div>`).join(""):"";
   document.querySelectorAll("[data-vmode]").forEach(b=>b.classList.toggle("on",b.dataset.vmode===valueMode));
+  if(!list.length&&scHTML){el.innerHTML=scHTML;return;}
   if(!list.length){el.innerHTML=`<div class="empty">${!anyOdds?"Bookmaker odds arrive with the next data update.":likely?"No likely winners are priced above their fair odds right now. Bookmakers price favourites tightly, so these are rare – check back after the next update.":"No bets right now where the best price beats our estimate by 3% or more."}</div>`;return;}
   el.innerHTML=list.slice(0,10).map(({m,x,e,bp})=>`
     <div class="pick vrow" data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}">
@@ -721,7 +747,7 @@ function renderValue(){
         <small class="books">💷 ${topBooks(x.o)}</small><small>${betLink(m,x.key,x.o.k)}</small></div>
       <div style="text-align:right"><span class="pct" style="color:var(--home)">+${(e*100).toFixed(e<.1?1:0)}%</span>
         <div style="margin-top:4px">${accaBtn(m.id,x.key)}</div></div>
-    </div>`).join("");
+    </div>`).join("")+scHTML;
 }
 
 // ---------- Accumulator builder ----------
@@ -1170,13 +1196,16 @@ function weekTweet(g){
 }
 
 // extra bets: value picks and the Tips-tab pick for goals, BTTS, corners and cards, each with its own record
-const XMK=[["value","💰","Value bets"],["goals15","⚽","Over/Under 1.5 goals"],["goals","⚽","Over/Under 2.5 goals"],["goals35","⚽","Over/Under 3.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
+const XMK=[["value","💰","Value bets"],["scorer","⚽","Anytime goalscorer"],["scorerv","🎯","Goalscorer value bets"],["goals15","⚽","Over/Under 1.5 goals"],["goals","⚽","Over/Under 2.5 goals"],["goals35","⚽","Over/Under 3.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
 function extraBets(h){
   const out={};for(const [k] of XMK)out[k]=[];
   const stat=(e,key)=>/^C[OU]/.test(key)&&e.res.c!=null?` · ${e.res.c} corners`:/^K[OU]/.test(key)&&e.res.k!=null?` · ${e.res.k} cards`:"";
   for(const e of ((h&&h.entries)||[]).filter(e=>e.res)){
     const add=(mk,key,b,p)=>{const w=TM.settleRes(key,e.res);if(w==null)return;out[mk].push({won:w,what:keyLabel(e,key),match:scoreLine(e)+stat(e,key),date:e.date,price:b>1?b:null,p:p??null});};
     for(const v of e.value||[])add("value",v.key,v.b,null);
+    const addS=(mk,s,type)=>{const w=TM.settleScorer({name:s.name,type},e.res);if(w==null)return;out[mk].push({won:w,what:`${s.name} ${type==="first"?"first goalscorer":"to score"}`,match:scoreLine(e)+(e.res.sc&&e.res.sc.length?` · ${e.res.sc.join(", ")}`:""),date:e.date,price:s.b>1?s.b:null,p:s.p??null});};
+    if(e.x&&e.x.scorer)addS("scorer",e.x.scorer,"any");
+    for(const s of e.sv||[])addS("scorerv",s,s.type);
     for(const mk of ["goals15","goals","goals35","btts","corners","cards"]){const x=e.x&&e.x[mk];if(x)add(mk,x.key,x.b,x.p);}
     // older predictions: goals and BTTS % were saved before kick-off; rebuilt here when no saved pick exists
     if(!e.x&&e.p){if(e.p.O25!=null){const o=e.p.O25>=.5;add("goals",o?"O25":"U25",null,o?e.p.O25:1-e.p.O25);}
@@ -1215,9 +1244,9 @@ function renderRecord(h){
     b.bets.push({won,what:keyLabel(e,e.tip.key),match:scoreLine(e),date:e.date,price:e.tip.b>1?e.tip.b:null,p:e.tip.p});}
   const order=LG.map(L=>L.name).filter(n=>by[n]).concat(Object.keys(by).filter(n=>!LG.some(L=>L.name===n)));
   // headline follows the open tab: match results, or the extra markets (value bets are judged on profit, so they're left out of the %)
-  const XB=extraBets(h),xs=["goals15","goals","goals35","btts","corners","cards"].flatMap(k=>XB[k]),xw=xs.filter(b=>b.won).length;
+  const XB=extraBets(h),xs=["goals15","goals","goals35","btts","corners","cards","scorer"].flatMap(k=>XB[k]),xw=xs.filter(b=>b.won).length;
   REC_HEAD={main:{big:Math.round(wins/g.length*100)+"%",b:"Tipsy's football tips are right",s:`${wins} of ${g.length} matches · tap for each league`},
-    extra:{big:xs.length?Math.round(xw/xs.length*100)+"%":"–",b:"Tipsy's extra bets are right",s:`${xw} of ${xs.length} goals, BTTS, corners & cards tips · value bets judged on profit`}};
+    extra:{big:xs.length?Math.round(xw/xs.length*100)+"%":"–",b:"Tipsy's extra bets are right",s:`${xw} of ${xs.length} goals, BTTS, corners, cards & scorer tips · value bets aren't counted`}};
   el.innerHTML=`<span class="big">${REC_HEAD.main.big}</span>
     <span class="txt"><b>${REC_HEAD.main.b}</b><small>${REC_HEAD.main.s}</small></span><span class="chev">›</span>
     <div class="recbreak"><div class="rtabs" role="tablist"><button class="on" data-rt="main">Match results</button><button data-rt="extra">Extra bets</button></div>

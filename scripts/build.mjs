@@ -731,9 +731,15 @@ async function main() {
   function scorerProbs(m, r, L) {
     const om = (L.matches || []).find(x => x.id === m.id); if (!om?.scp) return null;
     const tot = r.lh + r.la, pAny = 1 - Math.exp(-tot), prices = SC365[m.id] || {}, pk = Object.keys(prices);
+    // blend with bet365 like the match model does: scorer prices are sharp and the player model is rough.
+    // bet365's prices carry a big margin, so its fair chance is taken as ~80% (anytime) / ~75% (first) of 1/price.
+    const blend = (a, b) => b == null ? a : Math.exp(.5 * Math.log(a) + .5 * Math.log(b));
     const side = (pool, lam, team) => (pool || []).map(s => {
-      const mu = lam * s.rate * s.play, k = pk.find(n => sameName(b365name(n), s.n)), pr = k ? prices[k] : [null, null];
-      return { n: s.n, t: team, p: r4(1 - Math.exp(-mu)), pf: r4(mu / tot * pAny), b: pr[0], bf: pr[1] };
+      const k = pk.find(n => sameName(b365name(n), s.n)), pr = k ? prices[k] : [null, null];
+      const muM = Math.max(1e-4, lam * s.rate * s.play), muB = pr[0] > 1.25 ? -Math.log(1 - .8 / pr[0]) : null;
+      const mu = blend(muM, muB), share = mu / tot;
+      const pf0 = share * pAny, pfB = pr[1] > 1 ? .75 / pr[1] : null;
+      return { n: s.n, t: team, p: r4(1 - Math.exp(-mu)), pf: r4(blend(pf0, pfB)), pm: r4(1 - Math.exp(-muM)), b: pr[0], bf: pr[1] };
     }).sort((a, b) => b.p - a.p).slice(0, 5);
     om.sc = { h: side(om.scp.h, r.lh, m.h), a: side(om.scp.a, r.la, m.a) };
     const all = [...om.sc.h, ...om.sc.a];
