@@ -137,6 +137,8 @@ const BBS_KEY = process.env.BIGBALLS_KEY;
 const BBS_LEAGUE = { PL: "epl", PD: "laliga", BL1: "bundesliga", FL1: "ligue1", SA: "seriea", CL: "ucl" };
 const BBS_RUN_CAP = 420;              // stats requests per run, at most (shared across leagues)
 let BBS = null, bbsUsed = 0;
+const BBID = {};        // football-data.org match id -> Big Balls match id (to fetch goal events for settling scorer tips)
+const SC365 = {};       // football-data.org match id -> bet365 goalscorer prices { "Haaland, Erling": [anytime, first] }
 const LU = {};          // fd team id -> recent starting XIs [{ d, n: [names] }] from Big Balls line-ups (any competition)
 let INJ = null;         // normalised names of players Big Balls lists as injured
 const pname = n => (n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
@@ -186,7 +188,7 @@ async function loadShots(code, done, fdTeams) {
   for (const m of done) {
     const d = day(m.utcDate);
     const x = rows.find(r => Math.abs(new Date(r.day) - new Date(d)) <= 864e5 && sim(r.h, m.homeTeam.name) + sim(r.h, m.homeTeam.shortName || "") > .5 && sim(r.a, m.awayTeam.name) + sim(r.a, m.awayTeam.shortName || "") > .5);
-    if (x) games.push({ h: m.homeTeam.id, a: m.awayTeam.id, g: [m.score.fullTime.home, m.score.fullTime.away], x: raw(x), id: x.id, d: m.utcDate });
+    if (x) { games.push({ h: m.homeTeam.id, a: m.awayTeam.id, g: [m.score.fullTime.home, m.score.fullTime.away], x: raw(x), id: x.id, d: m.utcDate }); BBID[m.id] = x.id; }
   }
   // starting XIs for each team's recent games (to know who the regulars are), newest first
   for (const g of [...games].sort((a, b) => new Date(b.d) - new Date(a.d))) {
@@ -378,7 +380,7 @@ async function loadBet365() {
   const saved = await readJSON("data/bet365.json", null);
   if (!ODDSPAPI_KEY) return saved;
   const fresh = saved?.at && Date.now() - new Date(saved.at) < 20 * 3600e3;
-  if (fresh && !process.env.FORCE_ODDS) { console.log(`  bet365: reusing prices from ${saved.at}`); return saved; }
+  if (fresh && !process.env.FORCE_ODDS && !process.env.FORCE_B365) { console.log(`  bet365: reusing prices from ${saved.at}`); return saved; }
   const opc = await readJSON("data/oddspapi-cache.json", {});
   const month = new Date().toISOString().slice(0, 7);
   const usage = { used: opc.month === month ? opc.used || 0 : 0 };
@@ -421,7 +423,13 @@ async function loadBet365() {
       if (over < 1 || over > 1.15) continue;
       for (const [key, pr] of got) p[key] = pr;
     }
-    if (Object.keys(p).length) events.push({ t: f.tournamentId, start: f.startTime, h, a, p });
+    const sc = {};
+    for (const [mid, slot] of [[10730, 0], [10731, 1]]) {
+      const m = mk[mid]; if (!m || m.marketActive === false) continue;
+      for (const o of Object.values(m.outcomes || {})) for (const [pid, pl] of Object.entries(o.players || {}))
+        if (pid !== "0" && pl?.playerName && pl.price > 1 && pl.active !== false) (sc[pl.playerName] ??= [null, null])[slot] = pl.price;
+    }
+    if (Object.keys(p).length) events.push({ t: f.tournamentId, start: f.startTime, h, a, p, ...(Object.keys(sc).length ? { sc } : {}) });
   }
   await fs.writeFile("data/oddspapi-cache.json", JSON.stringify({ ...opc, month, used: usage.used }));
   if (!events.length) { console.warn("  bet365: no prices this run"); return saved; }
@@ -441,6 +449,7 @@ function addBet365(code, m, o) {
     if (sh >= .5 && sa >= .5 && sh + sa >= 1.5 && sh + sa > bestS) { bestS = sh + sa; best = e; }
   }
   if (!best) return o;
+  if (best.sc) SC365[m.id] = best.sc;
   o = o ? JSON.parse(JSON.stringify(o)) : {};
   for (const [key, price] of Object.entries(best.p)) {
     const cur = o[key]?.all?.filter(x => x[0] !== "bet365") || [];
@@ -475,13 +484,14 @@ async function buildLeague(code, cache, prev) {
   const addr = Object.fromEntries((cache.teams[code]?.list || []).map(t => [t.id, t]));
 
   // Top scorers (goals + assists)
-  const players = {};
+  const players = {}, SCOR = {};   // SCOR: fd team id -> every player with a goal (for the goalscorer model)
   try {
-    const { scorers } = await fd(`/competitions/${code}/scorers`, { limit: 40 });
-    for (const s of scorers || []) {
+    const { scorers } = await fd(`/competitions/${code}/scorers`, { limit: 120 });
+    (scorers || []).forEach((s, i) => {
       const team = teamName(s.team);
-      (players[team] ??= []).push({ id: s.player.id, name: s.player.name, g: s.goals || 0, a: s.assists || 0, apps: s.playedMatches || 0 });
-    }
+      if (i < 40) (players[team] ??= []).push({ id: s.player.id, name: s.player.name, g: s.goals || 0, a: s.assists || 0, apps: s.playedMatches || 0 });
+      if (s.goals > 0) (SCOR[s.team.id] ??= []).push({ n: s.player.name, g: s.goals, pen: s.penalties || 0, apps: Math.max(1, s.playedMatches || 1) });
+    });
     for (const k of Object.keys(players)) players[k] = players[k].sort((x, y) => (y.g + y.a) - (x.g + x.a)).slice(0, 4);
   } catch (e) { console.warn("scorers:", e.message); Object.assign(players, prev?.players || {}); }
 
@@ -632,13 +642,35 @@ async function buildLeague(code, cache, prev) {
     return { players: keyOut, others: Math.min(3, others.length),
       all: list.map(x => `${x.name}${x.why ? " – " + x.why : ""}`) };
   };
+  // goalscorer candidates: each player's scoring rate when he plays (share of his team's goals per game),
+  // how likely he is to play (starts in the last 6 line-ups), and whether he's injured
+  const gp = {}, gfor = {};
+  for (const m of done) for (const [t, g] of [[m.homeTeam.id, m.score.fullTime.home], [m.awayTeam.id, m.score.fullTime.away]]) { gp[t] = (gp[t] || 0) + 1; gfor[t] = (gfor[t] || 0) + g; }
+  const sameP = (a, b) => { const x = pname(a).split(" "), y = pname(b).split(" "); if (!x[0] || !y[0]) return false;
+    if (x.join(" ") === y.join(" ")) return true;
+    const xs = x[x.length - 1], ys = y[y.length - 1];
+    if (x.length === 1 || y.length === 1) return x.length === 1 ? y.includes(x[0]) : x.includes(y[0]);
+    return xs === ys && x[0][0] === y[0][0]; };
+  const scorerPool = team => {
+    const list = SCOR[team.id] || [], P = gp[team.id] || 0, GF = gfor[team.id] || 0; if (!list.length || P < 3 || GF < 3) return [];
+    const seen = new Set(), lu = (LU[team.id] || []).sort((a, b) => new Date(b.d) - new Date(a.d)).filter(x => !seen.has(x.d) && seen.add(x.d)).slice(0, 6);
+    const injured = code === "PL" ? (fplInj[team.id] || []).flatMap(x => [x.full, x.name]) : null;
+    return list.map(s => {
+      const rate = Math.min(.65, (s.g / (s.apps + 1)) / (GF / P));
+      const starts = lu.length >= 3 ? lu.filter(x => x.n.some(n => sameP(n, s.n))).length : null;
+      const play = starts != null ? .2 + .8 * starts / lu.length : Math.min(1, s.apps / P);
+      const out = injured ? injured.some(n => sameP(n, s.n)) : !!(INJ?.size && (INJ.has(pname(s.n)) || [...INJ].some(n => sameP(n, s.n))));
+      return { n: s.n, rate: +rate.toFixed(3), play: +play.toFixed(2), out, pen: s.pen };
+    }).filter(x => !x.out).sort((a, b) => b.rate * b.play - a.rate * a.play).slice(0, 8);
+  };
   const prevWx = Object.fromEntries((prev?.matches || []).filter(x => x.wx).map(x => [x.id, x.wx]));
   const outMatches = next.map(m => {
     const wx = weather[m.id] || prevWx[m.id] || null; // keep last forecast if the weather service had a blip
     return { id: m.id, date: m.utcDate, ...ukDate(m.utcDate), h: teamName(m.homeTeam), a: teamName(m.awayTeam),
       v: addr[m.homeTeam.id]?.venue || "", w: weatherKey(wx), wx, odds: addBet365(code, m, oddsByMatch[m.id] || null),
       rest: { h: restDays(m.homeTeam.id, m.utcDate), a: restDays(m.awayTeam.id, m.utcDate) },
-      inj: { h: injSide(m.homeTeam), a: injSide(m.awayTeam) } };
+      inj: { h: injSide(m.homeTeam), a: injSide(m.awayTeam) },
+      scp: { h: scorerPool(m.homeTeam), a: scorerPool(m.awayTeam) } };
   });
 
   const results = {}; for (const m of done) results[m.id] = { hg: m.score.fullTime.home, ag: m.score.fullTime.away, ...(GAMESTATS[`${m.homeTeam.id}-${m.awayTeam.id}`] || {}) };
@@ -689,6 +721,29 @@ async function main() {
     console.log(`  Champions League: corners & cards from domestic leagues for ${k}/${Object.keys(CLg.teams || {}).length} teams`);
   }
 
+  // anytime / first goalscorer chances: the team's expected goals (from the model) split by each player's scoring rate
+  // and how likely he is to play. P(scores) = 1 - e^-mu; P(first) = mu / total goals x P(any goal).
+  const sameName = (a, b) => { const x = pname(a).split(" "), y = pname(b).split(" "); if (!x[0] || !y[0]) return false;
+    if (x.join(" ") === y.join(" ")) return true; const xs = x[x.length - 1], ys = y[y.length - 1];
+    if (x.length === 1 || y.length === 1) return x.length === 1 ? y.includes(x[0]) : x.includes(y[0]);
+    return xs === ys && x[0][0] === y[0][0]; };
+  const b365name = n => n.includes(",") ? n.split(",").map(s => s.trim()).reverse().join(" ") : n;   // "Haaland, Erling" -> "Erling Haaland"
+  function scorerProbs(m, r, L) {
+    const om = (L.matches || []).find(x => x.id === m.id); if (!om?.scp) return null;
+    const tot = r.lh + r.la, pAny = 1 - Math.exp(-tot), prices = SC365[m.id] || {}, pk = Object.keys(prices);
+    const side = (pool, lam, team) => (pool || []).map(s => {
+      const mu = lam * s.rate * s.play, k = pk.find(n => sameName(b365name(n), s.n)), pr = k ? prices[k] : [null, null];
+      return { n: s.n, t: team, p: r4(1 - Math.exp(-mu)), pf: r4(mu / tot * pAny), b: pr[0], bf: pr[1] };
+    }).sort((a, b) => b.p - a.p).slice(0, 5);
+    om.sc = { h: side(om.scp.h, r.lh, m.h), a: side(om.scp.a, r.la, m.a) };
+    const all = [...om.sc.h, ...om.sc.a];
+    const top = [...all].sort((a, b) => b.p - a.p)[0];
+    const value = [
+      ...all.filter(x => x.b && x.p >= .2 && x.p * x.b - 1 >= .10).map(x => ({ name: x.n, team: x.t, type: "any", p: x.p, b: x.b, edge: r4(x.p * x.b - 1) })),
+      ...all.filter(x => x.bf && x.pf >= .1 && x.pf * x.bf - 1 >= .15).map(x => ({ name: x.n, team: x.t, type: "first", p: x.pf, b: x.bf, edge: r4(x.pf * x.bf - 1) })),
+    ].sort((a, b) => b.edge - a.edge).slice(0, 2);
+    return { pick: top && top.p >= .2 ? { name: top.n, team: top.t, p: top.p, b: top.b ?? null, k: top.b ? "bet365" : null } : null, value };
+  }
   // the site's tip for each extra market (same choice as the Tips tab), saved so they get a record too
   function extraPicks(mk, r, code) {
     const get = k => mk.find(x => x.key === k), pick = (a, b) => { const x = get(a), y = get(b); if (!x || !y) return null; const z = x.p >= y.p ? x : y; return { key: z.key, p: r4(z.p), b: z.o?.b ?? null, k: z.o?.k ?? null }; };
@@ -728,6 +783,7 @@ async function main() {
       if (new Date(m.date) <= now) continue; // frozen at kick-off
       const r = TM.model(m, Lc, TM.outFor(Lc, m)); if (!r) continue;
       m._r = r;
+      const sc = scorerProbs(m, r, L);
       const mk = TM.markets(m), tipKey = TM.resultTip(m, r), tip = mk.find(x => x.key === tipKey);
       const value = mk.map(x => ({ x, e: TM.edgeOf(x) })).filter(v => v.e != null && v.e >= .03 && v.x.pm >= .2)
         .map(v => ({ key: v.x.key, b: v.x.o.b, k: v.x.o.k, edge: r4(v.e) }));
@@ -737,7 +793,7 @@ async function main() {
         pure: { 1: r4(r.pure.pH), X: r4(r.pure.pD), 2: r4(r.pure.pA), O25: r4(r.pure.o25), BY: r4(r.pure.btts) },
         mkt: hasMkt ? { 1: r4(TM.mktProb(m, "1")), X: r4(TM.mktProb(m, "X")), 2: r4(TM.mktProb(m, "2")) } : null,
         tip: { key: tipKey, p: r4(tip.p), b: tip.o?.b ?? null, k: tip.o?.k ?? null }, // best bookie price just before kick-off score: { hg: r.pred[0], ag: r.pred[1], p: r4(r.pred[2]) },
-        value, x: extraPicks(mk, r, L.code), res: byId.get(m.id)?.res || null });
+        value, x: { ...extraPicks(mk, r, L.code), ...(sc?.pick ? { scorer: sc.pick } : {}) }, sv: sc?.value || [], res: byId.get(m.id)?.res || null });
     }
   }
   let graded = 0;
@@ -747,6 +803,23 @@ async function main() {
     else if (e.res && r && e.res.c == null && r.c != null) e.res = { ...e.res, c: r.c, k: r.k }; // corners & cards arrive a day or two after the score
     if (e.res) graded++;
   }
+  // who scored: Big Balls goal events (own goals and missed penalties don't count), for games with a scorer tip
+  let evUsed = 0;
+  for (const e of byId.values()) {
+    if (!e.res || e.res.sc || !(e.x?.scorer || e.sv?.length)) continue;
+    if (e.res.hg + e.res.ag === 0) { e.res = { ...e.res, sc: [], fs: null }; continue; }
+    const bid = BBID[e.id]; if (!bid || !BBS_KEY || evUsed >= 80 || bbsUsed > BBS_RUN_CAP + 100) continue;
+    evUsed++;
+    const ev = await bbsGet(`/v1/matches/${bid}/events?sport=football`);
+    const goals = (ev?.data || []).filter(g => g.event_type === "Goal" && g.player_name && !/own|missed/i.test(g.event_detail || ""))
+      .sort((a, b) => (a.elapsed + (a.elapsed_extra || 0) / 100) - (b.elapsed + (b.elapsed_extra || 0) / 100));
+    const all = (ev?.data || []).filter(g => g.event_type === "Goal" && !/missed/i.test(g.event_detail || "")).length;
+    if (all < e.res.hg + e.res.ag) continue;   // events not complete yet, try next run
+    e.res = { ...e.res, sc: [...new Set(goals.map(g => g.player_name))], fs: goals[0]?.player_name ?? null };
+  }
+  if (evUsed) console.log(`Scorers: goal events fetched for ${evUsed} games`);
+  // keep only the scorer list in the page data (not the inputs used to make it)
+  for (const L of leagues) for (const m of L.matches || []) delete m.scp;
   const entries = [...byId.values()].sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-3000);
   await fs.writeFile("data/history.json", JSON.stringify({ updated: new Date().toISOString(), entries }));
   console.log(`History: ${entries.length} predictions saved, ${graded} with results`);

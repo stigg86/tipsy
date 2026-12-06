@@ -236,6 +236,19 @@
     return m[2] === "O" ? n > +m[3] : n < +m[3];
   }
 
+  // goalscorer tips: pick = { name, type: "any" | "first" }, res.sc = scorers (no own goals), res.fs = first scorer
+  const pn = n => (n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z ]/g, " ").replace(/\s+/g, " ").trim();
+  function sameName(a, b) {
+    const x = pn(a).split(" "), y = pn(b).split(" "); if (!x[0] || !y[0]) return false;
+    if (x.join(" ") === y.join(" ")) return true;
+    if (x.length === 1 || y.length === 1) return x.length === 1 ? y.includes(x[0]) : x.includes(y[0]);
+    return x[x.length - 1] === y[y.length - 1] && x[0][0] === y[0][0];
+  }
+  function settleScorer(pick, res) {
+    if (!res || !Array.isArray(res.sc)) return null;
+    return pick.type === "first" ? !!res.fs && sameName(res.fs, pick.name) : res.sc.some(n => sameName(n, pick.name));
+  }
+
   G.TipsyModel = { timing, simulateSeason, WX, RHO, W_MARKET_TIP, W_MODEL_VALUE, formPPG, formFactor, pois, nbOver, prepLeague, outFor, playerHit, scoreProbs,
-    mktProb, fitMarket, lambdas, model, markets, blendP, credible, edgeOf, grade, resultTip, settle, settleRes };
+    mktProb, fitMarket, lambdas, model, markets, blendP, credible, edgeOf, grade, resultTip, settle, settleRes, settleScorer, sameName };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -6,6 +6,10 @@ on:
                                  # (odds, bet365 and other paid-for calls have their own refresh limits)
   workflow_dispatch:             # "Run workflow" button on the Actions tab
     inputs:
+      force_b365:
+        description: "Fetch fresh bet365 prices now (1–2 OddsPapi requests)"
+        required: false
+        default: "false"
       force_odds:
         description: "Refresh bookmaker odds even if under 6 hours old"
         required: false
@@ -49,6 +53,7 @@ jobs:
           BIGBALLS_KEY: ${{ secrets.BIGBALLS_KEY }}
           LEAGUES: ${{ vars.LEAGUES }}
           FORCE_ODDS: ${{ github.event.inputs.force_odds == 'true' && '1' || '' }}
+          FORCE_B365: ${{ github.event.inputs.force_b365 == 'true' && '1' || '' }}
         run: node scripts/build.mjs
 
       - name: All-sports best bets (once a day)
