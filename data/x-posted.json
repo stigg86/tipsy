@@ -12,6 +12,40 @@
    "key": "2026-12-05",
    "at": "2026-12-05T19:40:00Z",
    "skipped": true
+  },
+  {
+   "type": "tips",
+   "key": "2026-12-06",
+   "day": "2026-12-06",
+   "id": "2129490322568966475",
+   "at": "2026-12-06T08:17:11.295Z",
+   "meta": {
+    "legs": [
+     {
+      "id": 558505,
+      "key": "1"
+     },
+     {
+      "id": 558499,
+      "key": "1X"
+     },
+     {
+      "id": 564768,
+      "key": "1X"
+     },
+     {
+      "id": 560681,
+      "key": "1X"
+     },
+     {
+      "id": 560672,
+      "key": "X2"
+     }
+    ],
+    "price": 3.238758400000001,
+    "book": "bet365"
+   },
+   "text": "Tipsy's picks for Sunday ⚽\n\n🇮🇹 Genoa or draw v Torino @ 1.28\n🇪🇸 Osasuna or draw v Elche @ 1.25\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Everton or draw v Fulham @ 1.36\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Arsenal or draw at Tottenham @ 1.22\n🇮🇹 Milan to beat Parma @ 1.22\n\n5-fold best odds @ 3.24 with bet365\n\n18+ BeGambleAware"
   }
  ]
 }
