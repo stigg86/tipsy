@@ -1239,7 +1239,7 @@ function extraPane(h,hos){
   const rows=XMK.map(([k,icon,name])=>{const bs=X[k],w=bs.filter(b=>b.won).length,pl=bs.reduce((t,b)=>t+(b.price?(b.won?(b.price-1)*STAKE:-STAKE):0),0);
     if(!bs.length)return `<div class="rb"><span>${icon} ${name}</span><span class="mute">starts now</span><b class="mute">–</b></div>`;
     return `<details class="rbd"><summary class="rb"><span>${icon} ${name} <span class="chev">›</span></span><span class="mute">${w} of ${bs.length}</span><b>${Math.round(w/bs.length*100)}%</b></summary>
-      ${k==="value"?`<small class="mute">Value bets are bigger prices, so they win less often but pay more when they do.</small>`:""}
+      ${k==="value"?`<small class="mute">Value bets are bigger prices, so they win less often but pay more when they do.</small>${clvRow(h,e=>e.value||[],"value bets")}`:""}
       <div class="betlist">${weekGroups(bs)}</div></details>`;}).join("");
   // other sports: Best-tab picks, settled from ESPN
   const E=((hos&&hos.entries)||[]).filter(e=>e.res&&e.price>1),bySp={};
@@ -1274,10 +1274,30 @@ function renderRecord(h){
     <div class="rpane" data-rp="main">${order.map(n=>`<details class="rbd"><summary class="rb"><span>${esc(n)} <span class="chev">›</span></span><span class="mute">${by[n].w} of ${by[n].n}</span><b>${Math.round(by[n].w/by[n].n*100)}%</b></summary>
       <div class="betlist">${weekGroups(by[n].bets)}</div></details>`).join("")}
       <small class="mute">All football, using Tipsy's main tip for each match. Other sports aren't included.</small>
+      ${clvRow(h)}
       ${weekTweet(g)?`<a class="xbtn" target="_blank" rel="noopener" href="${xIntent(weekTweet(g))}">Post this week's results on 𝕏</a>`:""}</div>
     <div class="rpane" data-rp="extra" hidden>${extraPane(h,HOS)}</div></div>`;
 }
 let HOS=null,REC_HEAD=null;
+// closing-price check: did Tipsy's price when it gave the tip beat the last price before kick-off?
+// Beating the closing price over many bets is the standard sign that a model has a real edge.
+function clvStats(h,pick){
+  const out=[];
+  for(const e of ((h&&h.entries)||[]).filter(e=>e.res))for(const t of pick(e)){
+    if(!(t&&t.b0>1&&t.b>1&&t.t0))continue;
+    if(Date.parse(e.date)-Date.parse(t.t0)<3*3600e3)continue;   // only tips given at least 3 hours before kick-off
+    out.push(t.b0/t.b-1);
+  }
+  return {n:out.length,beat:out.filter(x=>x>0).length,avg:out.length?out.reduce((a,b)=>a+b,0)/out.length:0};
+}
+function clvRow(h,pick=e=>[e.tip],what="tips"){
+  const c=clvStats(h,pick),pctS=v=>(v>=0?"+":"−")+Math.abs(v*100).toFixed(1)+"%";
+  const head=`<span>📈 Beat the closing price</span>`;
+  if(c.n<20)return `<div class="rb clv">${head}<span class="mute">collecting${c.n?` · ${c.n} so far`:""}</span><b class="mute">–</b></div>
+    <small class="mute">Compares the best price when Tipsy gave each ${what.replace(/s$/,"")} with the last price before kick-off. Getting a better price than the market settles on is the clearest sign of a real edge. Started 6 Dec 2026.</small>`;
+  return `<div class="rb clv">${head}<span class="mute">${c.beat} of ${c.n} ${what} · average ${pctS(c.avg)}</span><b>${Math.round(c.beat/c.n*100)}%</b></div>
+    <small class="mute">Best price when Tipsy gave the ${what.replace(/s$/,"")} vs the last price before kick-off. Over time, beating the closing price is the clearest sign of a real edge.</small>`;
+}
 // results by sport: football from Tipsy's own tips, other sports from the Best tab's picks (Pinnacle price, £5 each)
 function sportTable(h,hos){
   const pctTxt=(a,b)=>b?Math.round(a/b*100)+"%":"–";

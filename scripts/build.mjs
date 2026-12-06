@@ -743,7 +743,7 @@ async function buildLeague(code, cache, prev) {
     if (hg > ag) { h.w++; a.l++; h.pts += 3; } else if (ag > hg) { a.w++; h.l++; a.pts += 3; } else { h.d++; a.d++; h.pts++; a.pts++; }
   }
   const toPlay = matches.filter(m => ["SCHEDULED", "TIMED", "POSTPONED"].includes(m.status)).map(m => ({ id: m.id, h: teamName(m.homeTeam), a: teamName(m.awayTeam) }));
-  return { _results: results, _table: table, _toPlay: toPlay, code, name: info.name, round: md ? `Matchday ${md}` : (prev?.round || ""), teams,
+  return { _results: results, _table: table, _toPlay: toPlay, oddsAt: cache.oddsAt?.[code] || null, code, name: info.name, round: md ? `Matchday ${md}` : (prev?.round || ""), teams,
     players: Object.keys(players).length ? players : (prev?.players || {}),
     matches: outMatches.length ? outMatches : (prev?.matches || []) };
 }
@@ -810,6 +810,11 @@ async function main() {
     ].sort((a, b) => b.edge - a.edge).slice(0, 2);
     return { pick: top && top.p >= .2 ? { name: top.n, team: top.t, p: top.p, b: top.b ?? null, k: top.b ? "bet365" : null } : null, value };
   }
+  // price when a tip / value bet was first given (kept while the same pick stays on), for the closing-price comparison
+  function firstSeen(old, price) {
+    if (old && (old.b0 > 1 || old.b > 1)) return { b0: old.b0 ?? old.b, t0: old.t0 ?? null };
+    return price > 1 ? { b0: price, t0: new Date().toISOString() } : {};
+  }
   // the site's tip for each extra market (same choice as the Tips tab), saved so they get a record too
   function extraPicks(mk, r, code) {
     const get = k => mk.find(x => x.key === k), pick = (a, b) => { const x = get(a), y = get(b); if (!x || !y) return null; const z = x.p >= y.p ? x : y; return { key: z.key, p: r4(z.p), b: z.o?.b ?? null, k: z.o?.k ?? null }; };
@@ -853,13 +858,16 @@ async function main() {
       const mk = TM.markets(m), tipKey = TM.resultTip(m, r), tip = mk.find(x => x.key === tipKey);
       const value = mk.map(x => ({ x, e: TM.edgeOf(x) })).filter(v => v.e != null && v.e >= .03 && v.x.pm >= .2)
         .map(v => ({ key: v.x.key, b: v.x.o.b, k: v.x.o.k, edge: r4(v.e) }));
-      const hasMkt = TM.mktProb(m, "1") != null;
+      const hasMkt = TM.mktProb(m, "1") != null, prev = byId.get(m.id);
       byId.set(m.id, { id: m.id, lg: L.name, date: m.date, h: m.h, a: m.a,
         p: { 1: r4(r.pH), X: r4(r.pD), 2: r4(r.pA), O25: r4(r.o25), BY: r4(r.btts) },
         pure: { 1: r4(r.pure.pH), X: r4(r.pure.pD), 2: r4(r.pure.pA), O25: r4(r.pure.o25), BY: r4(r.pure.btts) },
         mkt: hasMkt ? { 1: r4(TM.mktProb(m, "1")), X: r4(TM.mktProb(m, "X")), 2: r4(TM.mktProb(m, "2")) } : null,
-        tip: { key: tipKey, p: r4(tip.p), b: tip.o?.b ?? null, k: tip.o?.k ?? null }, // best bookie price just before kick-off score: { hg: r.pred[0], ag: r.pred[1], p: r4(r.pred[2]) },
-        value, x: { ...extraPicks(mk, r, L.code), ...(sc?.pick ? { scorer: sc.pick } : {}) }, sv: sc?.value || [], res: byId.get(m.id)?.res || null });
+        // b: best bookie price at the last update before kick-off (≈ closing price, bt = when those odds were fetched)
+        // b0/t0: the price when Tipsy first gave this tip, kept from earlier runs, to measure "beating the closing price"
+        tip: { key: tipKey, p: r4(tip.p), b: tip.o?.b ?? null, k: tip.o?.k ?? null, bt: L.oddsAt ? new Date(L.oddsAt).toISOString() : null, ...firstSeen(prev?.tip?.key === tipKey ? prev.tip : null, tip.o?.b) },
+        score: { hg: r.pred[0], ag: r.pred[1], p: r4(r.pred[2]) },
+        value: value.map(v => ({ ...v, ...firstSeen((prev?.value || []).find(x => x.key === v.key), v.b) })), x: { ...extraPicks(mk, r, L.code), ...(sc?.pick ? { scorer: sc.pick } : {}) }, sv: sc?.value || [], res: byId.get(m.id)?.res || null });
     }
   }
   let graded = 0;
