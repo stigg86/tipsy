@@ -23,7 +23,8 @@ const DRY = !!process.env.DRY_RUN, CHECK = !!process.env.CHECK_X, ONLY = process
 if (!DRY && !["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"].every(k => process.env[k])) { console.log("X keys not set, skipping tweets"); process.exit(0); }
 
 const STATE = "data/x-posted.json";
-const SITE = "tipsy-tips.com", FOOT = `\n\n18+ BeGambleAware`;
+// "/?x" makes X fetch the page fresh (it cached the bare domain before the preview card existed)
+const SITE = "tipsy-tips.com/?x", FOOT = `\n\n18+ BeGambleAware`;
 
 // Bookies' official X accounts (checked Dec 2026). Bookies not listed are named without a tag.
 const HANDLES = {
