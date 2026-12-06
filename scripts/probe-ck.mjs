@@ -1,10 +1,10 @@
-const BB = { Authorization: `Bearer ${process.env.BIGBALLS_KEY}` };
-const g = async p => { const r = await fetch("https://api.bigballsdata.com" + p, { headers: BB }); return { s: r.status, j: await r.json().catch(() => null) }; };
-let r = await g("/v1/matches/427069ea-ca93-49d3-982f-8f2b98a86a03/statistics?sport=football");
-console.log("STATS", r.s, JSON.stringify(r.j).slice(0, 1500));
-r = await g("/v1/matches?sport=football&league=epl&status=finished&limit=5");
-console.log("LIST", r.s, JSON.stringify((r.j?.data || []).map(m => [m.kickoff_utc, m.home?.name, m.away?.name, m.status])));
-r = await g("/v1/matches?sport=football&league=epl&date=2026-12-06&limit=20");
-console.log("TODAY", r.s, JSON.stringify((r.j?.data || []).map(m => [m.id, m.kickoff_utc, m.home?.name, m.status])));
-const id = r.j?.data?.find(m => m.status === "finished")?.id;
-if (id) { r = await g(`/v1/matches/${id}/statistics?sport=football`); console.log("TODAYSTATS", r.s, JSON.stringify(r.j).slice(0, 800)); }
+const g = async u => { const r = await fetch(u); return r.json().catch(() => null); };
+for (const lg of ["eng.1", "uefa.champions"]) {
+  const sb = await g(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${lg === "eng.1" ? "20261206" : "20261126"}`);
+  const e = sb?.events?.find(x => x.status?.type?.completed);
+  console.log("SB", lg, sb?.events?.length, e?.name, e?.id, JSON.stringify(e?.competitions?.[0]?.competitors?.map(c => [c.homeAway, c.team?.displayName, c.team?.shortDisplayName, c.score])));
+  if (!e) continue;
+  const s = await g(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/summary?event=${e.id}`);
+  console.log("KEY", JSON.stringify((s?.keyEvents || []).filter(k => k.scoringPlay || /goal/i.test(k.type?.text || "")).map(k => [k.clock?.displayValue, k.type?.text, k.ownGoal, k.penaltyKick, k.participants?.map(p => p.athlete?.displayName), k.team?.displayName])));
+  console.log("STATS", JSON.stringify(s?.boxscore?.teams?.map(t => [t.team?.displayName, (t.statistics || []).filter(x => /corner|yellow|red/i.test(x.name)).map(x => [x.name, x.displayValue])])));
+}
