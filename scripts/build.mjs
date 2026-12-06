@@ -812,7 +812,7 @@ async function main() {
   }
   // price when a tip / value bet was first given (kept while the same pick stays on), for the closing-price comparison
   function firstSeen(old, price) {
-    if (old && (old.b0 > 1 || old.b > 1)) return { b0: old.b0 ?? old.b, t0: old.t0 ?? null };
+    if (old && (old.b0 > 1 || old.b > 1)) return { b0: old.b0 ?? old.b, t0: old.t0 ?? new Date().toISOString() };
     return price > 1 ? { b0: price, t0: new Date().toISOString() } : {};
   }
   // the site's tip for each extra market (same choice as the Tips tab), saved so they get a record too
