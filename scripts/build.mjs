@@ -157,6 +157,12 @@ async function bbsGet(path) {
   if (r.status === 429) { console.warn("  shots: Big Balls rate limit reached, carrying on next run"); bbsUsed = 1e9; return null; }
   return r.ok ? r.json().catch(() => null) : null;
 }
+// total corners and cards (yellow + red) from a Big Balls statistics block, to settle corners & cards tips
+function ckOf(H, A) {
+  const num = (o, re) => { for (const [k, v] of Object.entries(o || {})) if (re.test(k) && v != null && !isNaN(+v)) return +v; return null; };
+  const c = [num(H, /corner/i), num(A, /corner/i)], y = [num(H, /yellow/i), num(A, /yellow/i)], r = [num(H, /red/i), num(A, /red/i)];
+  return { ...(c[0] != null && c[1] != null ? { c: c[0] + c[1] } : {}), ...(y[0] != null && y[1] != null ? { k: y[0] + y[1] + (r[0] || 0) + (r[1] || 0) } : {}), ck: 1 };
+}
 async function loadShots(code, done, fdTeams) {
   const lg = BBS_LEAGUE[code]; if (!BBS_KEY || !lg) return {};
   BBS ??= await readJSON("data/bbs-cache.json", { matches: {} });
@@ -178,7 +184,7 @@ async function loadShots(code, done, fdTeams) {
     const H = st?.data?.home, A = st?.data?.away;
     if (!H || !A || H.shots_on_target == null) { BBS.matches[m.id] = { lg, day: day(m.kickoff_utc), h: m.home.name, a: m.away.name, none: true }; continue; }
     BBS.matches[m.id] = { lg, day: day(m.kickoff_utc), h: m.home.name, a: m.away.name, hg: m.score?.home, ag: m.score?.away,
-      hs: H.total_shots, as: A.total_shots, hsot: H.shots_on_target, asot: A.shots_on_target };
+      hs: H.total_shots, as: A.total_shots, hsot: H.shots_on_target, asot: A.shots_on_target, ...ckOf(H, A) };
   }
   // 3) line them up with football-data.org's matches (same day, both team names alike) and build an xG-style rating
   const rows = Object.entries(BBS.matches).filter(([, x]) => x.lg === lg && !x.none).map(([id, x]) => ({ id, ...x }));
@@ -754,8 +760,8 @@ async function main() {
   function extraPicks(mk, r, code) {
     const get = k => mk.find(x => x.key === k), pick = (a, b) => { const x = get(a), y = get(b); if (!x || !y) return null; const z = x.p >= y.p ? x : y; return { key: z.key, p: r4(z.p), b: z.o?.b ?? null, k: z.o?.k ?? null }; };
     const out = { goals: pick("O25", "U25"), btts: pick("BY", "BN"), goals15: pick("O15", "U15"), goals35: pick("O35", "U35") };
-    // corners & cards are settled from Football-Data.co.uk, which has no Champions League file
-    const c = code !== "CL" && r.cMu && pick("CO9.5", "CU9.5"), k = code !== "CL" && r.kMu && pick("KO3.5", "KU3.5");
+    // corners & cards are settled from Football-Data.co.uk, or Big Balls match stats (which also cover the Champions League)
+    const c = r.cMu && pick("CO9.5", "CU9.5"), k = r.kMu && pick("KO3.5", "KU3.5");
     if (c) out.corners = { ...c, mu: Math.round(r.cMu * 10) / 10 };
     if (k) out.cards = { ...k, mu: Math.round(r.kMu * 10) / 10 };
     return out;
@@ -809,6 +815,19 @@ async function main() {
     else if (e.res && r && e.res.c == null && r.c != null) e.res = { ...e.res, c: r.c, k: r.k }; // corners & cards arrive a day or two after the score
     if (e.res) graded++;
   }
+  // corners & cards from Big Balls' match stats when Football-Data.co.uk hasn't published the game yet (and for the Champions League)
+  let ckUsed = 0;
+  const needsCK = e => e.x?.corners || e.x?.cards || (e.value || []).some(v => /^[CK][OU]/.test(v.key));
+  for (const e of byId.values()) {
+    if (!e.res || e.res.c != null || !needsCK(e)) continue;
+    const bid = BBID[e.id], st = bid && BBS?.matches?.[bid]; if (!st) continue;
+    if (!st.ck && BBS_KEY && ckUsed < 60) {   // stored before corners & cards were kept: fetch the stats again
+      ckUsed++; const j = await bbsGet(`/v1/matches/${bid}/statistics?sport=football`);
+      if (j?.data?.home && j?.data?.away) Object.assign(st, ckOf(j.data.home, j.data.away));
+    }
+    if (st.c != null && st.k != null) e.res = { ...e.res, c: st.c, k: st.k };
+  }
+  if (ckUsed) { console.log(`Corners & cards: refetched stats for ${ckUsed} games`); await fs.writeFile("data/bbs-cache.json", JSON.stringify(BBS)); }
   // who scored: Big Balls goal events (own goals and missed penalties don't count), for games with a scorer tip
   let evUsed = 0;
   for (const e of byId.values()) {
