@@ -2,7 +2,7 @@
 //   tips     daily, ~3h before the first tipped kick-off: strongest tips as an acca, best bookie tagged, with link
 //   value    daily from 12:00 UK: the biggest value edge of the day (+ a reply with the link)
 //   builder  Fri/Sat/Sun from 11:00 UK: most corners and cards expected (bet-builder stats)
-//   trebles  Saturday ~2.5h before the first kick-off: a safe treble and a long-shot treble (+ reply with link)
+//   trebles  Saturday ~2.5h before the first kick-off: a lower-risk treble and a long-shot treble (+ reply with link)
 //   table    Monday from 12:00 UK: Premier League title / top 4 / relegation chances from 10,000 simulations
 //   recap    Tuesday from 10:00 UK: last Tue–Mon week, every market, wins and losses, with link
 //   win      any time: quote-tweets our own value bet, long-shot treble or tips acca when it lands
@@ -177,7 +177,7 @@ function treblesPost() {
   if (!S || !Lg) return null;
   for (const f of [label, short]) {
   const line = (l, b) => `${FLAG[l.code] || "⚽"} ${f(l.key, l.e.h, l.e.a)} @ ${l.all.get(b).toFixed(2)}`;
-  const text = `${pickLine("Saturday trebles ⚽", "Two trebles for Saturday ⚽", "Saturday: one safe, one cheeky ⚽")}\n\n🛡️ Safe\n${S.legs.map(l => line(l, S.bb.b)).join("\n")}\n= ${S.bb.p.toFixed(2)} with ${who(S.bb.b)}\n\n` +
+  const text = `${pickLine("Saturday trebles ⚽", "Two trebles for Saturday ⚽", "Saturday: one steady, one cheeky ⚽")}\n\n🛡️ Lower risk\n${S.legs.map(l => line(l, S.bb.b)).join("\n")}\n= ${S.bb.p.toFixed(2)} with ${who(S.bb.b)}\n\n` +
     `🎯 Long shot\n${Lg.legs.map(l => line(l, Lg.bb.b)).join("\n")}\n= ${Lg.bb.p.toFixed(2)} with ${who(Lg.bb.b)}${FOOT}`;
   if (xLen(text) > 280) continue;
   return { type: "trebles", text, at: firstKO([...S.legs, ...Lg.legs]) - 2.5 * 3600e3, reply: `Both built from Tipsy's model, every tip tracked 👇\n${SITE}`,

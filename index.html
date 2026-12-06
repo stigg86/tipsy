@@ -143,6 +143,10 @@ footer a{color:inherit}
 .srow{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;padding:3px 0;border-bottom:1px solid var(--line)}
 .srow small{color:var(--mute)}
 
+footer .rg{display:flex;gap:10px;align-items:flex-start;text-align:left;margin:0 auto 12px;max-width:560px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+.age18{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;font:800 12px Inter,sans-serif}
+footer .rg a{color:inherit;font-weight:600}
+
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
 header.pitch{position:relative;overflow:hidden;padding:0;border:0;margin-bottom:18px;
@@ -422,7 +426,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <div>
       <label>How risky?</label>
       <div class="risk">
-        <button class="rbtn" data-risk="safe"><b>🛡 Safe</b><small>70–93% each</small></button>
+        <button class="rbtn" data-risk="safe"><b>🛡 Lower risk</b><small>70–93% each</small></button>
         <button class="rbtn" data-risk="balanced"><b>⚖️ Balanced</b><small>52–78% each</small></button>
         <button class="rbtn" data-risk="risky"><b>🔥 Risky</b><small>30–56%, bigger odds</small></button>
         <button class="rbtn" data-risk="value"><b>💎 Best value</b><small>likely winners priced too high</small></button>
@@ -471,7 +475,8 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <h3 class="profh">About the data</h3>
     <div class="note">Fixtures, tables, last-5 form, top scorers, UK bookmaker odds and kick-off weather refresh automatically. Premier League team news and xG come from the official Fantasy Premier League feed, and injured, suspended or doubtful regulars are taken into account automatically. Team news for La Liga, Bundesliga and Ligue 1 isn't in the free data yet. Percentages are model estimates, not certainties. 18+ · BeGambleAware.org</div>
   </details>
-  <footer><a href="https://x.com/tipsy__tips" target="_blank" rel="noopener">@tipsy__tips on 𝕏</a> · tipsy-tips.com<br>Sources: <span id="srcs"></span><br>For fun and info only. Never stake what you can't afford to lose.</footer>
+  <footer><div class="rg"><span class="age18" aria-label="18 plus only">18+</span><span>Tipsy is for adults only. These are model estimates, not certainties, and no bet is ever risk-free. Never stake what you can't afford to lose.<br>Need help with gambling? <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a> · <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare.org.uk</a> · National Gambling Helpline 0808 8020 133</span></div>
+<a href="https://x.com/tipsy__tips" target="_blank" rel="noopener">@tipsy__tips on 𝕏</a> · tipsy-tips.com<br>Sources: <span id="srcs"></span></footer>
 </div>
 
 <script src="model.js"></script>
@@ -776,7 +781,7 @@ const osSports=()=>{const now=Date.now(),c={};for(const m of Object.values(MATCH
   return Object.keys(c).sort((a,b)=>c[b]-c[a]);};
 const scopeOK=()=>autoScope==="football"||autoScope==="all"&&OS||osSports().includes(autoScope);
 const RISK={
-  safe:    {lo:.70,hi:.93, label:"Safe",       ok:k=>k!=="X"},
+  safe:    {lo:.70,hi:.93, label:"Lower risk", ok:k=>k!=="X"},
   balanced:{lo:.52,hi:.78, label:"Balanced",   ok:k=>!["12","X","U15"].includes(k)},
   risky:   {lo:.30,hi:.56, label:"Risky",      ok:k=>["1","2","X","O25","O35","BY"].includes(k)||/^(CO|KO)/.test(k)},
   value:   {lo:.20,hi:.95, label:"Best value", ok:()=>true},
