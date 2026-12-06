@@ -238,7 +238,9 @@ for (const [type, f] of Object.entries({ tips: tipsPost, value: valuePost, build
 }
 if (!ONLY || ONLY === "win") due.push(...winPosts());
 
-const isDue = p => !posted(p.type, p.key) && (now >= p.at || (p.type === "tips" && process.env.TWEET_NOW));
+// updates run every 2 hours, so post at the last update before the target time rather than the first one after it
+const EARLY = 105 * 60e3;
+const isDue = p => !posted(p.type, p.key) && (now >= p.at - EARLY || (p.type === "tips" && process.env.TWEET_NOW));
 for (const p of due) console.log(`--- ${p.type} (${xLen(p.text)} chars) ${posted(p.type, p.key) ? "already posted" : isDue(p) ? "due" : "from " + new Date(p.at).toISOString()}\n${p.text}${p.reply ? "\n  ↳ " + p.reply.replace(/\n/g, " ") : ""}`);
 if (DRY) process.exit(0);
 const ready = due.filter(isDue);
