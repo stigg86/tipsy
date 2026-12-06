@@ -815,34 +815,39 @@ async function main() {
     else if (e.res && r && e.res.c == null && r.c != null) e.res = { ...e.res, c: r.c, k: r.k }; // corners & cards arrive a day or two after the score
     if (e.res) graded++;
   }
-  // corners & cards from Big Balls' match stats when Football-Data.co.uk hasn't published the game yet (and for the Champions League)
-  let ckUsed = 0;
-  const needsCK = e => e.x?.corners || e.x?.cards || (e.value || []).some(v => /^[CK][OU]/.test(v.key));
+  // scorers, corners & cards straight after the game from ESPN's free match data (Football-Data.co.uk's corners & cards
+  // files only update a couple of times a week and have no Champions League; Big Balls no longer serves football on our plan)
+  const ESPN = { "Premier League": "eng.1", "Primera Division": "esp.1", "La Liga": "esp.1", "Bundesliga": "ger.1", "Ligue 1": "fra.1", "Serie A": "ita.1", "UEFA Champions League": "uefa.champions", "Champions League": "uefa.champions" };
+  const espnLg = name => ESPN[name] || Object.entries(ESPN).find(([k]) => sim(k, name) > .6)?.[1];
+  const needsCK = e => e.res.c == null && (e.x?.corners || e.x?.cards || (e.value || []).some(v => /^[CK][OU]/.test(v.key)));
+  const needsSC = e => !e.res.sc && (e.x?.scorer || e.sv?.length);
+  const boards = {}; let espnUsed = 0;
+  const getJ = async u => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
   for (const e of byId.values()) {
-    if (!e.res || e.res.c != null || !needsCK(e)) continue;
-    const bid = BBID[e.id], st = bid && BBS?.matches?.[bid]; if (!st) continue;
-    if (!st.ck && BBS_KEY && ckUsed < 60) {   // stored before corners & cards were kept: fetch the stats again
-      ckUsed++; const j = await bbsGet(`/v1/matches/${bid}/statistics?sport=football`);
-      if (j?.data?.home && j?.data?.away) Object.assign(st, ckOf(j.data.home, j.data.away));
+    if (!e.res || !(needsCK(e) || needsSC(e)) || espnUsed >= 150) continue;
+    if (e.res.hg + e.res.ag === 0 && !needsCK(e)) { e.res = { ...e.res, sc: [], fs: null }; continue; }
+    const lg = espnLg(e.lg); if (!lg) continue;
+    const d = new Date(e.date).toISOString().slice(0, 10).replace(/-/g, ""), bk = lg + d;
+    if (!(bk in boards)) { espnUsed++; boards[bk] = (await getJ(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${d}`))?.events || []; }
+    const tn = (c, side) => c?.competitions?.[0]?.competitors?.find(x => x.homeAway === side)?.team || {};
+    const ev = boards[bk].find(x => x.status?.type?.completed && [tn(x, "home").displayName, tn(x, "home").shortDisplayName].some(n => n && sim(n, e.h) > .5) && [tn(x, "away").displayName, tn(x, "away").shortDisplayName].some(n => n && sim(n, e.a) > .5));
+    if (!ev) continue;
+    espnUsed++;
+    const s = await getJ(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/summary?event=${ev.id}`); if (!s) continue;
+    if (needsSC(e)) {
+      const all = (s.keyEvents || []).filter(k => k.scoringPlay);
+      if (all.length >= e.res.hg + e.res.ag) {
+        const goals = all.filter(k => !/own goal/i.test(k.type?.text || "") && !k.ownGoal).map(k => k.participants?.[0]?.athlete?.displayName).filter(Boolean);
+        e.res = { ...e.res, sc: [...new Set(goals)], fs: goals[0] ?? null };
+      }
     }
-    if (st.c != null && st.k != null) e.res = { ...e.res, c: st.c, k: st.k };
+    if (needsCK(e)) {
+      const st = (s.boxscore?.teams || []).map(t => Object.fromEntries((t.statistics || []).map(x => [x.name, +x.displayValue])));
+      if (st.length === 2 && st.every(t => t.wonCorners != null && t.yellowCards != null))
+        e.res = { ...e.res, c: st[0].wonCorners + st[1].wonCorners, k: st[0].yellowCards + st[1].yellowCards + (st[0].redCards || 0) + (st[1].redCards || 0) };
+    }
   }
-  if (ckUsed) { console.log(`Corners & cards: refetched stats for ${ckUsed} games`); await fs.writeFile("data/bbs-cache.json", JSON.stringify(BBS)); }
-  // who scored: Big Balls goal events (own goals and missed penalties don't count), for games with a scorer tip
-  let evUsed = 0;
-  for (const e of byId.values()) {
-    if (!e.res || e.res.sc || !(e.x?.scorer || e.sv?.length)) continue;
-    if (e.res.hg + e.res.ag === 0) { e.res = { ...e.res, sc: [], fs: null }; continue; }
-    const bid = BBID[e.id]; if (!bid || !BBS_KEY || evUsed >= 80 || bbsUsed > BBS_RUN_CAP + 100) continue;
-    evUsed++;
-    const ev = await bbsGet(`/v1/matches/${bid}/events?sport=football`);
-    const goals = (ev?.data || []).filter(g => g.event_type === "Goal" && g.player_name && !/own|missed/i.test(g.event_detail || ""))
-      .sort((a, b) => (a.elapsed + (a.elapsed_extra || 0) / 100) - (b.elapsed + (b.elapsed_extra || 0) / 100));
-    const all = (ev?.data || []).filter(g => g.event_type === "Goal" && !/missed/i.test(g.event_detail || "")).length;
-    if (all < e.res.hg + e.res.ag) continue;   // events not complete yet, try next run
-    e.res = { ...e.res, sc: [...new Set(goals.map(g => g.player_name))], fs: goals[0]?.player_name ?? null };
-  }
-  if (evUsed) console.log(`Scorers: goal events fetched for ${evUsed} games`);
+  if (espnUsed) console.log(`ESPN: ${espnUsed} requests to settle scorers / corners / cards`);
   // keep only the scorer list in the page data (not the inputs used to make it)
   for (const L of leagues) for (const m of L.matches || []) delete m.scp;
   const entries = [...byId.values()].sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-3000);
