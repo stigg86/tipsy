@@ -853,6 +853,14 @@ function autoBuild(risk){
     }
     if(best)picks.push(best);
   }
+  // keep the slip to one day when possible: the soonest day with enough games, else the soonest days together
+  const ukDay=mid=>new Date(MATCH[mid].date).toLocaleDateString("en-GB",{timeZone:"Europe/London",weekday:"short",day:"numeric",month:"short"}).replace(",","");
+  const dayOrder=[...new Set(picks.slice().sort((a,b)=>new Date(MATCH[a.mid].date)-new Date(MATCH[b.mid].date)).map(p=>ukDay(p.mid)))];
+  const cnt=d=>picks.filter(p=>ukDay(p.mid)===d).length;
+  let days=dayOrder.find(d=>cnt(d)>=autoN);days=days?[days]:[];
+  if(!days.length){let n=0;for(const d of dayOrder){days.push(d);n+=cnt(d);if(n>=autoN)break;}}
+  const daySet=new Set(days);for(let i=picks.length-1;i>=0;i--)if(!daySet.has(ukDay(picks[i].mid)))picks.splice(i,1);
+  const dayNote=days.length===1?`All games on ${days[0]}.`:days.length>1?`Not enough games on one day, so this covers ${days[0]} to ${days[days.length-1]}.`:"";
   picks.sort((a,b)=>b.score-a.score);
   let chosen=picks.slice(0,autoN);
   if(autoScope==="all"){ // take turns between sports so the slip is a real mix, best sport first
@@ -863,13 +871,13 @@ function autoBuild(risk){
   // value mode: top up with balanced picks if there aren't enough priced value bets
   if(risk==="value"&&chosen.length<autoN){
     const used=new Set(chosen.map(c=>c.mid));
-    const extra=all.filter(m=>!used.has(m.id)).map(m=>{const o=markets(m).filter(x=>x.p>=.52&&x.p<=.78&&RISK.balanced.ok(x.key)&&(!pricedOnly||x.o)).sort((a,b)=>b.p-a.p)[0];return o?{mid:m.id,key:o.key,score:o.p}:null}).filter(Boolean).sort((a,b)=>b.score-a.score);
+    const extra=all.filter(m=>!used.has(m.id)&&daySet.has(ukDay(m.id))).map(m=>{const o=markets(m).filter(x=>x.p>=.52&&x.p<=.78&&RISK.balanced.ok(x.key)&&(!pricedOnly||x.o)).sort((a,b)=>b.p-a.p)[0];return o?{mid:m.id,key:o.key,score:o.p}:null}).filter(Boolean).sort((a,b)=>b.score-a.score);
     filled=Math.min(autoN-chosen.length,extra.length);
     chosen=chosen.concat(extra.slice(0,filled));
   }
   const short=autoN-chosen.length;
   const anyOdds=all.some(m=>m.odds);
-  autoNote=[risk==="value"&&!anyOdds?"No bookmaker odds loaded yet, so these are balanced picks.":
+  autoNote=[dayNote,risk==="value"&&!anyOdds?"No bookmaker odds loaded yet, so these are balanced picks.":
             filled?`Only ${chosen.length-filled} value bet${chosen.length-filled===1?"":"s"} found – topped up with ${filled} balanced pick${filled===1?"":"s"}.`:"",
             short>0?`Only ${chosen.length} suitable match${chosen.length===1?"":"es"} available for ${R.label.toLowerCase()} picks.`:"",
             risk==="long"&&autoN>3?"Long shots multiply fast – a double or treble is usually plenty.":""].filter(Boolean).join(" ");
