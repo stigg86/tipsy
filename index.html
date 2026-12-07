@@ -156,6 +156,7 @@ footer .rg a{color:inherit;font-weight:600}
 
 .fnav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 10px;font-size:13px}.fnav a{color:var(--accent)}
 .mknote{display:block;color:var(--mute);font-size:12px;margin:6px 0 10px}.mknote a,.gnote{color:var(--accent)}.gnote{font-size:11px;font-weight:400;margin-left:6px}
+.pday{font-size:14px;margin:12px 0 2px;display:flex;justify-content:space-between;align-items:baseline;color:var(--accent)}.pday:first-child{margin-top:0}.pday small{color:var(--mute);font-weight:400;font-size:12px;font-family:Inter,sans-serif}.pick .rank.kt{width:auto;min-width:40px;font-size:13px}.moredays{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;margin-top:4px;justify-self:start}
 
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
@@ -658,16 +659,22 @@ function tipsTweet(){
   if(!list.length)return null;
   return fitTweet("Tipsy's strongest tips ⚽\n\n",list.map(x=>`✅ ${x.what} (${pc(x.p)}) · ${x.m.h} v ${x.m.a}`));
 }
+let PICK_DAYS=3;
+function dayLabel(d){const now=new Date(),fmt=x=>x.toLocaleDateString("en-GB",{timeZone:"Europe/London",weekday:"short",day:"numeric",month:"short"}).replace(",","");
+  if(d===fmt(now))return "Today · "+d;const tm=new Date(now.getTime()+864e5);return d===fmt(tm)?"Tomorrow · "+d:d;}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="moreDays"){PICK_DAYS+=3;renderPicks();}});
 function renderPicks(){
   const xt=tipsTweet(),xb=document.getElementById("xTips");if(xb){xb.hidden=!xt||mode!=="result";if(xt)xb.href=xIntent(xt);}
-  const n=cur<0?8:5,all=inView().map(pickFor).filter(Boolean),first=Math.min(...all.map(x=>new Date(x.m.date).getTime()));
-  /* soonest games first: best tips from the next 2 days, widening only if there aren't enough */
-  let list=[];for(const d of [2,4,7,14,1e4]){list=all.filter(x=>new Date(x.m.date).getTime()<first+d*864e5);if(list.length>=n)break;}
-  list=list.sort((a,b)=>b.p-a.p).slice(0,n);
-  document.getElementById("picks").innerHTML=list.length?list.map((x,i)=>{const g=grade(x.p);return `
-    <div class="pick" data-go="${x.m.id}"><span class="rank">${i+1}</span>
+  /* grouped by day, soonest day first: each day's best tips (up to n), shown in kick-off order */
+  const n=cur<0?10:99,all=inView().map(pickFor).filter(Boolean),t=x=>new Date(x.m.date).getTime(),days=new Map();
+  all.sort((a,b)=>t(a)-t(b)).forEach(x=>{const d=x.m.d||"";if(!days.has(d))days.set(d,[]);days.get(d).push(x);});
+  const groups=[...days].slice(0,PICK_DAYS).map(([d,xs])=>[d,xs.slice().sort((a,b)=>b.p-a.p).slice(0,n).sort((a,b)=>t(a)-t(b)||b.p-a.p),xs.length]);
+  const list=groups.flatMap(g=>g[1]),moreDays=days.size>PICK_DAYS;
+  const row=x=>{const g=grade(x.p);return `
+    <div class="pick" data-go="${x.m.id}"><span class="rank kt">${esc(x.m.k||"")}</span>
       <div class="what"><b>${esc(x.what)}</b><small>${esc(x.sub)}</small><small class="oline">${x.sc?scOdds(x.sc.b,x.p):oddsTxt(x.m,x.key,x.p)+" "+betLink(x.m,x.key,bestBook(x.m,x.key))}</small></div>
-      <span class="pright"><span class="pct">${pc(x.p)}</span>${x.sc?"":`<span class="badge ${g[1]}">${g[0]}</span>${accaBtn(x.m.id,x.key)}`}</span></div>`}).join(""):
+      <span class="pright"><span class="pct">${pc(x.p)}</span>${x.sc?"":`<span class="badge ${g[1]}">${g[0]}</span>${accaBtn(x.m.id,x.key)}`}</span></div>`};
+  document.getElementById("picks").innerHTML=list.length?groups.map(([d,xs,tot])=>`<h3 class="pday">${esc(dayLabel(d))}<small>${xs.length<tot?`best ${xs.length} of ${tot} games`:`${tot} game${tot>1?"s":""}`}</small></h3>${xs.map(row).join("")}`).join("")+(moreDays?`<button class="moredays" id="moreDays">Show more days</button>`:""):
     `<div class="empty">${mode==="corners"||mode==="cards"?"Corner and card stats arrive with the first data update.":mode==="scorer"?"Goalscorer chances arrive with the next data update.":"No matches yet."}</div>`;
 }
 
