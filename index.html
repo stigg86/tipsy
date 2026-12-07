@@ -432,7 +432,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
       <label>How many bets?</label>
       <div class="autorow">
         <div class="step big"><button data-autod="-1" aria-label="Fewer">−</button><span id="autoN">4</span><button data-autod="1" aria-label="More">+</button></div>
-        <span class="mute" id="scopeNote">legs, one per match, across Tipsy's leagues</span>
+        <span class="mute" id="scopeNote">legs, one per match, from the top 5 leagues and the Champions League</span>
       </div>
     </div>
     <div>
@@ -809,7 +809,7 @@ let autoScope=(()=>{try{return localStorage.getItem("tipsy-scope")||"football"}c
 // other sports with games still to come, busiest first
 const osSports=()=>{const now=Date.now(),c={};for(const m of Object.values(MATCH))if(m.os&&new Date(m.date).getTime()>now)c[m.e.sport]=(c[m.e.sport]||0)+1;
   return Object.keys(c).sort((a,b)=>c[b]-c[a]);};
-const scopeOK=()=>autoScope==="football"||autoScope==="all"&&OS||osSports().includes(autoScope);
+const scopeOK=()=>autoScope==="football"||autoScope==="all"&&OS||autoScope==="allfoot"&&osSports().includes("Soccer")||osSports().includes(autoScope);
 const RISK={
   safe:    {lo:.70,hi:.93, label:"Lower risk", ok:k=>k!=="X"},
   balanced:{lo:.52,hi:.78, label:"Balanced",   ok:k=>!["12","X","U15"].includes(k)},
@@ -826,6 +826,7 @@ function autoBuild(risk){
   const osUp=Object.values(MATCH).filter(m=>m.os&&new Date(m.date).getTime()>now);
   const all=autoScope==="football"?LG.flatMap(L=>(L.matches||[]).filter(m=>m._r))
     :autoScope==="all"?LG.flatMap(L=>(L.matches||[]).filter(m=>m._r)).concat(osUp)
+    :autoScope==="allfoot"?LG.flatMap(L=>(L.matches||[]).filter(m=>m._r)).concat(osUp.filter(m=>m.e.sport==="Soccer"))
     :osUp.filter(m=>m.e.sport===autoScope);
   const picks=[];let filled=0;
   for(const m of all){
@@ -863,8 +864,8 @@ function autoBuild(risk){
   const dayNote=days.length===1?`All games on ${days[0]}.`:days.length>1?`Not enough games on one day, so this covers ${days[0]} to ${days[days.length-1]}.`:"";
   picks.sort((a,b)=>b.score-a.score);
   let chosen=picks.slice(0,autoN);
-  if(autoScope==="all"){ // take turns between sports so the slip is a real mix, best sport first
-    const g={};for(const p of picks){const s=MATCH[p.mid].os?MATCH[p.mid].e.sport:"Soccer";(g[s]??=[]).push(p);}
+  if(autoScope==="all"||autoScope==="allfoot"){ // take turns between sports (or top 5 / other leagues) so the slip is a real mix, best group first
+    const g={};for(const p of picks){const s=autoScope==="allfoot"?(MATCH[p.mid].os?"other":"top"):MATCH[p.mid].os?MATCH[p.mid].e.sport:"Soccer";(g[s]??=[]).push(p);}
     const order=Object.values(g);chosen=[];
     for(let r=0;chosen.length<autoN&&order.some(q=>q[r]);r++)for(const q of order){if(q[r]&&chosen.length<autoN)chosen.push(q[r]);}
   }
@@ -889,9 +890,10 @@ function renderAuto(){
   document.querySelectorAll("[data-risk]").forEach(b=>b.classList.toggle("on",b.dataset.risk===autoRisk&&legs.length>0));
   const scope=scopeOK()?autoScope:"football"; // don't forget a saved sport just because its games haven't loaded yet
   const st=document.getElementById("scopeTabs");
-  if(st)st.innerHTML=[["football","⚽ Football"],...(OS?[["all","🏅 All sports"]]:[]),...osSports().map(s=>[s,`${SPORT_ICON[s]||"🏅"} ${s==="Soccer"?"More football":s}`])]
+  if(st)st.innerHTML=[["football","🏆 Top 5 leagues"],...(osSports().includes("Soccer")?[["Soccer","🌍 Other leagues"],["allfoot","⚽ All football"]]:[]),...(OS?[["all","🏅 All sports"]]:[]),...osSports().filter(s=>s!=="Soccer").map(s=>[s,`${SPORT_ICON[s]||"🏅"} ${s}`])]
     .map(([k,l])=>`<button class="tab ${scope===k?"on":""}" data-scope="${esc(k)}">${esc(l)}</button>`).join("");
-  const sn=document.getElementById("scopeNote");if(sn)sn.textContent=scope==="football"?"legs, one per match, across Tipsy's leagues"
+  const sn=document.getElementById("scopeNote");if(sn)sn.textContent=scope==="football"?"legs, one per match, from the top 5 leagues and the Champions League"
+    :scope==="allfoot"?"legs, one per match, from the top 5 leagues and other football leagues together"
     :scope==="all"?"legs, one per match, from every sport"
     :`legs, one per match, ${scope==="Soccer"?"from other football leagues (Championship, Eredivisie and more)":scope+" only"}`;
   const pb=document.getElementById("pricedOnly");if(pb){pb.classList.toggle("on",pricedOnly);pb.textContent=(pricedOnly?"✓ ":"")+"💷 Only bets with bookie prices";}
