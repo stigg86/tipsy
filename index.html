@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<title>Tipsy – Football Tips</title>
+<title>Tipsy – Free Football Tips &amp; Predictions Today</title>
+<link rel="canonical" href="https://tipsy-tips.com/">
 <meta name="description" content="Free football tips worked out from form, xG, injuries and bookmakers' prices, for the Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and the Champions League.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tipsy-tips.com/">
@@ -18,6 +19,7 @@
 <meta name="twitter:title" content="Tipsy – free football tips">
 <meta name="twitter:description" content="Daily tips worked out from the data, with the best bookie price and every result on record.">
 <meta name="twitter:image" content="https://tipsy-tips.com/assets/share.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tipsy","alternateName":"Tipsy Tips","url":"https://tipsy-tips.com/","description":"Free football tips and predictions worked out from the data, with the best bookie price and a public record of every result."}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d6a3a">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -151,6 +153,9 @@ footer .rg a{color:inherit;font-weight:600}
 .fmtsw{display:flex;align-items:center;gap:5px;margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.8);position:relative}
 .fmtsw button{font:600 12.5px Inter,sans-serif;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;cursor:pointer}
 .fmtsw button.on{background:#fff;color:#123d24;border-color:#fff}
+
+.fnav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 10px;font-size:13px}.fnav a{color:var(--accent)}
+.mknote{display:block;color:var(--mute);font-size:12px;margin:6px 0 10px}.mknote a,.gnote{color:var(--accent)}.gnote{font-size:11px;font-weight:400;margin-left:6px}
 
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
@@ -482,7 +487,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <div class="note">Fixtures, tables, last-5 form, top scorers, UK bookmaker odds and kick-off weather refresh automatically. Premier League team news and xG come from the official Fantasy Premier League feed, and injured, suspended or doubtful regulars are taken into account automatically. Team news for La Liga, Bundesliga and Ligue 1 isn't in the free data yet. Percentages are model estimates, not certainties. 18+ · BeGambleAware.org</div>
   </details>
   <footer><div class="rg"><span class="age18" aria-label="18 plus only">18+</span><span>Tipsy is for adults only. These are model estimates, not certainties, and no bet is ever risk-free. Never stake what you can't afford to lose.<br><span id="usrg" hidden><b>US:</b> 21+ and only where sports betting is legal. Gambling problem? Call 1-800-GAMBLER.<br></span>Need help with gambling? <a href="https://www.begambleaware.org" target="_blank" rel="noopener">BeGambleAware.org</a> · <a href="https://www.gamcare.org.uk" target="_blank" rel="noopener">GamCare.org.uk</a> · National Gambling Helpline 0808 8020 133</span></div>
-<a href="https://x.com/tipsy__tips" target="_blank" rel="noopener">@tipsy__tips on 𝕏</a> · tipsy-tips.com<br>Sources: <span id="srcs"></span></footer>
+<nav class="fnav" aria-label="More"><a href="/tips/">Today's tips</a><a href="/how-it-works/">How it works</a><a href="/about/">About</a><a href="/responsible-gambling/">Safer gambling</a></nav><a href="https://x.com/tipsy__tips" target="_blank" rel="noopener">@tipsy__tips on 𝕏</a> · tipsy-tips.com<br>Sources: <span id="srcs"></span></footer>
 </div>
 
 <script src="model.js"></script>
@@ -609,6 +614,7 @@ function renderCards(){
       <summary>All bets, bookmaker prices and why</summary>
       <div class="adj">
         <div class="mkts">${markets(m).filter(x=>x.o||!/^U|^CU|^KU|^BN/.test(x.key)).map(x=>{const e=edgeOf(x);return `<div class="mk ${e!=null&&e>=.05?"val":""}"><span>${esc(x.label)}${x.o?`<small> @${od(x.o.b)}</small>`:""}</span><b>${pc(x.p)}</b></div>`}).join("")}</div>
+        <small class="mknote">Corners, cards and goal timing are rougher estimates than results and goals. <a href="/how-it-works/#corners">How they're worked out</a></small>
         <div class="pl"><div class="plh">Most likely scores</div><div class="chips">${r.scores.map(([i,j,p])=>`<span class="chip ${i===r.pred[0]&&j===r.pred[1]?"pick":""}"><b>${i}–${j}</b><span>${(p*100).toFixed(1)}%${(()=>{const c=csPrice(m,i,j);return c?` · ~${c.frac}`:""})()}</span></span>`).join("")}</div></div>
         ${scorersBlock(m)}
         ${priceTable(m)}
@@ -1052,7 +1058,7 @@ function renderCustom(){
     const groups={};markets(m).forEach(x=>(groups[x.group]??=[]).push(x));
     return `<details class="cm" data-cm="${m.id}" ${openCm.has(String(m.id))?"open":""}>
       <summary><span>${esc(m.h)} v ${esc(m.a)}${n?` <span class="cnt">· ${n} picked</span>`:""}</span><small>${cur<0?esc(m.L.name)+" · ":""}${esc(m.d)}</small></summary>
-      <div class="cbets">${Object.entries(groups).map(([g,xs])=>`<h4>${esc(g)}</h4><div class="cbrow">${xs.map(x=>`
+      <div class="cbets">${Object.entries(groups).map(([g,xs])=>`<h4>${esc(g)}${GNOTE[g]?` <a class="gnote" href="/how-it-works/${GNOTE[g]}">rough estimate · how?</a>`:""}</h4><div class="cbrow">${xs.map(x=>`
         <button class="cb ${inAcca(m.id,x.key)?"on":""}" data-toggle="${m.id}|${x.key}"><b>${esc(x.label)}</b><span>${pc(x.p)}${x.o?` · ${od(x.o.b)} ${esc(x.o.k)}`:` · fair ${od((1/x.p))}`}</span></button>`).join("")}</div>`).join("")}</div>
     </details>`}).join("");
   el.querySelectorAll("details.cm").forEach(d=>d.addEventListener("toggle",()=>{d.open?openCm.add(d.dataset.cm):openCm.delete(d.dataset.cm)}));
@@ -1218,6 +1224,7 @@ function weekTweet(g){
 }
 
 // extra bets: value picks and the Tips-tab pick for goals, BTTS, corners and cards, each with its own record
+const GNOTE={"Corners":"#corners","Cards":"#corners","Goal timing":"#goals"};
 const XMK=[["value","💰","Value bets"],["scorer","⚽","Anytime goalscorer"],["scorerv","🎯","Goalscorer value bets"],["goals15","⚽","Over/Under 1.5 goals"],["goals","⚽","Over/Under 2.5 goals"],["goals35","⚽","Over/Under 3.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
 function extraBets(h){
   const out={};for(const [k] of XMK)out[k]=[];
