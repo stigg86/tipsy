@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <title>Tipsy – Football Tips</title>
 <meta name="description" content="Free football tips worked out from form, xG, injuries and bookmakers' prices, for the Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and the Champions League.">
 <meta property="og:type" content="website">
@@ -1381,7 +1382,7 @@ function init(d){
 
 const osLoad=fetch("data/allsports.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
 fetch("data/tips.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{
-  init(d);prepOS(await osLoad);
+  DATA_AT=d.updated||null;init(d);prepOS(await osLoad);
   if(!LG.length)throw 0;
   document.getElementById("updated").textContent=new Date(d.updated).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
   document.getElementById("srcs").textContent=(d.sources||[]).join(" · ");
@@ -1437,7 +1438,22 @@ fetch("data/tips.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.js
 })();
 
 // phones keep old tabs open for days: if the page comes back after 20+ minutes away, reload it so tips and results are fresh
-let hiddenAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(hiddenAt&&Date.now()-hiddenAt>20*60e3)location.reload();});
+// Keep the page fresh. Phones and in-app browsers (X, WhatsApp) keep old tabs alive for days and restore them without
+// reloading, and the page itself can come from the browser's cache. So whenever someone comes back to the page:
+// if it was loaded over 10 minutes ago, or newer tips are out, reload it with a cache-busting address.
+const LOADED_AT=Date.now();let DATA_AT=null;
+function freshReload(){const u=new URL(location.href);u.searchParams.set("r",Date.now().toString(36));location.replace(u.toString());}
+async function checkFresh(){
+  if(document.hidden)return;
+  if(Date.now()-LOADED_AT>10*60e3)return freshReload();
+  try{const d=await fetch("data/tips.json",{cache:"no-store"}).then(r=>r.json());if(DATA_AT&&d.updated&&d.updated!==DATA_AT)freshReload();}catch(e){}
+}
+document.addEventListener("visibilitychange",checkFresh);
+addEventListener("pageshow",e=>{if(e.persisted)checkFresh();});
+addEventListener("focus",checkFresh);
+setInterval(checkFresh,15*60e3);   // someone just leaving it open: pick up a new update within ~15 minutes
+// tidy the address bar after a cache-busting reload
+try{const u=new URL(location.href);if(u.searchParams.has("r")){u.searchParams.delete("r");history.replaceState(null,"",u.pathname+(u.search||"")+u.hash);}}catch(e){}
 
 // odds format buttons
 function paintFmt(){document.querySelectorAll("[data-fmt]").forEach(b=>b.classList.toggle("on",b.dataset.fmt===FMT));const u=document.getElementById("usrg");if(u)u.hidden=FMT!=="us";}
