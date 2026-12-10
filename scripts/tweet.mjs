@@ -123,7 +123,28 @@ function tipsPost() {
     }
     legs = legs.slice(0, -1);
   }
-  return null;
+  return euroTipsPost();
+}
+
+// no top-league games today (e.g. Europa/Conference League Thursdays): strongest favourites from the
+// other-leagues feed (Pinnacle prices, the same picks the site shows under Other leagues)
+function euroTipsPost() {
+  let AS; try { AS = JSON.parse(fs.readFileSync("data/allsports.json", "utf8")); } catch { return null; }
+  const tidy = n => n.replace(/^(FC|AFC|SL|SC|AC|RC|KKS|PFC|HNK|NK|GNK|SK|RSC|TSG|KAA|AS) /, "").replace(/ (FC|CF|AFC|SK|Glasgow|Turin|Istanbul|Budapest|Piraeus|Athens|Enschede|Amsterdam|San Sebastian|Rrogozhine|Belgrade|Sofia)$/, "");
+  const ev = (AS.events || []).filter(e => e.sport === "Soccer" && /UEFA (Europa|Conference)/.test(e.comp) && ukDay(e.start) === today && Date.parse(e.start) > now + 20 * 60e3)
+    .map(e => { const o = e.o.reduce((a, b) => b[2] > a[2] ? b : a); return { e, o, t: Date.parse(e.start) }; })
+    .filter(x => x.o[0] !== "draw" && x.o[2] >= 0.6).sort((a, b) => b.o[2] - a.o[2]).slice(0, 4);
+  if (ev.length < 3) return null;
+  const first = firstKO(ev), when = ukHour(first) >= 17 ? `${ukDow(first)} night` : ukDow(first);
+  const comp = ev.every(x => /Europa/.test(x.e.comp)) ? "Europa League" : ev.every(x => /Conference/.test(x.e.comp)) ? "Conference League" : "Europa and Conference League";
+  let legs = ev, text = null;
+  while (legs.length >= 3 && !text) {
+    const lines = [...legs].sort((a, b) => a.t - b.t).map(x => { const h = tidy(x.e.h).replace(/`/g, "'"), a = tidy(x.e.a).replace(/`/g, "'"); return `🇪🇺 ${x.o[0] === "home" ? `${h} to beat ${a}` : `${a} to win at ${h}`} @ ${x.o[1].toFixed(2)}`; });
+    const t = `${comp}, ${when} ⚽\n\n${lines.join("\n")}\n\n${legs.length}-fold @ ${legs.reduce((p, x) => p * x.o[1], 1).toFixed(2)} (Pinnacle prices)${FOOT}`;
+    if (xLen(t) <= 280) text = t; else legs = legs.slice(0, -1);
+  }
+  const price = legs.reduce((p, x) => p * x.o[1], 1);
+  return text && { type: "tips", text, at: first - 3 * 3600e3, reply: `Every game tonight, plus the full record 👇\n${SITE}`, meta: { legs: [], os: true, price, book: "Pinnacle" } };
 }
 
 // value bet of the day: biggest edge among today's games
