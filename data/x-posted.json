@@ -342,6 +342,64 @@
    "id": "2131692585139818759",
    "at": "2026-12-12T10:08:11.110Z",
    "text": "📊 Doing a bet builder? Tipsy's numbers for today\n\n🚩 Most corners expected\n🇪🇸 Real Betis v Santander: 11.9\n🇪🇸 Villarreal v Rayo Vallecano: 11.2\n🇩🇪 M'gladbach v Frankfurt: 11.1\n\n🟨 Most cards expected\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Ipswich v Newcastle: 4.9\n\n18+ BeGambleAware"
+  },
+  {
+   "type": "value",
+   "key": "2026-12-12",
+   "day": "2026-12-12",
+   "id": "2131722787484037204",
+   "at": "2026-12-12T12:08:12.430Z",
+   "meta": {
+    "id": 560690,
+    "key": "2",
+    "b": 3.9,
+    "what": "Leeds to win at Liverpool"
+   },
+   "text": "💰 Value pick\n\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Liverpool v Leeds, 15:00\nLeeds to win at Liverpool @ 3.90 with Betfair Sportsbook\n\nTipsy makes it 28.3%, the price says 25.6%.\nExpected return: +11% a bet. Wins less often, pays more over time.\n\n18+ BeGambleAware"
+  },
+  {
+   "type": "trebles",
+   "key": "2026-12-12",
+   "day": "2026-12-12",
+   "id": "2131722789379883027",
+   "at": "2026-12-12T12:08:12.430Z",
+   "meta": {
+    "long": {
+     "legs": [
+      {
+       "id": 565884,
+       "key": "1"
+      },
+      {
+       "id": 560691,
+       "key": "2"
+      },
+      {
+       "id": 559599,
+       "key": "2"
+      }
+     ],
+     "price": 13.8864
+    },
+    "safe": {
+     "legs": [
+      {
+       "id": 564779,
+       "key": "2"
+      },
+      {
+       "id": 560686,
+       "key": "X2"
+      },
+      {
+       "id": 560690,
+       "key": "1X"
+      }
+     ],
+     "price": 1.776
+    }
+   },
+   "text": "Saturday trebles ⚽\n\n🛡️ Lower risk\n🇪🇸 Barça @ 1.11\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Newcastle or draw @ 1.28\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Liverpool or draw @ 1.25\n= 1.78 with bet365\n\n🎯 Long shot\n🇩🇪 SC Paderborn @ 2.40\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 Brentford @ 2.20\n🇫🇷 Le Mans @ 2.63\n= 13.89 with Betfair Sportsbook\n\n18+ BeGambleAware"
   }
  ]
 }
