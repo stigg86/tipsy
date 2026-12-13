@@ -81,13 +81,13 @@ jobs:
         run: |
           git config user.name "tipsy-bot"
           git config user.email "tipsy-bot@users.noreply.github.com"
-          git add data/ tips/ sitemap.xml
+          git add data/ tips/ how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Update tips data"
           # another run may have pushed meanwhile: replay our commit on top (our files win) and retry
           for i in 1 2 3 4 5; do
             git push && exit 0
             sleep $((i * 5))
-            git pull --rebase -X theirs || { git rebase --abort; git pull --no-rebase -X ours --no-edit; }
+            git pull --rebase --autostash -X theirs || { git rebase --abort; git pull --no-rebase --autostash -X ours --no-edit; }
           done
           exit 1
