@@ -17,6 +17,7 @@
 import fs from "node:fs";
 import crypto from "node:crypto";
 import "../model.js";
+import { pickFlagship, HASHTAG, levelPL, money } from "./flagship.mjs";
 const TM = globalThis.TipsyModel;
 
 const DRY = !!process.env.DRY_RUN, CHECK = !!process.env.CHECK_X, ONLY = process.env.ONLY || "";
@@ -24,7 +25,12 @@ if (!DRY && !["X_CLIENT_ID", "X_CLIENT_SECRET", "X_REFRESH_TOKEN"].every(k => pr
 
 const STATE = "data/x-posted.json";
 // "/?x" makes X fetch the page fresh (it cached the bare domain before the preview card existed)
-const SITE = "tipsy-tips.com/?x", FOOT = `\n\n18+ BeGambleAware`;
+const FOOT = `\n\n18+ BeGambleAware`;
+// every link says which post it came from (GoatCounter shows these under Campaigns)
+const utm = type => `utm_source=x&utm_medium=social&utm_campaign=${type}`;
+const link = type => `tipsy-tips.com/tips/?${utm(type)}`;
+const recordLink = type => `tipsy-tips.com/?${utm(type)}#record`;
+const SITE = link("reply");
 
 // Bookies' official X accounts (checked Dec 2026). Bookies not listed are named without a tag.
 const HANDLES = {
@@ -119,7 +125,7 @@ function tipsPost() {
       const lines = [...legs].sort((a, b) => a.t - b.t).map(l => `${FLAG[l.code] || "⚽"} ${label(l.key, l.e.h, l.e.a)} @ ${l.all.get(bb.b).toFixed(2)}`);
       const acca = legs.length > 1 ? `${legs.length}-fold best odds @ ${bb.p.toFixed(2)} with ${who(bb.b)}` : `Best odds with ${who(bb.b)}`;
       const text = `${head}\n\n${lines.join("\n")}\n\n${acca}${FOOT}`;
-      if (xLen(text) <= 280) return { type: "tips", text, at: first - 3 * 3600e3, reply: pickLine(`Every tip, the % behind it and the full record, free 👇\n${SITE}`, `All of today's tips and every result so far 👇\n${SITE}`, `More markets, the value finder and the full record 👇\n${SITE}`), meta: { legs: legs.map(l => ({ id: l.e.id, key: l.key })), price: bb.p, book: bb.b } };
+      if (xLen(text) <= 280) return { type: "tips", text, at: first - 3 * 3600e3, reply: pickLine(`Every tip, the % behind it and the full record, free 👇\n${link("acca")}`, `All of today's tips and every result so far 👇\n${link("acca")}`, `More markets, the value finder and the full record 👇\n${link("acca")}`), meta: { legs: legs.map(l => ({ id: l.e.id, key: l.key })), price: bb.p, book: bb.b } };
     }
     legs = legs.slice(0, -1);
   }
@@ -144,18 +150,19 @@ function euroTipsPost() {
     if (xLen(t) <= 280) text = t; else legs = legs.slice(0, -1);
   }
   const price = legs.reduce((p, x) => p * x.o[1], 1);
-  return text && { type: "tips", text, at: first - 3 * 3600e3, reply: `Every game tonight, plus the full record 👇\n${SITE}`, meta: { legs: [], os: true, price, book: "Pinnacle" } };
+  return text && { type: "tips", text, at: first - 3 * 3600e3, reply: `Every game tonight, plus the full record 👇\n${link("euro")}`, meta: { legs: [], os: true, price, book: "Pinnacle" } };
 }
 
 // value bet of the day: biggest edge among today's games
-function valuePost() {
-  const x = upcoming.flatMap(u => (u.e.value || []).map(v => ({ ...u, v }))).filter(x => label(x.v.key, x.e.h, x.e.a)).sort((a, b) => b.v.edge - a.v.edge)[0];
-  if (!x) return null;
-  const p = (1 + x.v.edge) / x.v.b, imp = 1 / x.v.b, what = label(x.v.key, x.e.h, x.e.a);
-  const text = `${pickLine("💰 Value bet of the day", "💰 Today's biggest edge", "💰 Where the bookies look generous today", "💰 Value pick")}\n\n${FLAG[x.code] || "⚽"} ${x.e.h} v ${x.e.a}, ${ukTime(x.t)}\n${what} @ ${x.v.b.toFixed(2)} with ${who(x.v.k)}\n\n` +
-    `Tipsy makes it ${(p * 100).toFixed(1)}%, the price says ${(imp * 100).toFixed(1)}%.\nExpected return: +${Math.round(x.v.edge * 100)}% a bet. Wins less often, pays more over time.${FOOT}`;
-  return { type: "value", text, at: Math.min(ukAt(12), x.t - 2 * 3600e3), reply: `Every value bet Tipsy flags is tracked, wins and losses 👇\n${SITE}`,
-    meta: { id: x.e.id, key: x.v.key, b: x.v.b, what } };
+// Tip of the day: one flagship pick (see flagship.mjs), with the why, linking to /tips/
+function totdPost() {
+  const f = pickFlagship(hist, tips, now); if (!f) return null;
+  const t = Date.parse(f.e.date), price = f.b ? `${f.what} @ ${f.b.toFixed(2)} with ${who(f.k)}` : f.what;
+  const chance = f.kind === "value" && f.b ? `Tipsy: ${pct(f.p)} chance (the price says ${pct(1 / f.b)})` : `Tipsy: ${pct(f.p)} chance`;
+  const head = `⭐ Tip of the day\n\n${FLAG[f.code] || "⚽"} ${f.e.h} v ${f.e.a} · ${ukTime(t)}\n${price}\n${chance}`;
+  const tail = `\n\n${link("totd")}${FOOT}`, tag = HASHTAG[f.code] ? ` ${HASHTAG[f.code]}` : "";
+  const text = [head + `\n\nWhy: ${f.why}${tag}` + tail, head + `\n\nWhy: ${f.why}` + tail, head + tag + tail].find(x => xLen(x) <= 280);
+  return text && { type: "totd", text, at: Math.min(ukAt(11), t - 3 * 3600e3), meta: { id: f.e.id, key: f.key, b: f.b, what: f.what, kind: f.kind } };
 }
 
 // bet builder stats: most corners and cards expected today (weekends)
@@ -201,7 +208,7 @@ function treblesPost() {
   const text = `${pickLine("Saturday trebles ⚽", "Two trebles for Saturday ⚽", "Saturday: one steady, one cheeky ⚽")}\n\n🛡️ Lower risk\n${S.legs.map(l => line(l, S.bb.b)).join("\n")}\n= ${S.bb.p.toFixed(2)} with ${who(S.bb.b)}\n\n` +
     `🎯 Long shot\n${Lg.legs.map(l => line(l, Lg.bb.b)).join("\n")}\n= ${Lg.bb.p.toFixed(2)} with ${who(Lg.bb.b)}${FOOT}`;
   if (xLen(text) > 280) continue;
-  return { type: "trebles", text, at: firstKO([...S.legs, ...Lg.legs]) - 2.5 * 3600e3, reply: `Both built from Tipsy's model, every tip tracked 👇\n${SITE}`,
+  return { type: "trebles", text, at: firstKO([...S.legs, ...Lg.legs]) - 2.5 * 3600e3, reply: `Both built from Tipsy's model, every tip tracked 👇\n${link("trebles")}`,
     meta: { long: { legs: Lg.legs.map(l => ({ id: l.e.id, key: l.key })), price: Lg.bb.p }, safe: { legs: S.legs.map(l => ({ id: l.e.id, key: l.key })), price: S.bb.p } } };
   }
   return null;
@@ -218,23 +225,20 @@ function tablePost() {
   return text && { type: "table", text, at: ukAt(12) };
 }
 
-// Tuesday: last week's results across every market
+// Monday: last week's record (Mon–Sun), wins/losses and profit to £10 level stakes
 function recapPost() {
-  if (dow !== "Tuesday") return null;
+  if (dow !== "Monday") return null;
   const end = Date.parse(today + "T00:00:00Z"), start = end - 7 * 864e5;
   const wk = hist.filter(e => e.res && Date.parse(e.date) >= start && Date.parse(e.date) < end);
   if (wk.length < 5) return null;
-  const tally = pick => { let n = 0, w = 0, sum = 0, np = 0; for (const e of wk) for (const b of pick(e)) { const r = TM.settleRes(b.key, e.res); if (r == null) continue; n++; if (r) w++; if (b.b > 1) { sum += b.b; np++; } } return { n, w, avg: np ? sum / np : 0 }; };
-    // goals & BTTS picks saved before Dec 2026 only have the %: rebuild the pick from it (no price)
-  const old = (e, f, yes, no) => e.p?.[f] != null ? [{ key: e.p[f] >= .5 ? yes : no }] : [];
-  const T = { res: tally(e => e.tip ? [{ key: e.tip.key, b: e.tip.b }] : []), goals: tally(e => e.x?.goals ? [e.x.goals] : old(e, "O25", "O25", "U25")), btts: tally(e => e.x?.btts ? [e.x.btts] : old(e, "BY", "BY", "BN")),
-    corners: tally(e => e.x?.corners ? [e.x.corners] : []), cards: tally(e => e.x?.cards ? [e.x.cards] : []), value: tally(e => e.value || []) };
-  const row = (n, t) => t.n ? `${n}: ${t.w}/${t.n} (${pct(t.w / t.n)})` : null;
-  const lines = [row("⚽ Match results", T.res), row("🥅 Goals O/U 2.5", T.goals), row("🤝 BTTS", T.btts), row("🚩 Corners", T.corners), row("🟨 Cards", T.cards),
-    T.value.n ? `💰 Value bets: ${T.value.w}/${T.value.n}, average odds ${T.value.avg.toFixed(2)}` : null].filter(Boolean);
+  const bets = pick => wk.flatMap(e => pick(e).map(b => ({ b: b.b, won: TM.settleRes(b.key, e.res) }))).filter(x => x.won != null);
+  const row = (n, bs) => { if (!bs.length) return null; const w = bs.filter(x => x.won).length, r = levelPL(bs); return `${n}: ${w} won, ${bs.length - w} lost${r.n ? `, ${money(r.pl)}` : ""}`; };
+  const lines = [row("⚽ Match tips", bets(e => e.tip ? [e.tip] : [])), row("💰 Value bets", bets(e => e.value || [])),
+    row("🥅 Goals O/U 2.5", bets(e => e.x?.goals ? [e.x.goals] : [])), row("🤝 BTTS", bets(e => e.x?.btts ? [e.x.btts] : [])),
+    row("🚩 Corners", bets(e => e.x?.corners ? [e.x.corners] : []))].filter(Boolean);
   const fmt = t => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
-  const text = fit(`${pickLine("📊 Tipsy's week", "📊 How Tipsy did", "📊 The receipts")}, ${fmt(start)}–${fmt(end - 864e5)}\n\n`, lines, `\n\nEvery tip saved before kick-off, wins and losses.${FOOT}`);
-  return text && { type: "recap", text, at: ukAt(10), reply: `Every single tip, week by week 👇\n${SITE}` };
+  const text = fit(`📊 Tipsy's week, ${fmt(start)}–${fmt(end - 864e5)}\n\n`, lines, `\n\nProfit/loss to £10 level stakes at the price we tipped. Every result 👇\n${recordLink("weekly")}${FOOT}`);
+  return text && { type: "recap", text, at: ukAt(10) };
 }
 
 // quote-tweet our own posts when they land
@@ -245,6 +249,14 @@ function winPosts() {
     if (!p.id || !p.meta || Date.parse(p.at) < now - 4 * 864e5) continue;
     if (p.type === "value" && check([p.meta]))
       out.push({ type: "win", key: `value:${p.id}`, quote: p.id, at: 0, text: `✅ Landed. ${p.meta.what} @ ${p.meta.b.toFixed(2)}\n\nThat's what value looks like.` });
+    if (p.type === "totd" && p.meta?.id) {
+      const e = HID.get(p.meta.id), r = e?.res ? TM.settleRes(p.meta.key, e.res) : null;
+      if (r != null) {
+        const sc = `${e.h} ${e.res.hg}–${e.res.ag} ${e.a}`, pl = p.meta.b ? (r ? (p.meta.b - 1) * 10 : -10) : null;
+        out.push({ type: "result", key: `totd:${p.id}`, replyTo: p.id, at: 0,
+          text: `${r ? "✅ Won" : "❌ Lost"}. ${sc}.\n${p.meta.what}${p.meta.b ? ` @ ${p.meta.b.toFixed(2)}: ${money(pl)} to a £10 stake` : ""}.\n\n${r ? "Every result is on the record" : "Wins and losses all stay on the record"} 👇\n${recordLink("result")}` });
+      }
+    }
     if (p.type === "trebles" && p.meta.long && check(p.meta.long.legs))
       out.push({ type: "win", key: `long:${p.id}`, quote: p.id, at: 0, text: `🎯 The long-shot treble landed @ ${p.meta.long.price.toFixed(2)}!` });
     if (p.type === "tips" && p.meta.legs?.length >= 3 && check(p.meta.legs))
@@ -254,11 +266,11 @@ function winPosts() {
 }
 
 const due = [];
-for (const [type, f] of Object.entries({ tips: tipsPost, value: valuePost, builder: builderPost, trebles: treblesPost, table: tablePost, recap: recapPost })) {
+for (const [type, f] of Object.entries({ tips: tipsPost, totd: totdPost, builder: builderPost, trebles: treblesPost, table: tablePost, recap: recapPost })) {
   if (ONLY && ONLY !== type) continue;
   try { const p = f(); if (p) due.push({ key: today, ...p }); } catch (e) { console.log(`${type}: ${e.message}`); }
 }
-if (!ONLY || ONLY === "win") due.push(...winPosts());
+if (!ONLY || ONLY === "win" || ONLY === "result") due.push(...winPosts());
 
 // updates run every 2 hours, so post at the last update before the target time rather than the first one after it
 const EARLY = 105 * 60e3;
@@ -310,7 +322,7 @@ async function tweet(body) {
 }
 let failed = 0;
 for (const p of ready) {
-  const body = { text: p.text }; if (p.quote) body.quote_tweet_id = p.quote;
+  const body = { text: p.text }; if (p.quote) body.quote_tweet_id = p.quote; if (p.replyTo) body.reply = { in_reply_to_tweet_id: p.replyTo };
   const r = await tweet(body);
   if (!r.id) { if (r.dup) state.posts.push({ type: p.type, key: p.key, at: new Date(now).toISOString(), dup: true }); else failed++; save(); continue; }
   state.posts.push({ type: p.type, key: p.key, day: today, id: r.id, at: new Date(now).toISOString(), meta: p.meta, text: p.text });

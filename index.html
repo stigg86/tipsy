@@ -158,6 +158,7 @@ footer .rg a{color:inherit;font-weight:600}
 .mknote{display:block;color:var(--mute);font-size:12px;margin:6px 0 10px}.mknote a,.gnote{color:var(--accent)}.gnote{font-size:11px;font-weight:400;margin-left:6px}
 .pday{font-size:14px;margin:12px 0 2px;display:flex;justify-content:space-between;align-items:baseline;color:var(--accent)}.pday:first-child{margin-top:0}.pday small{color:var(--mute);font-weight:400;font-size:12px;font-family:Inter,sans-serif}.pick .rank.kt{width:auto;min-width:40px;font-size:13px}.moredays{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;margin-top:4px;justify-self:start}
 .acnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--accent,#3ddc97);color:#04140d;font:700 11px Inter,sans-serif;vertical-align:1px}.slipnote{font-size:13px;color:var(--mute);margin:6px 0 4px}.linkbtn{background:none;border:0;padding:0;color:var(--accent,#3ddc97);font:inherit;text-decoration:underline;cursor:pointer}
+.plrow b.pos{color:var(--home)}.plrow b.neg{color:var(--bad)}
 
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
@@ -395,7 +396,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <button class="tab" data-m="timing">Goal timing</button>
     <button class="tab" data-m="scorer">Scorers</button>
   </div>
-  <div class="picks" id="picks"></div>
+  <div class="picks" id="picks"><!--SSR:picks--><div class="pick"><span class="rank kt">15:15</span><div class="what"><b>Athletic to win</b><small>Deportivo v Athletic · La Liga · Sunday 13 December</small></div><span class="pright"><span class="pct">46%</span><small>2.20 Coral</small></span></div><div class="pick"><span class="rank kt">16:15</span><div class="what"><b>Stade Rennais or draw</b><small>Stade Rennais v Monaco · Ligue 1 · Sunday 13 December</small></div><span class="pright"><span class="pct">63%</span><small>1.40 bet365</small></span></div><div class="pick"><span class="rank kt">16:30</span><div class="what"><b>Aston Villa or draw</b><small>Coventry v Aston Villa · Premier League · Sunday 13 December</small></div><span class="pright"><span class="pct">70%</span><small>1.25 bet365</small></span></div><div class="pick"><span class="rank kt">16:30</span><div class="what"><b>Bayern to win</b><small>Hoffenheim v Bayern · Bundesliga · Sunday 13 December</small></div><span class="pright"><span class="pct">48%</span><small>1.90 Unibet</small></span></div><div class="pick"><span class="rank kt">17:00</span><div class="what"><b>Fiorentina to win</b><small>Parma v Fiorentina · Serie A · Sunday 13 December</small></div><span class="pright"><span class="pct">54%</span><small>1.62 Betfair Sportsbook</small></span></div><div class="pick"><span class="rank kt">17:30</span><div class="what"><b>Real Sociedad to win</b><small>Real Sociedad v Getafe · La Liga · Sunday 13 December</small></div><span class="pright"><span class="pct">54%</span><small>1.55 bet365</small></span></div><div class="pick"><span class="rank kt">18:30</span><div class="what"><b>Leverkusen or draw</b><small>Bremen v Leverkusen · Bundesliga · Sunday 13 December</small></div><span class="pright"><span class="pct">66%</span><small>1.28 bet365</small></span></div><div class="pick"><span class="rank kt">19:00</span><div class="what"><b>Man Utd or draw</b><small>Crystal Palace v Man Utd · Premier League · Sunday 13 December</small></div><span class="pright"><span class="pct">64%</span><small>1.36 bet365</small></span></div><div class="pick"><span class="rank kt">19:45</span><div class="what"><b>Olympique Lyon or draw</b><small>Olympique Lyon v Marseille · Ligue 1 · Sunday 13 December</small></div><span class="pright"><span class="pct">68%</span><small>1.33 bet365</small></span></div><div class="pick"><span class="rank kt">19:45</span><div class="what"><b>Napoli or draw</b><small>Napoli v Milan · Serie A · Sunday 13 December</small></div><span class="pright"><span class="pct">68%</span><small>1.36 bet365</small></span></div><div class="pick"><span class="rank kt">20:00</span><div class="what"><b>Real Madrid to win</b><small>Real Madrid v Osasuna · La Liga · Sunday 13 December</small></div><span class="pright"><span class="pct">73%</span><small>1.13 Betway</small></span></div><div class="pick"><span class="rank kt">17:30</span><div class="what"><b>Atalanta to win</b><small>Atalanta v Genoa · Serie A · Monday 14 December</small></div><span class="pright"><span class="pct">50%</span><small>1.85 bet365</small></span></div><p class="mute"><a href="/tips/">Today's tips in brief</a> · <a href="/#record">Full record</a></p><!--/SSR:picks--></div>
   </section>
   <section data-sec="best" hidden>
   <h2 id="bestHead">Best bets · all sports</h2>
@@ -1196,7 +1197,7 @@ document.addEventListener("change",e=>{
 
 // ---------- Accuracy tracking ----------
 // ---------- profit: £5 on every bet at the best bookie price saved before kick-off ----------
-const STAKE=5; // £ per bet in the profit tracker
+const STAKE=10; // £ level stake per bet in the profit tracker
 // ----- tappable bet lists (shared by the Record tab) -----
 const keyLabel=(e,k)=>({"1":`${e.h} to win`,"2":`${e.a} to win`,"X":"Draw","1X":`${e.h} or draw`,"X2":`${e.a} or draw`,"12":"Home or Away (no draw)",
   "BY":"Both teams to score","BN":"Not both teams to score","H1Y":"Goal in the 1st half","H1N":"No goal in the 1st half","G30Y":"Goal before 30 mins","G30N":"No goal before 30 mins",
@@ -1262,6 +1263,11 @@ function weekTweet(g){
 // extra bets: value picks and the Tips-tab pick for goals, BTTS, corners and cards, each with its own record
 const GNOTE={"Corners":"#corners","Cards":"#corners","Goal timing":"#goals"};
 const XMK=[["value","💰","Value bets"],["scorer","⚽","Anytime goalscorer"],["scorerv","🎯","Goalscorer value bets"],["goals15","⚽","Over/Under 1.5 goals"],["goals","⚽","Over/Under 2.5 goals"],["goals35","⚽","Over/Under 3.5 goals"],["btts","🥅","Both teams to score"],["corners","🚩","Corners"],["cards","🟨","Cards"]];
+// profit/loss to level £10 stakes, counting only bets that had a price when tipped
+function levelPL(bs){const pr=bs.filter(b=>b.price>1);const pl=pr.reduce((t,b)=>t+(b.won?(b.price-1)*STAKE:-STAKE),0);return {n:pr.length,pl,u:pl/STAKE};}
+const plTxt=r=>`${r.pl>=0?"+":"−"}£${Math.abs(r.pl).toFixed(2)}`, uTxt=r=>`${r.u>=0?"+":"−"}${Math.abs(r.u).toFixed(1)} units`;
+function plRow(bs,what){const r=levelPL(bs);if(!r.n)return "";
+  return `<div class="rb plrow"><span>💷 Profit to £${STAKE} stakes</span><span class="mute">${r.n} ${what} · ${uTxt(r)}</span><b class="${r.pl>=0?"pos":"neg"}">${plTxt(r)}</b></div>`;}
 function extraBets(h){
   const out={};for(const [k] of XMK)out[k]=[];
   const stat=(e,key)=>/^C[OU]/.test(key)&&e.res.c!=null?` · ${e.res.c} corners`:/^K[OU]/.test(key)&&e.res.k!=null?` · ${e.res.k} cards`:"";
@@ -1282,7 +1288,7 @@ function extraPane(h,hos){
   const X=extraBets(h);
   const rows=XMK.map(([k,icon,name])=>{const bs=X[k],w=bs.filter(b=>b.won).length,pl=bs.reduce((t,b)=>t+(b.price?(b.won?(b.price-1)*STAKE:-STAKE):0),0);
     if(!bs.length)return `<div class="rb"><span>${icon} ${name}</span><span class="mute">starts now</span><b class="mute">–</b></div>`;
-    return `<details class="rbd"><summary class="rb"><span>${icon} ${name} <span class="chev">›</span></span><span class="mute">${w} of ${bs.length}</span><b>${Math.round(w/bs.length*100)}%</b></summary>
+    return `<details class="rbd"><summary class="rb"><span>${icon} ${name} <span class="chev">›</span></span><span class="mute">${w} of ${bs.length}${(r=>r.n?` · ${plTxt(r)}`:"")(levelPL(bs))}</span><b>${Math.round(w/bs.length*100)}%</b></summary>
       ${k==="value"?`<small class="mute">Value bets are bigger prices, so they win less often but pay more when they do.</small>${clvRow(h,e=>e.value||[],"value bets")}`:""}
       <div class="betlist">${weekGroups(bs)}</div></details>`;}).join("");
   // other sports: Best-tab picks, settled from ESPN
@@ -1291,7 +1297,8 @@ function extraPane(h,hos){
   const sp=Object.entries(bySp).sort((a,b)=>b[1].length-a[1].length).map(([s,bs])=>{const w=bs.filter(b=>b.won).length;
     return `<details class="rbd"><summary class="rb"><span>${SPORT_ICON[s]||"🏅"} ${esc(s==="Soccer"?"Football (other leagues)":SPORT_NAME[s]||s)} <span class="chev">›</span></span><span class="mute">${w} of ${bs.length}</span><b>${Math.round(w/bs.length*100)}%</b></summary>
       <div class="betlist">${weekGroups(bs)}</div></details>`;}).join("");
-  return rows+(sp?`<div class="rbsub">Other sports (Best tab)</div>${sp}`:"")+
+  const xsAll=["goals15","goals","goals35","btts","corners","cards","scorer"].flatMap(k=>X[k]);
+  return plRow(xsAll,"priced extra bets")+plRow(X.value||[],"priced value bets").replace("Profit to","Value bets: profit to")+rows+(sp?`<div class="rbsub">Other sports (Best tab)</div>${sp}`:"")+
     `<small class="mute">Every bet is saved before kick-off. Value bets are the Value tab's picks; the others are the Tips tab's pick for each match. Corners and cards are settled a day or two after the game, once the match stats are out.</small>`;
 }
 
@@ -1310,14 +1317,16 @@ function renderRecord(h){
   const order=LG.map(L=>L.name).filter(n=>by[n]).concat(Object.keys(by).filter(n=>!LG.some(L=>L.name===n)));
   // headline follows the open tab: match results, or the extra markets (value bets are judged on profit, so they're left out of the %)
   const XB=extraBets(h),xs=["goals15","goals","goals35","btts","corners","cards","scorer"].flatMap(k=>XB[k]),xw=xs.filter(b=>b.won).length;
-  REC_HEAD={main:{big:Math.round(wins/g.length*100)+"%",b:"Tipsy's football tips are right",s:`${wins} of ${g.length} matches · tap for each league`},
-    extra:{big:xs.length?Math.round(xw/xs.length*100)+"%":"–",b:"Tipsy's extra bets are right",s:`${xw} of ${xs.length} goals, BTTS, corners, cards & scorer tips · value bets aren't counted`}};
+  const allBets=Object.values(by).flatMap(b=>b.bets),mPL=levelPL(allBets),xPL=levelPL(xs),vPL=levelPL(XB.value||[]);
+  REC_HEAD={main:{big:Math.round(wins/g.length*100)+"%",b:"Tipsy's football tips are right",s:`${wins} of ${g.length} matches${mPL.n?` · ${plTxt(mPL)} to £${STAKE} stakes`:""} · tap for the full record`},
+    extra:{big:xs.length?Math.round(xw/xs.length*100)+"%":"–",b:"Tipsy's extra bets are right",s:`${xw} of ${xs.length} goals, BTTS, corners, cards & scorer tips${xPL.n?` · ${plTxt(xPL)} to £${STAKE} stakes`:""}`}};
   el.innerHTML=`<span class="big">${REC_HEAD.main.big}</span>
     <span class="txt"><b>${REC_HEAD.main.b}</b><small>${REC_HEAD.main.s}</small></span><span class="chev">›</span>
     <div class="recbreak"><div class="rtabs" role="tablist"><button class="on" data-rt="main">Match results</button><button data-rt="extra">Extra bets</button></div>
     <div class="rpane" data-rp="main">${order.map(n=>`<details class="rbd"><summary class="rb"><span>${esc(n)} <span class="chev">›</span></span><span class="mute">${by[n].w} of ${by[n].n}</span><b>${Math.round(by[n].w/by[n].n*100)}%</b></summary>
       <div class="betlist">${weekGroups(by[n].bets)}</div></details>`).join("")}
-      <small class="mute">All football, using Tipsy's main tip for each match. Other sports aren't included.</small>
+      ${plRow(allBets,"priced tips")}
+      <small class="mute">All football, using Tipsy's main tip for each match at the best price when it was tipped. Other sports aren't included. Profit assumes £${STAKE} on every priced tip; a unit is one £${STAKE} stake.</small>
       ${clvRow(h)}
       ${weekTweet(g)?`<a class="xbtn" target="_blank" rel="noopener" href="${xIntent(weekTweet(g))}">Post this week's results on 𝕏</a>`:""}</div>
     <div class="rpane" data-rp="extra" hidden>${extraPane(h,HOS)}</div></div>`;

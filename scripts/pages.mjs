@@ -2,6 +2,7 @@
 // a plain "today's tips" page rebuilt from data/history.json on every run, sitemap.xml and robots.txt.
 import fs from "node:fs";
 import "../model.js";
+import { pickFlagship, levelPL, money, ukDay } from "./flagship.mjs";
 const TM = globalThis.TipsyModel;
 const SITE = "https://tipsy-tips.com";
 const NOW = process.env.NOW_ISO ? new Date(process.env.NOW_ISO) : new Date();
@@ -9,7 +10,7 @@ const NOW = process.env.NOW_ISO ? new Date(process.env.NOW_ISO) : new Date();
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const NAV = [["/", "Tips"], ["/tips/", "Today's tips"], ["/how-it-works/", "How it works"], ["/about/", "About"], ["/responsible-gambling/", "Safer gambling"]];
 
-function page({ path, title, desc, body, schema }) {
+function page({ path, title, desc, body, schema, image = "/assets/share.png" }) {
   const url = SITE + path;
   const nav = cur => NAV.map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   return `<!doctype html>
@@ -24,8 +25,13 @@ function page({ path, title, desc, body, schema }) {
 <meta property="og:url" content="${url}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${SITE}/assets/share.png">
+<meta property="og:image" content="${SITE}${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${SITE}${image}">
 <meta name="twitter:site" content="@tipsy__tips">
 <meta name="theme-color" content="#1d6a3a">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -253,6 +259,70 @@ const dayName = d => new Date(d).toLocaleDateString("en-GB", { ...tz, weekday: "
 const time = d => new Date(d).toLocaleTimeString("en-GB", { ...tz, hour: "2-digit", minute: "2-digit" });
 const price = x => x && x.b ? `${x.b.toFixed(2)} (${esc(String(x.k).replace(/ \(UK\)$/, ""))})` : "–";
 
+// ---------------- shared: tip of the day, today's acca, the record ----------------
+const tipsData = JSON.parse(fs.readFileSync("data/tips.json", "utf8"));
+let xState = { posts: [] }; try { xState = JSON.parse(fs.readFileSync("data/x-posted.json", "utf8")); } catch {}
+const TODAY = ukDay(NOW);
+// once the Tip of the day has been posted, keep showing that one (prices can shift later in the day)
+let flag = null;
+const postedTotd = xState.posts.find(p => p.type === "totd" && p.day === TODAY && p.meta?.id);
+if (postedTotd) { const e = hist.find(x => x.id === postedTotd.meta.id); if (e) flag = { e, key: postedTotd.meta.key, p: null, b: postedTotd.meta.b, what: postedTotd.meta.what, kind: postedTotd.meta.kind, why: null }; }
+const fresh = pickFlagship(hist, tipsData, NOW.getTime());
+if (flag && fresh && fresh.e.id === flag.e.id && fresh.key === flag.key) flag = { ...fresh, b: flag.b };
+else if (!flag) flag = fresh;
+const todays = hist.filter(e => e.tip && ukDay(e.date) === TODAY).sort((a, b) => b.tip.p - a.tip.p).slice(0, 4).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+const settled = hist.filter(e => e.res && e.tip);
+const mBets = settled.map(e => ({ b: e.tip.b, won: TM.settleRes(e.tip.key, e.res) })).filter(x => x.won != null);
+const vBets = settled.flatMap(e => (e.value || []).map(v => ({ b: v.b, won: TM.settleRes(v.key, e.res) }))).filter(x => x.won != null);
+const REC = { m: levelPL(mBets), mAll: mBets.length, mWon: mBets.filter(x => x.won).length, v: levelPL(vBets) };
+const recLine = `Match tips: ${REC.mWon} won of ${REC.mAll} (${money(REC.m.pl)} to £10 stakes) · Value bets: ${REC.v.w} of ${REC.v.n} (${money(REC.v.pl)})`;
+
+// ---------------- share card (1200x630): rendered to PNG by the workflow with headless Chrome ----------------
+const cardHTML = () => `<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Brico;src:url(../assets/BricolageGrotesque.ttf)}*{margin:0;padding:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;background:#0c1210;color:#e9f2ee;font-family:Inter,"DejaVu Sans",sans-serif;position:relative}
+.pitch{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#123020 0 100px,#10291c 100px 200px);opacity:.6}
+.w{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;padding:40px 52px 0}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 52px 0}
+.word{font-family:Brico;font-weight:800;font-size:54px;letter-spacing:-2px;color:#fbfbf7}.date{font-size:24px;color:#8aa39a}
+.lab{font-size:20px;font-weight:600;color:#3ddc97;margin-bottom:10px}
+.flag{background:rgba(12,18,16,.85);border:2px solid #2b8a50;border-radius:20px;padding:22px 26px}
+.flag .m{font-size:21px;color:#8aa39a}.flag .t{font-size:38px;font-weight:700;line-height:1.1;margin:8px 0 12px;color:#fff}
+.flag .o{font-size:24px;color:#e9f2ee}.flag .o b{color:#3ddc97;font-size:30px}
+.legs{background:rgba(12,18,16,.85);border:2px solid #253530;border-radius:20px;padding:14px 24px}
+.leg{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #1e2b26;font-size:20px}.leg:last-child{border:0}
+.leg span{color:#8aa39a;font-size:16px;display:block}.leg b{color:#3ddc97;white-space:nowrap}
+.bot{position:absolute;left:52px;right:52px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;font-size:17px;color:#8aa39a;gap:20px}
+.bot .site{font-size:26px;font-weight:700;color:#fff;white-space:nowrap}</style></head><body><div class="pitch"></div>
+<div class="top"><div class="word">tipsy</div><div class="date">${esc(dayName(NOW))}</div></div>
+<div class="w"><div><div class="lab">⭐ Tip of the day</div>${flag ? `<div class="flag"><div class="m">${esc(flag.e.h)} v ${esc(flag.e.a)} · ${time(flag.e.date)}</div>
+<div class="t">${esc(flag.what)}</div><div class="o">${flag.b ? `<b>${flag.b.toFixed(2)}</b> with ${esc(String(flag.k || "").replace(/ \(UK\)$/, ""))}` : ""}${flag.p ? ` · Tipsy ${pct(flag.p)}` : ""}</div></div>` : `<div class="flag"><div class="t">No games today</div></div>`}</div>
+<div><div class="lab">Today's top tips</div><div class="legs">${todays.length ? todays.map(e => `<div class="leg"><div>${esc(label(e.tip.key, e.h, e.a))}<span>${esc(e.h)} v ${esc(e.a)} · ${time(e.date)}</span></div><b>${e.tip.b ? e.tip.b.toFixed(2) : pct(e.tip.p)}</b></div>`).join("") : `<div class="leg">Next tips with the next fixtures</div>`}</div></div></div>
+<div class="bot"><div>${esc(recLine)}<br>Every tip saved before kick-off · 18+ BeGambleAware.org</div><div class="site">tipsy-tips.com</div></div></body></html>`;
+const CARD = `/assets/cards/${TODAY}.png`, cardReady = fs.existsSync("." + CARD);
+if (process.env.CARD_ONLY) { fs.mkdirSync(".card", { recursive: true }); fs.writeFileSync(".card/card.html", cardHTML()); console.log(`card: .card/card.html -> ${CARD}`); process.exit(0); }
+
+// ---------------- dated archive pages: /tips/YYYY-MM-DD/ keep the tips and fill in results ----------------
+const archDays = [...new Set(hist.filter(e => e.tip).map(e => ukDay(e.date)))].sort().reverse();
+const dayTitle = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+function archiveBody(d) {
+  const es = hist.filter(e => e.tip && ukDay(e.date) === d).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const rows = es.map(e => { const r = e.res ? TM.settleRes(e.tip.key, e.res) : null;
+    return { e, r, pl: r == null || !(e.tip.b > 1) ? null : r ? (e.tip.b - 1) * 10 : -10 }; });
+  const done = rows.filter(x => x.r != null), won = done.filter(x => x.r).length, pl = levelPL(done.map(x => ({ b: x.e.tip.b, won: x.r })));
+  const vals = es.flatMap(e => (e.value || []).map(v => ({ e, v, r: e.res ? TM.settleRes(v.key, e.res) : null })));
+  const i = archDays.indexOf(d), newer = archDays[i - 1], older = archDays[i + 1];
+  return `<h1>Football tips for ${esc(dayTitle(d))}</h1>
+<p class="lede">Every tip Tipsy gave for ${esc(dayTitle(d))}, saved before kick-off with the best price at the time${done.length ? `. ${won} of ${done.length} won, ${money(pl.pl)} to £10 level stakes` : ""}${done.length < rows.length ? `. Results fill in after full time` : ""}.</p>
+<table><thead><tr><th>Match</th><th>Tip</th><th>Price</th><th>Result</th></tr></thead><tbody>
+${rows.map(({ e, r, pl }) => `<tr><td>${esc(e.h)} v ${esc(e.a)}<br><span class="mute">${esc(e.lg)} · ${time(e.date)}</span></td><td>${esc(label(e.tip.key, e.h, e.a))}<br><span class="mute">${pct(e.tip.p)} chance</span></td><td class="n">${price(e.tip)}</td><td>${e.res ? `${e.res.hg}–${e.res.ag} ` : ""}${r == null ? '<span class="mute">after full time</span>' : r ? `<span class="ok">✓ Won</span>` : `<span class="no">✗ Lost</span>`}${pl != null ? `<br><span class="mute">${money(pl)}</span>` : ""}</td></tr>`).join("\n")}
+</tbody></table>
+${vals.length ? `<h2>Value bets</h2><ul>${vals.map(({ e, v, r }) => `<li>${esc(e.h)} v ${esc(e.a)}: <strong>${esc(label(v.key, e.h, e.a))}</strong> at ${price(v)}, edge ${pct(v.edge)}${r == null ? "" : r ? ' <span class="ok">✓ Won</span>' : ' <span class="no">✗ Lost</span>'}</li>`).join("")}</ul>` : ""}
+<p class="mute">${newer ? `<a href="/tips/${newer}/">← ${esc(dayTitle(newer))}</a> · ` : ""}<a href="/tips/">Today's tips</a>${older ? ` · <a href="/tips/${older}/">${esc(dayTitle(older))} →</a>` : ""}</p>
+<p class="mute">Profit assumes £10 on each tip at the price shown. How these are worked out: <a href="/how-it-works/">how Tipsy works</a>. The full record is on the <a href="/#record">tips page</a>.</p>`;
+}
+
 const up = hist.filter(e => !e.res && e.tip && new Date(e.date) > NOW && new Date(e.date) - NOW < 4 * 864e5)
   .sort((a, b) => new Date(a.date) - new Date(b.date));
 const byDay = new Map();
@@ -261,6 +331,8 @@ for (const e of up) { const d = dayName(e.date); if (!byDay.has(d)) byDay.set(d,
 let tipsBody = `<h1>Football tips today</h1>
 <p class="lede">The next few days' tips from Tipsy's model, with the chance of each one landing and the best price we found. Updated ${esc(NOW.toLocaleString("en-GB", { ...tz, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))} UK time.</p>
 <p><a class="cta" href="/">Open the full tips page</a></p>
+${flag ? `<div class="box"><strong>⭐ Tip of the day:</strong> ${esc(flag.what)} (${esc(flag.e.h)} v ${esc(flag.e.a)}, ${time(flag.e.date)})${flag.b ? ` @ ${flag.b.toFixed(2)} with ${esc(String(flag.k || "").replace(/ \(UK\)$/, ""))}` : ""}${flag.p ? `. Tipsy gives it ${pct(flag.p)}` : ""}.${flag.why ? ` ${esc(flag.why)}` : ""}</div>` : ""}
+<p class="mute">Record so far: ${esc(recLine)}. <a href="/#record">Full record</a>.</p>
 <p class="mute">The full page has every match, every bet, value bets and the accumulator builder. Kick-off times are UK time. Prices change, so check the bookmaker before you bet.</p>`;
 if (!up.length) tipsBody += `<p>No tips for the next few days yet. They appear once fixtures and prices are out.</p>`;
 for (const [d, es] of byDay) {
@@ -288,15 +360,18 @@ if (past.length) {
   tipsBody += `</tbody></table>`;
 }
 tipsBody += `<p class="mute">How these are worked out: <a href="/how-it-works/">how Tipsy works</a>.</p>`;
+// archive links get added once archDays exists (below)
 
 // ---------------- write ----------------
-const today = NOW.toISOString().slice(0, 10);
+const today = ukDay(NOW);
 const org = { "@type": "Organization", name: "Tipsy", url: SITE + "/", sameAs: ["https://x.com/tipsy__tips"] };
 const PAGES = [
   { path: "/how-it-works/", title: "How Tipsy works – the football tips model explained", desc: "How Tipsy's football tips are calculated: expected goals, xG, form, injuries and bookmaker prices, plus value bets, corners, cards, goalscorers and how the record is kept.", body: HOW, schema: { "@context": "https://schema.org", "@type": "Article", headline: "How Tipsy works out its football tips", publisher: org, dateModified: today } },
   { path: "/about/", title: "About Tipsy – free, data-driven football tips", desc: "Tipsy is a free, independent football tips site covering the Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and the Champions League, with a public record of every result.", body: ABOUT, schema: { "@context": "https://schema.org", "@type": "AboutPage", mainEntity: org } },
   { path: "/responsible-gambling/", title: "Safer gambling – Tipsy", desc: "Tips for keeping betting under control, signs of a gambling problem, and where to get free, confidential help in the UK, Spain and the US.", body: RG },
-  { path: "/tips/", title: `Football tips today – ${dayName(NOW)} | Tipsy`, desc: "Today's free football tips and predictions for the Premier League, Champions League and Europe's top leagues, with chances, best prices and last week's results.", body: tipsBody },
+  { path: "/tips/", title: `Football tips today – ${dayName(NOW)} | Tipsy`, desc: "Today's free football tips and predictions for the Premier League, Champions League and Europe's top leagues, with chances, best prices and last week's results.", image: cardReady ? CARD : undefined,
+    body: tipsBody + `<h2>Tips by day</h2><p>Every day's tips stay up with their results.</p><ul>${archDays.slice(0, 60).map(d => `<li><a href="/tips/${d}/">${esc(dayTitle(d))}</a></li>`).join("")}</ul>` },
+  ...archDays.map(d => ({ path: `/tips/${d}/`, title: `Football tips ${dayTitle(d)} – tips and results | Tipsy`, desc: `Tipsy's football tips for ${dayTitle(d)}: every match tip with its chance, best price and result, saved before kick-off.`, body: archiveBody(d), image: fs.existsSync(`./assets/cards/${d}.png`) ? `/assets/cards/${d}.png` : undefined })),
 ];
 const NF = `
 <h1>That page isn't here</h1>
@@ -316,12 +391,23 @@ for (const p of PAGES) {
 // sitemap: lastmod only moves when a page's text actually changes (the tips page changes most runs)
 const old = fs.existsSync("sitemap.xml") ? fs.readFileSync("sitemap.xml", "utf8") : "";
 const oldMod = u => (old.match(new RegExp(`<loc>${u.replace(/[.?/]/g, "\\$&")}</loc><lastmod>([^<]+)`)) || [])[1];
-const urls = [["/", "daily"], ["/tips/", "daily"], ["/how-it-works/", "monthly"], ["/about/", "yearly"], ["/responsible-gambling/", "yearly"]];
-const mod = path => path === "/" || path === "/tips/" ? today : (oldMod(SITE + path) || today);
+const urls = [["/", "daily"], ["/tips/", "daily"], ["/how-it-works/", "monthly"], ["/about/", "yearly"], ["/responsible-gambling/", "yearly"], ...archDays.map(d => [`/tips/${d}/`, d >= ukDay(NOW.getTime() - 3 * 864e5) ? "daily" : "monthly"])];
+const mod = path => { const d = (path.match(/^\/tips\/(\d{4}-\d\d-\d\d)\/$/) || [])[1];
+  if (d) return d >= ukDay(NOW.getTime() - 3 * 864e5) ? today : (oldMod(SITE + path) || d);   // recent days still fill in results
+  return path === "/" || path === "/tips/" ? today : (oldMod(SITE + path) || today); };
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([p, f]) => `<url><loc>${SITE + p}</loc><lastmod>${mod(p)}</lastmod><changefreq>${f}</changefreq></url>`).join("\n")}
 </urlset>
 `);
+// homepage: put today's top tips into the served HTML so crawlers (and no-JS visitors) see them; the app replaces them on load
+if (fs.existsSync("index.html")) {
+  const ix = fs.readFileSync("index.html", "utf8"), A = "<!--SSR:picks-->", B = "<!--/SSR:picks-->";
+  if (ix.includes(A) && ix.includes(B)) {
+    const next = hist.filter(e => !e.res && e.tip && Date.parse(e.date) > NOW).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(0, 12);
+    const html = next.length ? next.map(e => `<div class="pick"><span class="rank kt">${time(e.date)}</span><div class="what"><b>${esc(label(e.tip.key, e.h, e.a))}</b><small>${esc(e.h)} v ${esc(e.a)} · ${esc(e.lg)} · ${esc(dayName(e.date))}</small></div><span class="pright"><span class="pct">${pct(e.tip.p)}</span>${e.tip.b ? `<small>${e.tip.b.toFixed(2)} ${esc(String(e.tip.k).replace(/ \(UK\)$/, ""))}</small>` : ""}</span></div>`).join("") + `<p class="mute"><a href="/tips/">Today's tips in brief</a> · <a href="/#record">Full record</a></p>` : "";
+    fs.writeFileSync("index.html", ix.slice(0, ix.indexOf(A) + A.length) + html + ix.slice(ix.indexOf(B)));
+  }
+}
 fs.writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`pages: ${PAGES.length} written, ${up.length} upcoming tips, ${past.length} settled in the last 7 days`);

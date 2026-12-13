@@ -63,6 +63,15 @@ jobs:
           FORCE_ALLSPORTS: ${{ github.event.inputs.force_all == 'true' && '1' || '' }}
         run: node scripts/allsports.mjs
 
+      - name: Share card, static pages, daily archive and sitemap
+        continue-on-error: true
+        run: |
+          CARD_ONLY=1 node scripts/pages.mjs
+          mkdir -p assets/cards
+          D=$(TZ=Europe/London date +%F)
+          google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --window-size=1200,630 --virtual-time-budget=8000 --screenshot=assets/cards/$D.png "file://$PWD/.card/card.html" || echo "card render failed"
+          node scripts/pages.mjs
+
       - name: Tweet today's tips (once a day, 3h before first kick-off)
         continue-on-error: true
         env:
@@ -73,15 +82,11 @@ jobs:
           TWEET_NOW: ${{ github.event.inputs.tweet_now == 'true' && '1' || '' }}
         run: node scripts/tweet.mjs
 
-      - name: Static pages, today's tips page and sitemap
-        continue-on-error: true
-        run: node scripts/pages.mjs
-
       - name: Commit if changed
         run: |
           git config user.name "tipsy-bot"
           git config user.email "tipsy-bot@users.noreply.github.com"
-          git add data/ tips/ how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt 404.html
+          git add data/ tips/ assets/cards/ index.html how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt 404.html
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Update tips data"
           # another run may have pushed meanwhile: replay our commit on top (our files win) and retry
