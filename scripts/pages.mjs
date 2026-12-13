@@ -304,7 +304,9 @@ const CARD = `/assets/cards/${TODAY}.png`, cardReady = fs.existsSync("." + CARD)
 if (process.env.CARD_ONLY) { fs.mkdirSync(".card", { recursive: true }); fs.writeFileSync(".card/card.html", cardHTML()); console.log(`card: .card/card.html -> ${CARD}`); process.exit(0); }
 
 // ---------------- dated archive pages: /tips/YYYY-MM-DD/ keep the tips and fill in results ----------------
-const archDays = [...new Set(hist.filter(e => e.tip).map(e => ukDay(e.date)))].sort().reverse();
+// Europa/Conference League picks (other-leagues feed) fill Thursdays; only days that have arrived are published
+let histOS = []; try { histOS = JSON.parse(fs.readFileSync("data/history-os.json", "utf8")).entries.filter(e => e.sport === "Soccer" && /UEFA (Europa|Conference)/.test(e.comp)); } catch {}
+const archDays = [...new Set([...hist.filter(e => e.tip).map(e => ukDay(e.date)), ...histOS.map(e => ukDay(e.start))])].filter(d => d <= TODAY).sort().reverse();
 const dayTitle = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 function archiveBody(d) {
   const es = hist.filter(e => e.tip && ukDay(e.date) === d).sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
@@ -312,12 +314,19 @@ function archiveBody(d) {
     return { e, r, pl: r == null || !(e.tip.b > 1) ? null : r ? (e.tip.b - 1) * 10 : -10 }; });
   const done = rows.filter(x => x.r != null), won = done.filter(x => x.r).length, pl = levelPL(done.map(x => ({ b: x.e.tip.b, won: x.r })));
   const vals = es.flatMap(e => (e.value || []).map(v => ({ e, v, r: e.res ? TM.settleRes(v.key, e.res) : null })));
+  const eu = histOS.filter(e => ukDay(e.start) === d).sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+  const euDone = eu.filter(e => !e.void && e.won != null), euPL = levelPL(euDone.map(e => ({ b: e.price, won: e.won })));
+  const euHTML = eu.length ? `<h2>Europa and Conference League</h2><p class="mute">Favourites from the other-leagues feed, at Pinnacle's price when tipped${euDone.length ? `. ${euDone.filter(e => e.won).length} of ${euDone.length} won, ${money(euPL.pl)} to £10 stakes` : ""}.</p>
+<table><thead><tr><th>Match</th><th>Tip</th><th>Price</th><th>Result</th></tr></thead><tbody>
+${eu.map(e => `<tr><td>${esc(e.h)} v ${esc(e.a)}<br><span class="mute">${esc(/Europa/.test(e.comp) ? "Europa League" : "Conference League")} · ${time(e.start)}</span></td><td>${esc(e.pick)} to win<br><span class="mute">${pct(e.p)} chance</span></td><td class="n">${e.price ? e.price.toFixed(2) : "–"}</td><td>${e.res?.score ? e.res.score.replace("-", "–") + " " : ""}${e.void ? '<span class="mute">void</span>' : e.won == null ? '<span class="mute">after full time</span>' : e.won ? '<span class="ok">✓ Won</span>' : '<span class="no">✗ Lost</span>'}</td></tr>`).join("\n")}
+</tbody></table>` : "";
   const i = archDays.indexOf(d), newer = archDays[i - 1], older = archDays[i + 1];
   return `<h1>Football tips for ${esc(dayTitle(d))}</h1>
 <p class="lede">Every tip Tipsy gave for ${esc(dayTitle(d))}, saved before kick-off with the best price at the time${done.length ? `. ${won} of ${done.length} won, ${money(pl.pl)} to £10 level stakes` : ""}${done.length < rows.length ? `. Results fill in after full time` : ""}.</p>
-<table><thead><tr><th>Match</th><th>Tip</th><th>Price</th><th>Result</th></tr></thead><tbody>
+${rows.length ? `<table><thead><tr><th>Match</th><th>Tip</th><th>Price</th><th>Result</th></tr></thead><tbody>
 ${rows.map(({ e, r, pl }) => `<tr><td>${esc(e.h)} v ${esc(e.a)}<br><span class="mute">${esc(e.lg)} · ${time(e.date)}</span></td><td>${esc(label(e.tip.key, e.h, e.a))}<br><span class="mute">${pct(e.tip.p)} chance</span></td><td class="n">${price(e.tip)}</td><td>${e.res ? `${e.res.hg}–${e.res.ag} ` : ""}${r == null ? '<span class="mute">after full time</span>' : r ? `<span class="ok">✓ Won</span>` : `<span class="no">✗ Lost</span>`}${pl != null ? `<br><span class="mute">${money(pl)}</span>` : ""}</td></tr>`).join("\n")}
-</tbody></table>
+</tbody></table>` : `<p>No Premier League, La Liga, Serie A, Bundesliga, Ligue 1 or Champions League games this day.</p>`}
+${euHTML}
 ${vals.length ? `<h2>Value bets</h2><ul>${vals.map(({ e, v, r }) => `<li>${esc(e.h)} v ${esc(e.a)}: <strong>${esc(label(v.key, e.h, e.a))}</strong> at ${price(v)}, edge ${pct(v.edge)}${r == null ? "" : r ? ' <span class="ok">✓ Won</span>' : ' <span class="no">✗ Lost</span>'}</li>`).join("")}</ul>` : ""}
 <p class="mute">${newer ? `<a href="/tips/${newer}/">← ${esc(dayTitle(newer))}</a> · ` : ""}<a href="/tips/">Today's tips</a>${older ? ` · <a href="/tips/${older}/">${esc(dayTitle(older))} →</a>` : ""}</p>
 <p class="mute">Profit assumes £10 on each tip at the price shown. How these are worked out: <a href="/how-it-works/">how Tipsy works</a>. The full record is on the <a href="/#record">tips page</a>.</p>`;
@@ -387,6 +396,9 @@ for (const p of PAGES) {
   const dir = "." + p.path; fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(dir + "index.html", page(p));
 }
+
+// take down day pages that shouldn't exist yet (future days) or any more
+for (const d of fs.readdirSync("tips")) if (/^\d{4}-\d\d-\d\d$/.test(d) && !archDays.includes(d)) fs.rmSync(`tips/${d}`, { recursive: true, force: true });
 
 // sitemap: lastmod only moves when a page's text actually changes (the tips page changes most runs)
 const old = fs.existsSync("sitemap.xml") ? fs.readFileSync("sitemap.xml", "utf8") : "";
