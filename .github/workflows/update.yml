@@ -81,7 +81,7 @@ jobs:
         run: |
           git config user.name "tipsy-bot"
           git config user.email "tipsy-bot@users.noreply.github.com"
-          git add data/ tips/ how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt
+          git add data/ tips/ how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt 404.html
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Update tips data"
           # another run may have pushed meanwhile: replay our commit on top (our files win) and retry

@@ -223,7 +223,8 @@ const RG = `
 </ul>
 <h3>Spain</h3>
 <ul>
-<li><a href="https://www.jugarbien.es" rel="noopener">Jugarbien.es</a>: the government's safer gambling site, with self-tests and where to find help.</li>
+<li><strong>FEJAR</strong> (Federación Española de Jugadores de Azar Rehabilitados): 900 200 225, free and confidential. <a href="https://fejar.org" rel="noopener">fejar.org</a></li>
+<li><a href="https://www.ordenacionjuego.es/en/rgiaj" rel="noopener">RGIAJ self-exclusion register</a>: the Spanish government's register that blocks you from all licensed gambling in Spain, online and in person.</li>
 </ul>
 <h3>United States</h3>
 <ul>
@@ -297,6 +298,16 @@ const PAGES = [
   { path: "/responsible-gambling/", title: "Safer gambling – Tipsy", desc: "Tips for keeping betting under control, signs of a gambling problem, and where to get free, confidential help in the UK, Spain and the US.", body: RG },
   { path: "/tips/", title: `Football tips today – ${dayName(NOW)} | Tipsy`, desc: "Today's free football tips and predictions for the Premier League, Champions League and Europe's top leagues, with chances, best prices and last week's results.", body: tipsBody },
 ];
+const NF = `
+<h1>That page isn't here</h1>
+<p class="lede">The link may be old, or the address may have a typo. Today's tips are a tap away.</p>
+<p><a class="cta" href="/">Go to today's tips</a></p>
+<ul>
+<li><a href="/tips/">Today's tips in brief</a></li>
+<li><a href="/how-it-works/">How Tipsy works</a></li>
+<li><a href="/#record">Our record</a></li>
+</ul>`;
+fs.writeFileSync("404.html", page({ path: "/404.html", title: "Page not found – Tipsy", desc: "This page isn't here. Head to today's football tips on Tipsy.", body: NF }).replace('<link rel="canonical" href="https://tipsy-tips.com/404.html">', '<meta name="robots" content="noindex">'));
 for (const p of PAGES) {
   const dir = "." + p.path; fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(dir + "index.html", page(p));

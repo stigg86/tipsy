@@ -157,6 +157,7 @@ footer .rg a{color:inherit;font-weight:600}
 .fnav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 10px;font-size:13px}.fnav a{color:var(--accent)}
 .mknote{display:block;color:var(--mute);font-size:12px;margin:6px 0 10px}.mknote a,.gnote{color:var(--accent)}.gnote{font-size:11px;font-weight:400;margin-left:6px}
 .pday{font-size:14px;margin:12px 0 2px;display:flex;justify-content:space-between;align-items:baseline;color:var(--accent)}.pday:first-child{margin-top:0}.pday small{color:var(--mute);font-weight:400;font-size:12px;font-family:Inter,sans-serif}.pick .rank.kt{width:auto;min-width:40px;font-size:13px}.moredays{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;margin-top:4px;justify-self:start}
+.acnt{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--accent,#3ddc97);color:#04140d;font:700 11px Inter,sans-serif;vertical-align:1px}.slipnote{font-size:13px;color:var(--mute);margin:6px 0 4px}.linkbtn{background:none;border:0;padding:0;color:var(--accent,#3ddc97);font:inherit;text-decoration:underline;cursor:pointer}
 
 [hidden]{display:none!important}
 /* header: mown pitch with chalk lines */
@@ -397,8 +398,8 @@ section[data-sec]>h2:first-child{margin-top:10px}
   <div class="picks" id="picks"></div>
   </section>
   <section data-sec="best" hidden>
-  <h2>Best bets · all sports</h2>
-  <p class="mute" style="margin:-4px 0 8px;font-size:13.5px">The most likely winners over the next day or so, from football, tennis, basketball, ice hockey, darts and more.</p>
+  <h2 id="bestHead">Best bets · all sports</h2>
+  <p class="mute" id="bestIntro" style="margin:-4px 0 8px;font-size:13.5px">The most likely winners over the next day or so, across every sport we cover.</p>
   <div class="tabs" id="bestSports"></div>
   <div class="picks" id="best"></div>
   </section>
@@ -423,6 +424,7 @@ section[data-sec]>h2:first-child{margin-top:10px}
     <button class="tab on" data-amode="quick">Quick build</button>
     <button class="tab" data-amode="custom">Build your own</button>
   </div>
+  <p class="slipnote" id="slipNote" hidden></p>
   <div class="builder" id="quickPanel">
     <div>
       <label>Which sports?</label>
@@ -921,9 +923,9 @@ function whereToBet(){
       <div class="accnote">Find these ${L.length} bets on ${esc(b)} and place them together as a ${L.length}-fold accumulator.</div></div>`;
   const list=rows.slice(0,6).map((r,i)=>r.c<L.length
     ?`<button class="wrow part" data-book="${esc(r.b)}"><span>${i+1}. ${esc(r.b)} <small class="mute">${r.c}/${L.length} bets</small><small class="tapnote">Tap to keep only the ${r.c} bet${r.c===1?"":"s"} ${esc(r.b)} offers</small></span><b>${fmt(r.p)}</b></button>`
-    :`<button class="wrow ${accaBook===r.b?"top chosen":""}" data-place="${esc(r.b)}"><span>${i+1}. ${esc(r.b)}<small class="tapnote">${accaBook===r.b?"✓ Showing ${esc(poss(r.b))} prices":"Tap to see their prices"}</small></span><b>${fmt(r.p)}</b></button>${accaBook===r.b?placeList(r.b):""}`).join("");
+    :`<button class="wrow ${accaBook===r.b?"top chosen":""}" data-place="${esc(r.b)}"><span>${i+1}. ${esc(r.b)}<small class="tapnote">${accaBook===r.b?`✓ Showing ${esc(poss(r.b))} prices`:"Tap to see their prices"}</small></span><b>${fmt(r.p)}</b></button>${accaBook===r.b?placeList(r.b):""}`).join("");
   let note;
-  if(full.length) note=`${full.length} bookie${full.length===1?" prices":"s price"} every leg. £10 at ${esc(full[0].b)} would return £${(10*full[0].p).toFixed(2)} if it all lands.`;
+  if(full.length) note=`${full.length} bookie${full.length===1?" prices":"s price"} every leg. <span data-stk>£${STAKE_IN.toFixed(STAKE_IN%1?2:0)}</span> at ${esc(full[0].b)} would return <span data-stkp="${full[0].p}">£${(STAKE_IN*full[0].p).toFixed(2)}</span> if it all lands.`;
   else note=`No single bookie prices every leg${missing?` (${missing} leg${missing===1?" is a":"s are"} another sport or a bet with no bookie price in our feed)`:""}. Goals over/under is only priced by a few bookies in our data, so try swapping those legs for match results.`;
   const top=rows[0],sumTxt=full.length?`🏦 Best place: <b>${esc(full[0].b)}</b> ${fmt(full[0].p)}`:`🏦 Best place: <b>${esc(top.b)}</b> <small class="mute">${top.c}/${L.length} bets</small>`;
   return `<details class="where" id="whereBox" ${whereOpen||accaBook?"open":""}><summary>${accaBook?`🏦 <b>${esc(accaBook)}</b> ${fmt(rows.find(r=>r.b===accaBook)?.p||0)}`:sumTxt}<small class="mute"> · compare bookies</small></summary>${head}${list}<div class="accnote">${note} Prices change, so check on the bookie's site.</div></details>`;
@@ -950,8 +952,20 @@ function stakeBox(comb,mixed){
   return `<div class="stakebox"><label for="stakeIn">Your stake</label><span class="stakein">£<input id="stakeIn" type="number" inputmode="decimal" min="0" step="0.5" value="${STAKE_IN}"></span><div id="stakeOut" class="stakeout">${stakeTxt(lastAP)}</div></div>`;
 }
 document.addEventListener("input",e=>{if(e.target.id!=="stakeIn")return;const v=parseFloat(e.target.value);STAKE_IN=v>0?v:0;try{localStorage.setItem("tipsyStake",STAKE_IN)}catch(_){}
+  document.querySelectorAll("[data-stk]").forEach(x=>x.textContent="£"+STAKE_IN.toFixed(STAKE_IN%1?2:0));
+  document.querySelectorAll("[data-stkp]").forEach(x=>x.textContent="£"+(STAKE_IN*+x.dataset.stkp).toFixed(2));
   const o=document.getElementById("stakeOut");if(o&&lastAP)o.innerHTML=stakeTxt(lastAP);});
+function accaChrome(){
+  const n=legs.length,tab=document.querySelector('.sectabs [data-sec="acca"]');
+  if(tab)tab.innerHTML=n?`Acca <span class="acnt">${n}</span>`:"Acca";
+  document.querySelectorAll('[data-quick="clear"]').forEach(b=>b.hidden=!n);
+  ACCA[accaMode]=legs;
+  document.querySelectorAll("#accaMode [data-amode]").forEach(b=>{const c=ACCA[b.dataset.amode].length;b.textContent=(b.dataset.amode==="quick"?"Quick build":"Build your own")+(c?` (${c})`:"");});
+  const other=accaMode==="quick"?"custom":"quick",on=ACCA[other].length,nt=document.getElementById("slipNote");
+  if(nt){nt.hidden=!on;nt.innerHTML=on?`Your ${other==="custom"?"own":"Quick build"} accumulator (${on} leg${on===1?"":"s"}) is kept separately. <button class="linkbtn" data-amode="${other}">Switch back to it</button>`:"";}
+}
 function renderAcca(){
+  accaChrome();
   setTimeout(()=>{refreshAccaBtns();const w=document.getElementById("whereBox");if(w)w.addEventListener("toggle",()=>{whereOpen=w.open;if(!w.open)accaBook=null;})},0);
   const el=document.getElementById("acca");
   if(!legs.length){el.innerHTML=`<div class="empty">Use Quick build for an instant accumulator, or Build your own to pick bets match by match – up to ${MAXLEGS} legs.</div>`;return;}
@@ -1015,6 +1029,9 @@ function renderBest(){
   document.getElementById("bestSports").innerHTML=[["all","All sports"],...sports.map(s=>[s,`${SPORT_ICON[s]||"🏅"} ${SPORT_NAME[s]||s}`])]
     .map(([k,l])=>`<button class="tab ${bestSport===k?"on":""}" data-bsport="${esc(k)}">${esc(l)}</button>`).join("");
   const list=all.filter(i=>bestSport==="all"||i.sport===bestSport),shown=list.slice(0,bestMore?80:15);
+  {const nm=s=>{const n=SPORT_NAME[s]||s;return /^American/.test(n)?"American "+n.slice(9).toLowerCase():n.toLowerCase();},h=document.getElementById("bestHead"),ip=document.getElementById("bestIntro");
+   if(h)h.textContent=bestSport==="all"?"Best bets · all sports":`Best bets · ${SPORT_NAME[bestSport]||bestSport}`;
+   if(ip)ip.textContent=bestSport==="all"?`The most likely winners over the next day or so, from ${(n=>n.length>4?n.slice(0,4).join(", ")+" and more":n.length>1?n.slice(0,-1).join(", ")+" and "+n[n.length-1]:"every sport we cover")(sports.map(nm))}.`:`The most likely ${nm(bestSport)} winners over the next day or so.`;}
   const upd=OS?new Date(OS.updated).toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit"}):null;
   el.innerHTML=(shown.length?shown.map(({m,x,sport,tipsy})=>{const g=grade(x.p);return `
     <div class="pick ${tipsy?"":"os"}" ${tipsy?`data-go="${m.id}" data-lgi="${LG.indexOf(m.L)}"`:""}><span class="rank sp" title="${esc(SPORT_NAME[sport]||sport)}">${SPORT_ICON[sport]||"🏅"}</span>
@@ -1059,7 +1076,9 @@ function showSec(name,{scroll=true}={}){
   document.querySelectorAll(".sectabs [data-sec]").forEach(b=>{b.classList.toggle("on",b.dataset.sec===name);b.setAttribute("aria-current",b.dataset.sec===name?"page":"false")});
   const want="#"+name; if(location.hash!==want){try{history.replaceState(null,"",want)}catch(e){}}
   const nav=document.getElementById("sectabs");
-  if(scroll&&nav){const top=nav.getBoundingClientRect().top+window.scrollY-2;if(window.scrollY>top)window.scrollTo({top});}
+  // the tab bar is sticky, so measure from the section itself (the bar's own position is wherever it's stuck)
+  if(scroll&&nav){const el=document.querySelector(`section[data-sec="${name}"]`),top=el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8;
+    if(window.scrollY>top)window.scrollTo({top:Math.max(0,top),behavior:"instant"});}
 }
 window.addEventListener("hashchange",()=>showSec(location.hash.slice(1)));
 
@@ -1082,7 +1101,7 @@ function renderCustom(){
 }
 function setAccaMode(m){
   ACCA[accaMode]=legs;accaMode=m;legs=ACCA[m];autoNote="";saveLegs();renderAuto();renderAcca();
-  document.querySelectorAll("[data-amode]").forEach(b=>b.classList.toggle("on",b.dataset.amode===m));
+  document.querySelectorAll("#accaMode [data-amode]").forEach(b=>b.classList.toggle("on",b.dataset.amode===m));
   document.getElementById("quickPanel").hidden=m!=="quick";
   document.getElementById("customPanel").hidden=m!=="custom";
   if(m==="custom")renderCustom();
@@ -1415,8 +1434,13 @@ fetch("data/tips.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.js
   document.querySelectorAll('.tab[data-m="corners"]').forEach(b=>b.style.display=hasC?"":"none");
   document.querySelectorAll('.tab[data-m="cards"]').forEach(b=>b.style.display=hasK?"":"none");
   const getJ=u=>fetch(u,{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
-  Promise.all([getJ("data/history.json"),getJ("data/history-os.json")]).then(([h,hos])=>renderAccuracy(h,hos));
-  showSec(location.hash.slice(1)||"tips",{scroll:false});
+  let RS=null;try{RS=JSON.parse(sessionStorage.getItem("tipsyRestore")||"null");sessionStorage.removeItem("tipsyRestore");if(RS&&Date.now()-RS.t>60e3)RS=null;}catch(_){}
+  const wantRec=location.hash==="#record";
+  Promise.all([getJ("data/history.json"),getJ("data/history-os.json")]).then(([h,hos])=>{renderAccuracy(h,hos);
+    const rec=document.getElementById("record");
+    if(wantRec){rec.classList.add("open");requestAnimationFrame(()=>rec.scrollIntoView({block:"start"}));}
+    else if(RS){if(RS.rec)rec.classList.add("open");[50,300,800].forEach(ms=>setTimeout(()=>{if(Math.abs(scrollY-RS.y)>4)window.scrollTo(0,RS.y)},ms));}});
+  showSec(wantRec?"tips":location.hash.slice(1)||"tips",{scroll:false});
   loadLegs();setAccaMode(accaMode);renderAuto();renderTabs();renderPicks();renderScores();renderValue();renderCards();renderCustom();renderAcca();renderBest();renderAuto();renderTable();
 }).catch(()=>{document.getElementById("cards").innerHTML='<div class="note">Couldn\'t load the latest data. Try again shortly.</div>'});
 
@@ -1481,7 +1505,7 @@ try{const u=new URL(location.href);if(u.searchParams.has("r")){u.searchParams.de
 
 // odds format buttons
 function paintFmt(){document.querySelectorAll("[data-fmt]").forEach(b=>b.classList.toggle("on",b.dataset.fmt===FMT));const u=document.getElementById("usrg");if(u)u.hidden=FMT!=="us";}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-fmt]");if(!b||b.dataset.fmt===FMT)return;try{localStorage.setItem("tipsyFmt",b.dataset.fmt)}catch(_){}location.reload();});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fmt]");if(!b||b.dataset.fmt===FMT)return;try{localStorage.setItem("tipsyFmt",b.dataset.fmt);sessionStorage.setItem("tipsyRestore",JSON.stringify({y:scrollY,rec:document.getElementById("record").classList.contains("open"),t:Date.now()}))}catch(_){}location.reload();});
 paintFmt();
 
 </script>
