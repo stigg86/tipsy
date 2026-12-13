@@ -101,7 +101,10 @@ function espnPaths(e) {
   }
   return [];
 }
-const norm = n => (n || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 1 && !["fc", "the", "de", "st"].includes(w));
+// other names the results feed uses for the same club
+const ALIAS = [[/crvena zvezda/g, "red star"], [/\bpsv eindhoven\b/g, "psv"], [/\bsporting cp\b/g, "sporting"], [/\bbodo glimt\b/g, "bodo glimt"]];
+const norm = n => ALIAS.reduce((s, [re, to]) => s.replace(re, to), (n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " "))
+  .split(/\s+/).filter(w => w.length > 1 && !["fc", "fk", "the", "de", "st"].includes(w));
 function sim(a, b) { const A = new Set(norm(a)), B = norm(b); if (!A.size || !B.length) return 0; const hit = B.filter(w => A.has(w)).length; return hit / Math.min(A.size, new Set(B).size); }
 const espnCache = new Map();
 async function espnDay(path, ymd) {
@@ -142,6 +145,12 @@ async function settle(hist) {
         if (Math.max(s1, s2) >= 1.5 && sim(e.h, pair[0].name) >= .5 && sim(e.a, pair[1].name) >= .5) { found = pair; break; }
       }
       if (found) break;
+    }
+    // fallback: one team is an exact match and it's the only game of theirs that day in this competition
+    if (!found) for (const path of paths) {
+      const ymd = new Date(t).toISOString().slice(0, 10).replace(/-/g, "");
+      const c = (await espnDay(path, ymd)).filter(([x, y]) => (sim(e.h, x.name) >= .99 && sim(e.a, y.name) >= .3) || (sim(e.a, y.name) >= .99 && sim(e.h, x.name) >= .3));
+      if (c.length === 1) { found = c[0]; break; }
     }
     if (found) {
       const [home, away] = found;
