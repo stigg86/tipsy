@@ -224,7 +224,7 @@ const RG = `
 <h3>Spain</h3>
 <ul>
 <li><strong>FEJAR</strong> (Federación Española de Jugadores de Azar Rehabilitados): 900 200 225, free and confidential. <a href="https://fejar.org" rel="noopener">fejar.org</a></li>
-<li><a href="https://www.ordenacionjuego.es/en/rgiaj" rel="noopener">RGIAJ self-exclusion register</a>: the Spanish government's register that blocks you from all licensed gambling in Spain, online and in person.</li>
+<li><strong>RGIAJ self-exclusion register</strong>: the Spanish government's register that blocks you from all licensed gambling in Spain, online and in person. You sign up with the Dirección General de Ordenación del Juego (DGOJ) at ordenacionjuego.es.</li>
 </ul>
 <h3>United States</h3>
 <ul>
