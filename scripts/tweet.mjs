@@ -253,8 +253,12 @@ function winPosts() {
       const e = HID.get(p.meta.id), r = e?.res ? TM.settleRes(p.meta.key, e.res) : null;
       if (r != null) {
         const sc = `${e.h} ${e.res.hg}–${e.res.ag} ${e.a}`, pl = p.meta.b ? (r ? (p.meta.b - 1) * 10 : -10) : null;
-        out.push({ type: "result", key: `totd:${p.id}`, replyTo: p.id, at: 0,
-          text: `${r ? "✅ Won" : "❌ Lost"}. ${sc}.\n${p.meta.what}${p.meta.b ? ` @ ${p.meta.b.toFixed(2)}: ${money(pl)} to a £10 stake` : ""}.\n\n${r ? "Every result is on the record" : "Wins and losses all stay on the record"} 👇\n${recordLink("result")}` });
+        // a win gets a celebration quote-tweet (shows on the profile and in followers' feeds);
+        // a loss is posted quietly as a reply in the tip's own thread, so it's still on the public record
+        if (r) out.push({ type: "win", key: `totdwin:${p.id}`, quote: p.id, at: 0,
+          text: `✅ Tip of the day landed!\n\n${sc}\n${p.meta.what}${p.meta.b ? ` @ ${p.meta.b.toFixed(2)}: ${money(pl)} to a £10 stake` : ""}\n\nEvery tip and result is on the record 👇\n${recordLink("win")}` });
+        else out.push({ type: "result", key: `totd:${p.id}`, replyTo: p.id, at: 0,
+          text: `❌ Lost. ${sc}.\n${p.meta.what}${p.meta.b ? ` @ ${p.meta.b.toFixed(2)}: ${money(pl)} to a £10 stake` : ""}.\n\nWins and losses all stay on the record 👇\n${recordLink("result")}` });
       }
     }
     if (p.type === "trebles" && p.meta.long && check(p.meta.long.legs))
