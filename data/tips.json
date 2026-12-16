@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T10:10:01.043Z",
+ "updated": "2026-12-16T12:09:29.865Z",
  "mode": "live",
  "sources": [
   "football-data.org (fixtures, results, tables, scorers)",
@@ -11,10 +11,10 @@
   "Football-Data.co.uk (corners & cards)",
   "Big Balls Sports Data (shots → xG for every league)"
  ],
- "oddsCreditsLeft": null,
+ "oddsCreditsLeft": 240,
  "leagues": [
   {
-   "oddsAt": 1797249718022,
+   "oddsAt": 1797422518873,
    "code": "PL",
    "name": "Premier League",
    "round": "Matchday 16",
@@ -962,35 +962,179 @@
      "h": "Brentford",
      "a": "Newcastle",
      "v": "Griffin Park",
-     "w": "light",
+     "w": "dry",
      "wx": {
-      "temp": 11,
-      "precip": 0.4,
+      "temp": 10,
+      "precip": 0.1,
       "snow": 0,
-      "wind": 14
+      "wind": 17
      },
      "odds": {
       "1": {
-       "b": 1.9,
-       "k": "bet365",
-       "a": 1.9,
-       "n": 1,
+       "b": 1.98,
+       "k": "Unibet (UK)",
+       "a": 1.91,
+       "n": 19,
        "all": [
+        [
+         "Unibet (UK)",
+         1.98
+        ],
+        [
+         "Betfair Sportsbook",
+         1.95
+        ],
+        [
+         "Coral",
+         1.95
+        ],
+        [
+         "Ladbrokes",
+         1.95
+        ],
+        [
+         "LeoVegas",
+         1.95
+        ],
+        [
+         "Paddy Power",
+         1.95
+        ],
+        [
+         "Sky Bet",
+         1.95
+        ],
+        [
+         "Grosvenor",
+         1.93
+        ],
+        [
+         "Betfred (UK)",
+         1.91
+        ],
+        [
+         "Betway",
+         1.91
+        ],
+        [
+         "Casumo",
+         1.91
+        ],
+        [
+         "LiveScore Bet",
+         1.91
+        ],
+        [
+         "Virgin Bet",
+         1.91
+        ],
+        [
+         "William Hill",
+         1.91
+        ],
         [
          "bet365",
          1.9
+        ],
+        [
+         "BoyleSports",
+         1.87
+        ],
+        [
+         "888sport",
+         1.85
+        ],
+        [
+         "Bet Victor",
+         1.8
+        ],
+        [
+         "Betano (UK)",
+         1.8
         ]
        ]
       },
       "2": {
        "b": 3.75,
        "k": "bet365",
-       "a": 3.75,
-       "n": 1,
+       "a": 3.537,
+       "n": 19,
        "all": [
         [
          "bet365",
          3.75
+        ],
+        [
+         "Betfred (UK)",
+         3.75
+        ],
+        [
+         "888sport",
+         3.6
+        ],
+        [
+         "Betfair Sportsbook",
+         3.6
+        ],
+        [
+         "BoyleSports",
+         3.6
+        ],
+        [
+         "Coral",
+         3.6
+        ],
+        [
+         "Grosvenor",
+         3.6
+        ],
+        [
+         "Ladbrokes",
+         3.6
+        ],
+        [
+         "Paddy Power",
+         3.6
+        ],
+        [
+         "Sky Bet",
+         3.6
+        ],
+        [
+         "Unibet (UK)",
+         3.6
+        ],
+        [
+         "William Hill",
+         3.6
+        ],
+        [
+         "Betway",
+         3.5
+        ],
+        [
+         "LiveScore Bet",
+         3.5
+        ],
+        [
+         "Virgin Bet",
+         3.5
+        ],
+        [
+         "Casumo",
+         3.4
+        ],
+        [
+         "LeoVegas",
+         3.4
+        ],
+        [
+         "Bet Victor",
+         3.2
+        ],
+        [
+         "Betano (UK)",
+         3.2
         ]
        ]
       },
@@ -1009,12 +1153,124 @@
       "X": {
        "b": 3.8,
        "k": "bet365",
-       "a": 3.8,
-       "n": 1,
+       "a": 3.711,
+       "n": 19,
        "all": [
         [
          "bet365",
          3.8
+        ],
+        [
+         "Betway",
+         3.8
+        ],
+        [
+         "BoyleSports",
+         3.8
+        ],
+        [
+         "Coral",
+         3.8
+        ],
+        [
+         "Grosvenor",
+         3.8
+        ],
+        [
+         "888sport",
+         3.75
+        ],
+        [
+         "Betfred (UK)",
+         3.75
+        ],
+        [
+         "Ladbrokes",
+         3.75
+        ],
+        [
+         "Unibet (UK)",
+         3.75
+        ],
+        [
+         "William Hill",
+         3.75
+        ],
+        [
+         "Betfair Sportsbook",
+         3.7
+        ],
+        [
+         "Paddy Power",
+         3.7
+        ],
+        [
+         "LeoVegas",
+         3.65
+        ],
+        [
+         "LiveScore Bet",
+         3.65
+        ],
+        [
+         "Virgin Bet",
+         3.65
+        ],
+        [
+         "Bet Victor",
+         3.6
+        ],
+        [
+         "Betano (UK)",
+         3.6
+        ],
+        [
+         "Casumo",
+         3.6
+        ],
+        [
+         "Sky Bet",
+         3.6
+        ]
+       ]
+      },
+      "O25": {
+       "b": 1.61,
+       "k": "bet365",
+       "a": 1.583,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         1.61
+        ],
+        [
+         "Grosvenor",
+         1.57
+        ],
+        [
+         "LeoVegas",
+         1.57
+        ]
+       ]
+      },
+      "U25": {
+       "b": 2.35,
+       "k": "LeoVegas",
+       "a": 2.327,
+       "n": 3,
+       "all": [
+        [
+         "LeoVegas",
+         2.35
+        ],
+        [
+         "Grosvenor",
+         2.33
+        ],
+        [
+         "bet365",
+         2.3
         ]
        ]
       },
@@ -1042,30 +1298,6 @@
         ]
        ]
       },
-      "O25": {
-       "b": 1.61,
-       "k": "bet365",
-       "a": 1.61,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.61
-        ]
-       ]
-      },
-      "U25": {
-       "b": 2.3,
-       "k": "bet365",
-       "a": 2.3,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.3
-        ]
-       ]
-      },
       "O35": {
        "b": 2.5,
        "k": "bet365",
@@ -1087,30 +1319,6 @@
         [
          "bet365",
          1.53
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.25,
-       "k": "bet365",
-       "a": 1.25,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.25
-        ]
-       ]
-      },
-      "X2": {
-       "b": 1.83,
-       "k": "bet365",
-       "a": 1.83,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.83
         ]
        ]
       },
@@ -1185,6 +1393,30 @@
          1.61
         ]
        ]
+      },
+      "1X": {
+       "b": 1.25,
+       "k": "bet365",
+       "a": 1.25,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.25
+        ]
+       ]
+      },
+      "X2": {
+       "b": 1.83,
+       "k": "bet365",
+       "a": 1.83,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.83
+        ]
+       ]
       }
      },
      "us": {
@@ -1226,45 +1458,45 @@
        {
         "n": "Thiago",
         "t": "Brentford",
-        "p": 0.2725,
-        "pf": 0.1273,
-        "pm": 0.1744,
+        "p": 0.2733,
+        "pf": 0.1268,
+        "pm": 0.1755,
         "b": 1.95,
         "bf": 4.75
        },
        {
         "n": "Kevin Schade",
         "t": "Brentford",
-        "p": 0.2168,
-        "pf": 0.0888,
-        "pm": 0.1595,
+        "p": 0.2175,
+        "pf": 0.0884,
+        "pm": 0.1606,
         "b": 2.75,
         "bf": 7.5
        },
        {
         "n": "Keane Lewis-Potter",
         "t": "Brentford",
-        "p": 0.2034,
-        "pf": 0.0606,
-        "pm": 0.2567,
+        "p": 0.2041,
+        "pf": 0.0603,
+        "pm": 0.2583,
         "b": 5,
         "bf": 15
        },
        {
         "n": "Dango Ouattara",
         "t": "Brentford",
-        "p": 0.1718,
-        "pf": 0.0733,
-        "pm": 0.1122,
+        "p": 0.1723,
+        "pf": 0.073,
+        "pm": 0.113,
         "b": 3.1,
         "bf": 8.5
        },
        {
         "n": "Jaidon Anthony",
         "t": "Brentford",
-        "p": 0.1358,
-        "pf": 0.0645,
-        "pm": 0.0689,
+        "p": 0.1363,
+        "pf": 0.0642,
+        "pm": 0.0694,
         "b": 3.1,
         "bf": 8.5
        }
@@ -1273,45 +1505,45 @@
        {
         "n": "Harvey Barnes",
         "t": "Newcastle",
-        "p": 0.2561,
-        "pf": 0.0892,
-        "pm": 0.2664,
+        "p": 0.259,
+        "pf": 0.0893,
+        "pm": 0.2723,
         "b": 3.25,
         "bf": 9
        },
        {
         "n": "Anthony Elanga",
         "t": "Newcastle",
-        "p": 0.1244,
-        "pf": 0.0497,
-        "pm": 0.0862,
+        "p": 0.1259,
+        "pf": 0.0498,
+        "pm": 0.0884,
         "b": 4.5,
         "bf": 13
        },
        {
         "n": "Matias Fernandez-Pardo",
         "t": "Newcastle",
-        "p": 0.1139,
+        "p": 0.1153,
         "pf": 0.0555,
-        "pm": 0.0531,
+        "pm": 0.0544,
         "b": 3.4,
         "bf": 9.5
        },
        {
         "n": "Joe Willock",
         "t": "Newcastle",
-        "p": 0.0975,
+        "p": 0.0987,
         "pf": 0.0362,
-        "pm": 0.077,
+        "pm": 0.079,
         "b": 6.5,
         "bf": 19
        },
        {
         "n": "Jacob Ramsey",
         "t": "Newcastle",
-        "p": 0.0783,
+        "p": 0.0793,
         "pf": 0.0322,
-        "pm": 0.0494,
+        "pm": 0.0506,
         "b": 6.5,
         "bf": 19
        }
@@ -1326,35 +1558,179 @@
      "h": "Leeds",
      "a": "Fulham",
      "v": "Elland Road",
-     "w": "light",
+     "w": "dry",
      "wx": {
-      "temp": 6,
-      "precip": 0.8,
+      "temp": 7,
+      "precip": 0,
       "snow": 0,
-      "wind": 1
+      "wind": 8
      },
      "odds": {
       "1": {
-       "b": 1.75,
-       "k": "bet365",
-       "a": 1.75,
-       "n": 1,
+       "b": 1.8,
+       "k": "888sport",
+       "a": 1.768,
+       "n": 19,
        "all": [
+        [
+         "888sport",
+         1.8
+        ],
+        [
+         "Betfred (UK)",
+         1.8
+        ],
+        [
+         "BoyleSports",
+         1.8
+        ],
+        [
+         "Coral",
+         1.8
+        ],
+        [
+         "Grosvenor",
+         1.8
+        ],
+        [
+         "Unibet (UK)",
+         1.8
+        ],
+        [
+         "William Hill",
+         1.8
+        ],
+        [
+         "LiveScore Bet",
+         1.78
+        ],
+        [
+         "Virgin Bet",
+         1.78
+        ],
+        [
+         "Betway",
+         1.77
+        ],
+        [
+         "LeoVegas",
+         1.77
+        ],
         [
          "bet365",
          1.75
+        ],
+        [
+         "Betfair Sportsbook",
+         1.75
+        ],
+        [
+         "Casumo",
+         1.75
+        ],
+        [
+         "Ladbrokes",
+         1.75
+        ],
+        [
+         "Paddy Power",
+         1.75
+        ],
+        [
+         "Sky Bet",
+         1.75
+        ],
+        [
+         "Bet Victor",
+         1.7
+        ],
+        [
+         "Betano (UK)",
+         1.7
         ]
        ]
       },
       "2": {
        "b": 4.5,
        "k": "bet365",
-       "a": 4.5,
-       "n": 1,
+       "a": 4.287,
+       "n": 19,
        "all": [
         [
          "bet365",
          4.5
+        ],
+        [
+         "Betfair Sportsbook",
+         4.5
+        ],
+        [
+         "Grosvenor",
+         4.5
+        ],
+        [
+         "Paddy Power",
+         4.5
+        ],
+        [
+         "Unibet (UK)",
+         4.5
+        ],
+        [
+         "Coral",
+         4.4
+        ],
+        [
+         "Sky Bet",
+         4.4
+        ],
+        [
+         "LiveScore Bet",
+         4.35
+        ],
+        [
+         "Virgin Bet",
+         4.35
+        ],
+        [
+         "Betfred (UK)",
+         4.33
+        ],
+        [
+         "William Hill",
+         4.33
+        ],
+        [
+         "888sport",
+         4.2
+        ],
+        [
+         "Betway",
+         4.2
+        ],
+        [
+         "BoyleSports",
+         4.2
+        ],
+        [
+         "LeoVegas",
+         4.2
+        ],
+        [
+         "Bet Victor",
+         4
+        ],
+        [
+         "Betano (UK)",
+         4
+        ],
+        [
+         "Casumo",
+         4
+        ],
+        [
+         "Ladbrokes",
+         4
         ]
        ]
       },
@@ -1373,12 +1749,132 @@
       "X": {
        "b": 3.75,
        "k": "bet365",
-       "a": 3.75,
-       "n": 1,
+       "a": 3.589,
+       "n": 19,
        "all": [
         [
          "bet365",
          3.75
+        ],
+        [
+         "Betfred (UK)",
+         3.75
+        ],
+        [
+         "Betway",
+         3.75
+        ],
+        [
+         "Unibet (UK)",
+         3.75
+        ],
+        [
+         "Bet Victor",
+         3.6
+        ],
+        [
+         "Betano (UK)",
+         3.6
+        ],
+        [
+         "Betfair Sportsbook",
+         3.6
+        ],
+        [
+         "Coral",
+         3.6
+        ],
+        [
+         "Grosvenor",
+         3.6
+        ],
+        [
+         "LeoVegas",
+         3.6
+        ],
+        [
+         "Paddy Power",
+         3.6
+        ],
+        [
+         "Sky Bet",
+         3.6
+        ],
+        [
+         "888sport",
+         3.5
+        ],
+        [
+         "BoyleSports",
+         3.5
+        ],
+        [
+         "Casumo",
+         3.5
+        ],
+        [
+         "LiveScore Bet",
+         3.5
+        ],
+        [
+         "Virgin Bet",
+         3.5
+        ],
+        [
+         "William Hill",
+         3.5
+        ],
+        [
+         "Ladbrokes",
+         3.4
+        ]
+       ]
+      },
+      "O25": {
+       "b": 2,
+       "k": "bet365",
+       "a": 1.935,
+       "n": 4,
+       "all": [
+        [
+         "bet365",
+         2
+        ],
+        [
+         "LeoVegas",
+         1.95
+        ],
+        [
+         "Grosvenor",
+         1.94
+        ],
+        [
+         "Casumo",
+         1.85
+        ]
+       ]
+      },
+      "U25": {
+       "b": 1.83,
+       "k": "Grosvenor",
+       "a": 1.795,
+       "n": 4,
+       "all": [
+        [
+         "Grosvenor",
+         1.83
+        ],
+        [
+         "bet365",
+         1.8
+        ],
+        [
+         "LeoVegas",
+         1.8
+        ],
+        [
+         "Casumo",
+         1.75
         ]
        ]
       },
@@ -1406,30 +1902,6 @@
         ]
        ]
       },
-      "O25": {
-       "b": 2,
-       "k": "bet365",
-       "a": 2,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2
-        ]
-       ]
-      },
-      "U25": {
-       "b": 1.8,
-       "k": "bet365",
-       "a": 1.8,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.8
-        ]
-       ]
-      },
       "O35": {
        "b": 3.5,
        "k": "bet365",
@@ -1454,30 +1926,6 @@
         ]
        ]
       },
-      "1X": {
-       "b": 1.18,
-       "k": "bet365",
-       "a": 1.18,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.18
-        ]
-       ]
-      },
-      "X2": {
-       "b": 2,
-       "k": "bet365",
-       "a": 2,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2
-        ]
-       ]
-      },
       "CO10.5": {
        "b": 2.37,
        "k": "bet365",
@@ -1499,6 +1947,30 @@
         [
          "bet365",
          1.53
+        ]
+       ]
+      },
+      "1X": {
+       "b": 1.18,
+       "k": "bet365",
+       "a": 1.18,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.18
+        ]
+       ]
+      },
+      "X2": {
+       "b": 2,
+       "k": "bet365",
+       "a": 2,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         2
         ]
        ]
       }
@@ -1549,36 +2021,36 @@
        {
         "n": "Dominic Calvert-Lewin",
         "t": "Leeds",
-        "p": 0.4135,
-        "pf": 0.1985,
-        "pm": 0.4059,
+        "p": 0.4146,
+        "pf": 0.1977,
+        "pm": 0.4081,
         "b": 1.9,
         "bf": 4
        },
        {
         "n": "Sean Longstaff",
         "t": "Leeds",
-        "p": 0.1398,
-        "pf": 0.0585,
-        "pm": 0.1219,
+        "p": 0.1402,
+        "pf": 0.0583,
+        "pm": 0.1227,
         "b": 5,
         "bf": 13
        },
        {
         "n": "Jayden Bogle",
         "t": "Leeds",
-        "p": 0.1259,
-        "pf": 0.0483,
-        "pm": 0.1288,
+        "p": 0.1263,
+        "pf": 0.0482,
+        "pm": 0.1297,
         "b": 6.5,
         "bf": 17
        },
        {
         "n": "Anton Stach",
         "t": "Leeds",
-        "p": 0.0514,
-        "pf": 0.0346,
-        "pm": 0.0159,
+        "p": 0.0516,
+        "pf": 0.0345,
+        "pm": 0.016,
         "b": 5,
         "bf": 13
        }
@@ -1587,27 +2059,27 @@
        {
         "n": "Rodrigo Muniz",
         "t": "Fulham",
-        "p": 0.1855,
-        "pf": 0.0844,
-        "pm": 0.1543,
+        "p": 0.1881,
+        "pf": 0.0846,
+        "pm": 0.1588,
         "b": 3.6,
         "bf": 8.5
        },
        {
         "n": "Gonzalo García",
         "t": "Fulham",
-        "p": 0.0689,
-        "pf": 0.0459,
-        "pm": 0.0226,
+        "p": 0.0699,
+        "pf": 0.046,
+        "pm": 0.0233,
         "b": 4,
         "bf": 10
        },
        {
         "n": "César Palacios",
         "t": "Fulham",
-        "p": 0.0555,
-        "pf": 0.0335,
-        "pm": 0.0226,
+        "p": 0.0564,
+        "pf": 0.0336,
+        "pm": 0.0233,
         "b": 6,
         "bf": 15
        }
@@ -1624,33 +2096,177 @@
      "v": "Etihad Stadium",
      "w": "dry",
      "wx": {
-      "temp": 7,
-      "precip": 0.1,
+      "temp": 8,
+      "precip": 0,
       "snow": 0,
-      "wind": 3
+      "wind": 9
      },
      "odds": {
       "1": {
-       "b": 1.22,
-       "k": "bet365",
-       "a": 1.22,
-       "n": 1,
+       "b": 1.25,
+       "k": "Coral",
+       "a": 1.222,
+       "n": 19,
        "all": [
+        [
+         "Coral",
+         1.25
+        ],
+        [
+         "Ladbrokes",
+         1.25
+        ],
+        [
+         "Sky Bet",
+         1.25
+        ],
+        [
+         "Unibet (UK)",
+         1.25
+        ],
+        [
+         "Grosvenor",
+         1.23
+        ],
+        [
+         "LeoVegas",
+         1.23
+        ],
+        [
+         "888sport",
+         1.22
+        ],
         [
          "bet365",
          1.22
+        ],
+        [
+         "Betfred (UK)",
+         1.22
+        ],
+        [
+         "Betway",
+         1.22
+        ],
+        [
+         "BoyleSports",
+         1.22
+        ],
+        [
+         "Casumo",
+         1.22
+        ],
+        [
+         "William Hill",
+         1.22
+        ],
+        [
+         "LiveScore Bet",
+         1.21
+        ],
+        [
+         "Virgin Bet",
+         1.21
+        ],
+        [
+         "Bet Victor",
+         1.2
+        ],
+        [
+         "Betano (UK)",
+         1.2
+        ],
+        [
+         "Betfair Sportsbook",
+         1.2
+        ],
+        [
+         "Paddy Power",
+         1.2
         ]
        ]
       },
       "2": {
-       "b": 10,
-       "k": "bet365",
-       "a": 10,
-       "n": 1,
+       "b": 11,
+       "k": "Betfred (UK)",
+       "a": 9.842,
+       "n": 19,
        "all": [
+        [
+         "Betfred (UK)",
+         11
+        ],
+        [
+         "BoyleSports",
+         11
+        ],
+        [
+         "Grosvenor",
+         11
+        ],
+        [
+         "Sky Bet",
+         11
+        ],
+        [
+         "William Hill",
+         11
+        ],
+        [
+         "Unibet (UK)",
+         10.5
+        ],
+        [
+         "888sport",
+         10
+        ],
         [
          "bet365",
          10
+        ],
+        [
+         "Betfair Sportsbook",
+         10
+        ],
+        [
+         "Paddy Power",
+         10
+        ],
+        [
+         "LeoVegas",
+         9.5
+        ],
+        [
+         "LiveScore Bet",
+         9.5
+        ],
+        [
+         "Virgin Bet",
+         9.5
+        ],
+        [
+         "Betway",
+         9
+        ],
+        [
+         "Casumo",
+         9
+        ],
+        [
+         "Coral",
+         9
+        ],
+        [
+         "Ladbrokes",
+         9
+        ],
+        [
+         "Bet Victor",
+         8.5
+        ],
+        [
+         "Betano (UK)",
+         8.5
         ]
        ]
       },
@@ -1669,12 +2285,132 @@
       "X": {
        "b": 7,
        "k": "bet365",
-       "a": 7,
-       "n": 1,
+       "a": 6.582,
+       "n": 19,
        "all": [
         [
          "bet365",
          7
+        ],
+        [
+         "Betfair Sportsbook",
+         7
+        ],
+        [
+         "Betfred (UK)",
+         7
+        ],
+        [
+         "Betway",
+         7
+        ],
+        [
+         "Coral",
+         7
+        ],
+        [
+         "Paddy Power",
+         7
+        ],
+        [
+         "Sky Bet",
+         7
+        ],
+        [
+         "Grosvenor",
+         6.75
+        ],
+        [
+         "888sport",
+         6.5
+        ],
+        [
+         "Ladbrokes",
+         6.5
+        ],
+        [
+         "LeoVegas",
+         6.5
+        ],
+        [
+         "Unibet (UK)",
+         6.5
+        ],
+        [
+         "William Hill",
+         6.5
+        ],
+        [
+         "LiveScore Bet",
+         6.4
+        ],
+        [
+         "Virgin Bet",
+         6.4
+        ],
+        [
+         "Bet Victor",
+         6
+        ],
+        [
+         "Betano (UK)",
+         6
+        ],
+        [
+         "BoyleSports",
+         6
+        ],
+        [
+         "Casumo",
+         6
+        ]
+       ]
+      },
+      "O35": {
+       "b": 2.05,
+       "k": "Grosvenor",
+       "a": 1.985,
+       "n": 4,
+       "all": [
+        [
+         "Grosvenor",
+         2.05
+        ],
+        [
+         "bet365",
+         2
+        ],
+        [
+         "LeoVegas",
+         1.98
+        ],
+        [
+         "Casumo",
+         1.91
+        ]
+       ]
+      },
+      "U35": {
+       "b": 1.8,
+       "k": "bet365",
+       "a": 1.77,
+       "n": 4,
+       "all": [
+        [
+         "bet365",
+         1.8
+        ],
+        [
+         "LeoVegas",
+         1.77
+        ],
+        [
+         "Grosvenor",
+         1.76
+        ],
+        [
+         "Casumo",
+         1.75
         ]
        ]
       },
@@ -1723,54 +2459,6 @@
         [
          "bet365",
          3
-        ]
-       ]
-      },
-      "O35": {
-       "b": 2,
-       "k": "bet365",
-       "a": 2,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2
-        ]
-       ]
-      },
-      "U35": {
-       "b": 1.8,
-       "k": "bet365",
-       "a": 1.8,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.8
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.062,
-       "k": "bet365",
-       "a": 1.062,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.062
-        ]
-       ]
-      },
-      "X2": {
-       "b": 4,
-       "k": "bet365",
-       "a": 4,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         4
         ]
        ]
       },
@@ -1845,6 +2533,30 @@
          2.2
         ]
        ]
+      },
+      "1X": {
+       "b": 1.062,
+       "k": "bet365",
+       "a": 1.062,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.062
+        ]
+       ]
+      },
+      "X2": {
+       "b": 4,
+       "k": "bet365",
+       "a": 4,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         4
+        ]
+       ]
       }
      },
      "us": {
@@ -1888,45 +2600,45 @@
        {
         "n": "Erling Haaland",
         "t": "Man City",
-        "p": 0.567,
-        "pf": 0.2441,
-        "pm": 0.5785,
+        "p": 0.5663,
+        "pf": 0.2437,
+        "pm": 0.5772,
         "b": 1.44,
         "bf": 3.25
        },
        {
         "n": "Enzo Fernández",
         "t": "Man City",
-        "p": 0.2045,
-        "pf": 0.0727,
-        "pm": 0.169,
+        "p": 0.2041,
+        "pf": 0.0726,
+        "pm": 0.1685,
         "b": 3.25,
         "bf": 10
        },
        {
         "n": "Rayan Cherki",
         "t": "Man City",
-        "p": 0.1819,
-        "pf": 0.0762,
-        "pm": 0.1107,
+        "p": 0.1816,
+        "pf": 0.0761,
+        "pm": 0.1103,
         "b": 2.75,
         "bf": 8
        },
        {
         "n": "Antoine Semenyo",
         "t": "Man City",
-        "p": 0.1523,
-        "pf": 0.0767,
-        "pm": 0.0619,
+        "p": 0.1521,
+        "pf": 0.0766,
+        "pm": 0.0617,
         "b": 2.3,
         "bf": 6.5
        },
        {
         "n": "Joško Gvardiol",
         "t": "Man City",
-        "p": 0.0748,
+        "p": 0.0747,
         "pf": 0.0263,
-        "pm": 0.0558,
+        "pm": 0.0556,
         "b": 8,
         "bf": 26
        }
@@ -1935,45 +2647,45 @@
        {
         "n": "Oliver McBurnie",
         "t": "Hull",
-        "p": 0.2212,
-        "pf": 0.0667,
-        "pm": 0.2443,
+        "p": 0.2224,
+        "pf": 0.0669,
+        "pm": 0.2469,
         "b": 4,
         "bf": 13
        },
        {
         "n": "Mohamed Belloumi",
         "t": "Hull",
-        "p": 0.1294,
-        "pf": 0.0411,
-        "pm": 0.1255,
+        "p": 0.1301,
+        "pf": 0.0412,
+        "pm": 0.1269,
         "b": 6,
         "bf": 19
        },
        {
         "n": "Mohamed Cho",
         "t": "Hull",
-        "p": 0.0738,
-        "pf": 0.0344,
-        "pm": 0.0314,
+        "p": 0.0743,
+        "pf": 0.0345,
+        "pm": 0.0318,
         "b": 4.75,
         "bf": 15
        },
        {
         "n": "Nobel Mendy",
         "t": "Hull",
-        "p": 0.0588,
+        "p": 0.0591,
         "pf": 0.0185,
-        "pm": 0.0518,
+        "pm": 0.0524,
         "b": 12,
         "bf": 41
        },
        {
         "n": "Semi Ajayi",
         "t": "Hull",
-        "p": 0.0477,
+        "p": 0.0479,
         "pf": 0.0149,
-        "pm": 0.0426,
+        "pm": 0.0431,
         "b": 15,
         "bf": 51
        }
@@ -1991,32 +2703,176 @@
      "w": "light",
      "wx": {
       "temp": 10,
-      "precip": 0.2,
+      "precip": 1.3,
       "snow": 0,
-      "wind": 17
+      "wind": 25
      },
      "odds": {
       "1": {
-       "b": 1.36,
-       "k": "bet365",
-       "a": 1.36,
-       "n": 1,
+       "b": 1.4,
+       "k": "Coral",
+       "a": 1.363,
+       "n": 19,
        "all": [
+        [
+         "Coral",
+         1.4
+        ],
+        [
+         "Ladbrokes",
+         1.4
+        ],
+        [
+         "Sky Bet",
+         1.4
+        ],
+        [
+         "Unibet (UK)",
+         1.4
+        ],
+        [
+         "Betway",
+         1.38
+        ],
+        [
+         "888sport",
+         1.36
+        ],
         [
          "bet365",
          1.36
+        ],
+        [
+         "Betfair Sportsbook",
+         1.36
+        ],
+        [
+         "Betfred (UK)",
+         1.36
+        ],
+        [
+         "BoyleSports",
+         1.36
+        ],
+        [
+         "Casumo",
+         1.36
+        ],
+        [
+         "Grosvenor",
+         1.36
+        ],
+        [
+         "LiveScore Bet",
+         1.36
+        ],
+        [
+         "Paddy Power",
+         1.36
+        ],
+        [
+         "Virgin Bet",
+         1.36
+        ],
+        [
+         "William Hill",
+         1.36
+        ],
+        [
+         "LeoVegas",
+         1.35
+        ],
+        [
+         "Bet Victor",
+         1.3
+        ],
+        [
+         "Betano (UK)",
+         1.3
         ]
        ]
       },
       "2": {
        "b": 8,
        "k": "bet365",
-       "a": 8,
-       "n": 1,
+       "a": 7.421,
+       "n": 19,
        "all": [
         [
          "bet365",
          8
+        ],
+        [
+         "Betfred (UK)",
+         8
+        ],
+        [
+         "BoyleSports",
+         8
+        ],
+        [
+         "888sport",
+         7.5
+        ],
+        [
+         "Betfair Sportsbook",
+         7.5
+        ],
+        [
+         "Betway",
+         7.5
+        ],
+        [
+         "Coral",
+         7.5
+        ],
+        [
+         "Grosvenor",
+         7.5
+        ],
+        [
+         "Ladbrokes",
+         7.5
+        ],
+        [
+         "LiveScore Bet",
+         7.5
+        ],
+        [
+         "Paddy Power",
+         7.5
+        ],
+        [
+         "Sky Bet",
+         7.5
+        ],
+        [
+         "Unibet (UK)",
+         7.5
+        ],
+        [
+         "Virgin Bet",
+         7.5
+        ],
+        [
+         "William Hill",
+         7.5
+        ],
+        [
+         "Casumo",
+         7
+        ],
+        [
+         "LeoVegas",
+         7
+        ],
+        [
+         "Bet Victor",
+         6.5
+        ],
+        [
+         "Betano (UK)",
+         6.5
         ]
        ]
       },
@@ -2033,14 +2889,126 @@
        ]
       },
       "X": {
-       "b": 5,
-       "k": "bet365",
-       "a": 5,
-       "n": 1,
+       "b": 5.25,
+       "k": "Unibet (UK)",
+       "a": 4.924,
+       "n": 19,
        "all": [
+        [
+         "Unibet (UK)",
+         5.25
+        ],
+        [
+         "Grosvenor",
+         5.1
+        ],
+        [
+         "Bet Victor",
+         5
+        ],
         [
          "bet365",
          5
+        ],
+        [
+         "Betano (UK)",
+         5
+        ],
+        [
+         "Betfair Sportsbook",
+         5
+        ],
+        [
+         "Betfred (UK)",
+         5
+        ],
+        [
+         "Coral",
+         5
+        ],
+        [
+         "Ladbrokes",
+         5
+        ],
+        [
+         "LeoVegas",
+         5
+        ],
+        [
+         "Paddy Power",
+         5
+        ],
+        [
+         "Sky Bet",
+         5
+        ],
+        [
+         "LiveScore Bet",
+         4.9
+        ],
+        [
+         "Virgin Bet",
+         4.9
+        ],
+        [
+         "William Hill",
+         4.8
+        ],
+        [
+         "888sport",
+         4.75
+        ],
+        [
+         "Betway",
+         4.75
+        ],
+        [
+         "Casumo",
+         4.6
+        ],
+        [
+         "BoyleSports",
+         4.5
+        ]
+       ]
+      },
+      "O35": {
+       "b": 2.3,
+       "k": "bet365",
+       "a": 2.283,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         2.3
+        ],
+        [
+         "Grosvenor",
+         2.3
+        ],
+        [
+         "LeoVegas",
+         2.25
+        ]
+       ]
+      },
+      "U35": {
+       "b": 1.61,
+       "k": "bet365",
+       "a": 1.597,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         1.61
+        ],
+        [
+         "Grosvenor",
+         1.6
+        ],
+        [
+         "LeoVegas",
+         1.58
         ]
        ]
       },
@@ -2092,54 +3060,6 @@
         ]
        ]
       },
-      "O35": {
-       "b": 2.3,
-       "k": "bet365",
-       "a": 2.3,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.3
-        ]
-       ]
-      },
-      "U35": {
-       "b": 1.61,
-       "k": "bet365",
-       "a": 1.61,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.61
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.083,
-       "k": "bet365",
-       "a": 1.083,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.083
-        ]
-       ]
-      },
-      "X2": {
-       "b": 3,
-       "k": "bet365",
-       "a": 3,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         3
-        ]
-       ]
-      },
       "CO8.5": {
        "b": 1.5,
        "k": "bet365",
@@ -2211,6 +3131,30 @@
          1.57
         ]
        ]
+      },
+      "1X": {
+       "b": 1.083,
+       "k": "bet365",
+       "a": 1.083,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.083
+        ]
+       ]
+      },
+      "X2": {
+       "b": 3,
+       "k": "bet365",
+       "a": 3,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         3
+        ]
+       ]
       }
      },
      "us": {
@@ -2252,36 +3196,36 @@
        {
         "n": "Evanilson",
         "t": "Bournemouth",
-        "p": 0.4247,
-        "pf": 0.168,
-        "pm": 0.4283,
+        "p": 0.424,
+        "pf": 0.1677,
+        "pm": 0.4269,
         "b": 1.9,
         "bf": 4.75
        },
        {
         "n": "Marcus Tavernier",
         "t": "Bournemouth",
-        "p": 0.3586,
-        "pf": 0.1288,
-        "pm": 0.3852,
+        "p": 0.358,
+        "pf": 0.1285,
+        "pm": 0.3839,
         "b": 2.4,
         "bf": 6.5
        },
        {
         "n": "Justin Kluivert",
         "t": "Bournemouth",
-        "p": 0.2547,
-        "pf": 0.0975,
-        "pm": 0.2222,
+        "p": 0.2542,
+        "pf": 0.0973,
+        "pm": 0.2214,
         "b": 2.75,
         "bf": 7.5
        },
        {
         "n": "Alex Scott",
         "t": "Bournemouth",
-        "p": 0.0963,
-        "pf": 0.0405,
-        "pm": 0.0571,
+        "p": 0.0961,
+        "pf": 0.0404,
+        "pm": 0.0569,
         "b": 5,
         "bf": 15
        }
@@ -2290,45 +3234,45 @@
        {
         "n": "Jack Rudoni",
         "t": "Coventry",
-        "p": 0.1611,
-        "pf": 0.0501,
-        "pm": 0.1782,
+        "p": 0.1623,
+        "pf": 0.0502,
+        "pm": 0.181,
         "b": 5.5,
         "bf": 17
        },
        {
         "n": "Brandon Thomas-Asante",
         "t": "Coventry",
-        "p": 0.1083,
-        "pf": 0.0481,
-        "pm": 0.0572,
+        "p": 0.1092,
+        "pf": 0.0483,
+        "pm": 0.0581,
         "b": 4,
         "bf": 12
        },
        {
         "n": "Tatsuhiro Sakamoto",
         "t": "Coventry",
-        "p": 0.0999,
-        "pf": 0.0333,
-        "pm": 0.0935,
+        "p": 0.1007,
+        "pf": 0.0334,
+        "pm": 0.095,
         "b": 7.5,
         "bf": 23
        },
        {
         "n": "Taiwo Awoniyi",
         "t": "Coventry",
-        "p": 0.0903,
-        "pf": 0.0306,
-        "pm": 0.0903,
+        "p": 0.0918,
+        "pf": 0.0311,
+        "pm": 0.0918,
         "b": null,
         "bf": null
        },
        {
         "n": "Jay Dasilva",
         "t": "Coventry",
-        "p": 0.0334,
+        "p": 0.0337,
         "pf": 0.0111,
-        "pm": 0.0293,
+        "pm": 0.0298,
         "b": 21,
         "bf": 67
        }
@@ -2345,33 +3289,177 @@
      "v": "Anfield",
      "w": "dry",
      "wx": {
-      "temp": 6,
-      "precip": 0,
+      "temp": 7,
+      "precip": 0.1,
       "snow": 0,
-      "wind": 3
+      "wind": 9
      },
      "odds": {
       "1": {
-       "b": 1.85,
-       "k": "bet365",
-       "a": 1.85,
-       "n": 1,
+       "b": 1.91,
+       "k": "888sport",
+       "a": 1.858,
+       "n": 19,
        "all": [
+        [
+         "888sport",
+         1.91
+        ],
+        [
+         "Betfred (UK)",
+         1.91
+        ],
+        [
+         "Coral",
+         1.91
+        ],
+        [
+         "Ladbrokes",
+         1.91
+        ],
+        [
+         "William Hill",
+         1.91
+        ],
+        [
+         "Unibet (UK)",
+         1.9
+        ],
+        [
+         "LeoVegas",
+         1.88
+        ],
+        [
+         "Grosvenor",
+         1.87
+        ],
         [
          "bet365",
          1.85
+        ],
+        [
+         "Betfair Sportsbook",
+         1.85
+        ],
+        [
+         "Betway",
+         1.85
+        ],
+        [
+         "Casumo",
+         1.85
+        ],
+        [
+         "Paddy Power",
+         1.85
+        ],
+        [
+         "Sky Bet",
+         1.85
+        ],
+        [
+         "LiveScore Bet",
+         1.84
+        ],
+        [
+         "Virgin Bet",
+         1.84
+        ],
+        [
+         "BoyleSports",
+         1.83
+        ],
+        [
+         "Bet Victor",
+         1.75
+        ],
+        [
+         "Betano (UK)",
+         1.75
         ]
        ]
       },
       "2": {
        "b": 4,
        "k": "bet365",
-       "a": 4,
-       "n": 1,
+       "a": 3.703,
+       "n": 19,
        "all": [
         [
          "bet365",
          4
+        ],
+        [
+         "Betfair Sportsbook",
+         3.9
+        ],
+        [
+         "Unibet (UK)",
+         3.9
+        ],
+        [
+         "Coral",
+         3.8
+        ],
+        [
+         "Grosvenor",
+         3.8
+        ],
+        [
+         "Ladbrokes",
+         3.8
+        ],
+        [
+         "Paddy Power",
+         3.8
+        ],
+        [
+         "Sky Bet",
+         3.8
+        ],
+        [
+         "Betfred (UK)",
+         3.75
+        ],
+        [
+         "BoyleSports",
+         3.75
+        ],
+        [
+         "LiveScore Bet",
+         3.7
+        ],
+        [
+         "Virgin Bet",
+         3.7
+        ],
+        [
+         "LeoVegas",
+         3.65
+        ],
+        [
+         "888sport",
+         3.6
+        ],
+        [
+         "Betway",
+         3.6
+        ],
+        [
+         "Casumo",
+         3.6
+        ],
+        [
+         "William Hill",
+         3.6
+        ],
+        [
+         "Bet Victor",
+         3.3
+        ],
+        [
+         "Betano (UK)",
+         3.3
         ]
        ]
       },
@@ -2388,14 +3476,126 @@
        ]
       },
       "X": {
-       "b": 3.8,
-       "k": "bet365",
-       "a": 3.8,
-       "n": 1,
+       "b": 3.85,
+       "k": "Grosvenor",
+       "a": 3.737,
+       "n": 19,
        "all": [
+        [
+         "Grosvenor",
+         3.85
+        ],
         [
          "bet365",
          3.8
+        ],
+        [
+         "Betway",
+         3.8
+        ],
+        [
+         "BoyleSports",
+         3.8
+        ],
+        [
+         "Bet Victor",
+         3.75
+        ],
+        [
+         "Betano (UK)",
+         3.75
+        ],
+        [
+         "Betfair Sportsbook",
+         3.75
+        ],
+        [
+         "Betfred (UK)",
+         3.75
+        ],
+        [
+         "Paddy Power",
+         3.75
+        ],
+        [
+         "Sky Bet",
+         3.75
+        ],
+        [
+         "Unibet (UK)",
+         3.75
+        ],
+        [
+         "William Hill",
+         3.75
+        ],
+        [
+         "888sport",
+         3.7
+        ],
+        [
+         "Coral",
+         3.7
+        ],
+        [
+         "Ladbrokes",
+         3.7
+        ],
+        [
+         "LiveScore Bet",
+         3.7
+        ],
+        [
+         "Virgin Bet",
+         3.7
+        ],
+        [
+         "LeoVegas",
+         3.65
+        ],
+        [
+         "Casumo",
+         3.6
+        ]
+       ]
+      },
+      "O25": {
+       "b": 1.67,
+       "k": "Grosvenor",
+       "a": 1.65,
+       "n": 3,
+       "all": [
+        [
+         "Grosvenor",
+         1.67
+        ],
+        [
+         "bet365",
+         1.66
+        ],
+        [
+         "LeoVegas",
+         1.62
+        ]
+       ]
+      },
+      "U25": {
+       "b": 2.2,
+       "k": "bet365",
+       "a": 2.193,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         2.2
+        ],
+        [
+         "LeoVegas",
+         2.2
+        ],
+        [
+         "Grosvenor",
+         2.18
         ]
        ]
       },
@@ -2412,30 +3612,6 @@
        ]
       },
       "BN": {
-       "b": 2.2,
-       "k": "bet365",
-       "a": 2.2,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.2
-        ]
-       ]
-      },
-      "O25": {
-       "b": 1.66,
-       "k": "bet365",
-       "a": 1.66,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.66
-        ]
-       ]
-      },
-      "U25": {
        "b": 2.2,
        "k": "bet365",
        "a": 2.2,
@@ -2468,30 +3644,6 @@
         [
          "bet365",
          1.5
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.22,
-       "k": "bet365",
-       "a": 1.22,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.22
-        ]
-       ]
-      },
-      "X2": {
-       "b": 1.9,
-       "k": "bet365",
-       "a": 1.9,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.9
         ]
        ]
       },
@@ -2566,6 +3718,30 @@
          1.83
         ]
        ]
+      },
+      "1X": {
+       "b": 1.22,
+       "k": "bet365",
+       "a": 1.22,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.22
+        ]
+       ]
+      },
+      "X2": {
+       "b": 1.9,
+       "k": "bet365",
+       "a": 1.9,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.9
+        ]
+       ]
       }
      },
      "us": {
@@ -2609,45 +3785,45 @@
        {
         "n": "Alexander Isak",
         "t": "Liverpool",
-        "p": 0.3593,
-        "pf": 0.1433,
-        "pm": 0.3866,
+        "p": 0.3581,
+        "pf": 0.143,
+        "pm": 0.384,
         "b": 2.4,
         "bf": 6
        },
        {
         "n": "Florian Wirtz",
         "t": "Liverpool",
-        "p": 0.2239,
-        "pf": 0.0967,
-        "pm": 0.1785,
+        "p": 0.2231,
+        "pf": 0.0965,
+        "pm": 0.1772,
         "b": 2.87,
         "bf": 7.5
        },
        {
         "n": "Dominik Szoboszlai",
         "t": "Liverpool",
-        "p": 0.1811,
-        "pf": 0.0679,
-        "pm": 0.1774,
+        "p": 0.1804,
+        "pf": 0.0677,
+        "pm": 0.1761,
         "b": 4.33,
         "bf": 12
        },
        {
         "n": "Víctor Muñoz",
         "t": "Liverpool",
-        "p": 0.1482,
-        "pf": 0.0608,
-        "pm": 0.1183,
+        "p": 0.1476,
+        "pf": 0.0607,
+        "pm": 0.1174,
         "b": 4.33,
         "bf": 12
        },
        {
         "n": "Cody Gakpo",
         "t": "Liverpool",
-        "p": 0.1247,
-        "pf": 0.0679,
-        "pm": 0.0556,
+        "p": 0.1242,
+        "pf": 0.0677,
+        "pm": 0.0552,
         "b": 3,
         "bf": 8
        }
@@ -2656,36 +3832,36 @@
        {
         "n": "Dominic Solanke",
         "t": "Tottenham",
-        "p": 0.1416,
-        "pf": 0.0685,
-        "pm": 0.0832,
+        "p": 0.1424,
+        "pf": 0.0687,
+        "pm": 0.0842,
         "b": 3.4,
         "bf": 9
        },
        {
         "n": "James Maddison",
         "t": "Tottenham",
-        "p": 0.1341,
-        "pf": 0.0515,
-        "pm": 0.1235,
+        "p": 0.1348,
+        "pf": 0.0517,
+        "pm": 0.125,
         "b": 5.5,
         "bf": 15
        },
        {
         "n": "Jan Paul van Hecke",
         "t": "Tottenham",
-        "p": 0.0894,
-        "pf": 0.0276,
-        "pm": 0.1194,
+        "p": 0.0899,
+        "pf": 0.0277,
+        "pm": 0.1208,
         "b": 12,
         "bf": 34
        },
        {
         "n": "Conor Gallagher",
         "t": "Tottenham",
-        "p": 0.0615,
-        "pf": 0.0322,
-        "pm": 0.0278,
+        "p": 0.0619,
+        "pf": 0.0323,
+        "pm": 0.0282,
         "b": 6,
         "bf": 17
        }
@@ -2703,32 +3879,176 @@
      "w": "dry",
      "wx": {
       "temp": 7,
-      "precip": 0,
+      "precip": 0.1,
       "snow": 0,
-      "wind": 21
+      "wind": 24
      },
      "odds": {
       "1": {
-       "b": 1.3,
-       "k": "bet365",
-       "a": 1.3,
-       "n": 1,
+       "b": 1.35,
+       "k": "William Hill",
+       "a": 1.307,
+       "n": 19,
        "all": [
+        [
+         "William Hill",
+         1.35
+        ],
+        [
+         "888sport",
+         1.33
+        ],
+        [
+         "Coral",
+         1.33
+        ],
+        [
+         "Ladbrokes",
+         1.33
+        ],
+        [
+         "Unibet (UK)",
+         1.33
+        ],
+        [
+         "Grosvenor",
+         1.32
+        ],
         [
          "bet365",
          1.3
+        ],
+        [
+         "Betfred (UK)",
+         1.3
+        ],
+        [
+         "Betway",
+         1.3
+        ],
+        [
+         "BoyleSports",
+         1.3
+        ],
+        [
+         "Casumo",
+         1.3
+        ],
+        [
+         "LeoVegas",
+         1.3
+        ],
+        [
+         "Sky Bet",
+         1.3
+        ],
+        [
+         "Bet Victor",
+         1.29
+        ],
+        [
+         "Betano (UK)",
+         1.29
+        ],
+        [
+         "Betfair Sportsbook",
+         1.29
+        ],
+        [
+         "LiveScore Bet",
+         1.29
+        ],
+        [
+         "Paddy Power",
+         1.29
+        ],
+        [
+         "Virgin Bet",
+         1.29
         ]
        ]
       },
       "2": {
-       "b": 9,
-       "k": "bet365",
-       "a": 9,
-       "n": 1,
+       "b": 10,
+       "k": "Sky Bet",
+       "a": 8.421,
+       "n": 19,
        "all": [
+        [
+         "Sky Bet",
+         10
+        ],
+        [
+         "Betfair Sportsbook",
+         9.5
+        ],
+        [
+         "Paddy Power",
+         9.5
+        ],
         [
          "bet365",
          9
+        ],
+        [
+         "Betfred (UK)",
+         9
+        ],
+        [
+         "BoyleSports",
+         9
+        ],
+        [
+         "Grosvenor",
+         9
+        ],
+        [
+         "Coral",
+         8.5
+        ],
+        [
+         "LiveScore Bet",
+         8.5
+        ],
+        [
+         "Unibet (UK)",
+         8.5
+        ],
+        [
+         "Virgin Bet",
+         8.5
+        ],
+        [
+         "Betway",
+         8
+        ],
+        [
+         "Ladbrokes",
+         8
+        ],
+        [
+         "LeoVegas",
+         8
+        ],
+        [
+         "William Hill",
+         8
+        ],
+        [
+         "888sport",
+         7.5
+        ],
+        [
+         "Casumo",
+         7.5
+        ],
+        [
+         "Bet Victor",
+         7
+        ],
+        [
+         "Betano (UK)",
+         7
         ]
        ]
       },
@@ -2747,12 +4067,124 @@
       "X": {
        "b": 5.75,
        "k": "bet365",
-       "a": 5.75,
-       "n": 1,
+       "a": 5.329,
+       "n": 19,
        "all": [
         [
          "bet365",
          5.75
+        ],
+        [
+         "Betfair Sportsbook",
+         5.5
+        ],
+        [
+         "Betfred (UK)",
+         5.5
+        ],
+        [
+         "Betway",
+         5.5
+        ],
+        [
+         "Grosvenor",
+         5.5
+        ],
+        [
+         "Paddy Power",
+         5.5
+        ],
+        [
+         "Sky Bet",
+         5.5
+        ],
+        [
+         "Unibet (UK)",
+         5.5
+        ],
+        [
+         "LeoVegas",
+         5.4
+        ],
+        [
+         "LiveScore Bet",
+         5.3
+        ],
+        [
+         "Virgin Bet",
+         5.3
+        ],
+        [
+         "Bet Victor",
+         5.25
+        ],
+        [
+         "Betano (UK)",
+         5.25
+        ],
+        [
+         "Coral",
+         5.25
+        ],
+        [
+         "Ladbrokes",
+         5.25
+        ],
+        [
+         "888sport",
+         5
+        ],
+        [
+         "BoyleSports",
+         5
+        ],
+        [
+         "Casumo",
+         5
+        ],
+        [
+         "William Hill",
+         5
+        ]
+       ]
+      },
+      "O35": {
+       "b": 2.37,
+       "k": "bet365",
+       "a": 2.333,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         2.37
+        ],
+        [
+         "Grosvenor",
+         2.33
+        ],
+        [
+         "LeoVegas",
+         2.3
+        ]
+       ]
+      },
+      "U35": {
+       "b": 1.58,
+       "k": "LeoVegas",
+       "a": 1.573,
+       "n": 3,
+       "all": [
+        [
+         "LeoVegas",
+         1.58
+        ],
+        [
+         "bet365",
+         1.57
+        ],
+        [
+         "Grosvenor",
+         1.57
         ]
        ]
       },
@@ -2804,19 +4236,19 @@
         ]
        ]
       },
-      "O35": {
-       "b": 2.37,
+      "CO10.5": {
+       "b": 2.25,
        "k": "bet365",
-       "a": 2.37,
+       "a": 2.25,
        "n": 1,
        "all": [
         [
          "bet365",
-         2.37
+         2.25
         ]
        ]
       },
-      "U35": {
+      "CU10.5": {
        "b": 1.57,
        "k": "bet365",
        "a": 1.57,
@@ -2849,30 +4281,6 @@
         [
          "bet365",
          3.4
-        ]
-       ]
-      },
-      "CO10.5": {
-       "b": 2.25,
-       "k": "bet365",
-       "a": 2.25,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.25
-        ]
-       ]
-      },
-      "CU10.5": {
-       "b": 1.57,
-       "k": "bet365",
-       "a": 1.57,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.57
         ]
        ]
       }
@@ -2920,45 +4328,45 @@
        {
         "n": "Pascal Groß",
         "t": "Brighton",
-        "p": 0.3389,
-        "pf": 0.1229,
-        "pm": 0.3389,
+        "p": 0.3366,
+        "pf": 0.1221,
+        "pm": 0.3366,
         "b": null,
         "bf": null
        },
        {
         "n": "Charalampos Kostoulas",
         "t": "Brighton",
-        "p": 0.2731,
-        "pf": 0.1192,
-        "pm": 0.1806,
+        "p": 0.2722,
+        "pf": 0.1191,
+        "pm": 0.1793,
         "b": 2,
         "bf": 5
        },
        {
         "n": "Yasin Ayari",
         "t": "Brighton",
-        "p": 0.217,
-        "pf": 0.0738,
-        "pm": 0.206,
+        "p": 0.2162,
+        "pf": 0.0737,
+        "pm": 0.2045,
         "b": 3.5,
         "bf": 10
        },
        {
         "n": "Diego Gómez",
         "t": "Brighton",
-        "p": 0.2078,
-        "pf": 0.0805,
-        "pm": 0.153,
+        "p": 0.207,
+        "pf": 0.0804,
+        "pm": 0.1518,
         "b": 2.87,
         "bf": 8
        },
        {
         "n": "Maxim De Cuyper",
         "t": "Brighton",
-        "p": 0.1947,
-        "pf": 0.0732,
-        "pm": 0.153,
+        "p": 0.194,
+        "pf": 0.0731,
+        "pm": 0.1518,
         "b": 3.25,
         "bf": 9
        }
@@ -2967,45 +4375,45 @@
        {
         "n": "Emersonn",
         "t": "Ipswich",
-        "p": 0.1252,
-        "pf": 0.0446,
-        "pm": 0.0975,
+        "p": 0.1263,
+        "pf": 0.0448,
+        "pm": 0.0993,
         "b": 5,
         "bf": 15
        },
        {
         "n": "Julio Enciso",
         "t": "Ipswich",
-        "p": 0.1105,
-        "pf": 0.0417,
-        "pm": 0.0756,
+        "p": 0.1115,
+        "pf": 0.0419,
+        "pm": 0.077,
         "b": 5,
         "bf": 15
        },
        {
         "n": "Leif Davis",
         "t": "Ipswich",
-        "p": 0.0726,
-        "pf": 0.0181,
-        "pm": 0.1113,
+        "p": 0.0733,
+        "pf": 0.0182,
+        "pm": 0.1132,
         "b": 17,
         "bf": 51
        },
        {
         "n": "Zian Flemming",
         "t": "Ipswich",
-        "p": 0.0694,
-        "pf": 0.0327,
-        "pm": 0.0293,
+        "p": 0.07,
+        "pf": 0.0329,
+        "pm": 0.0298,
         "b": 5,
         "bf": 15
        },
        {
         "n": "Jack Clarke",
         "t": "Ipswich",
-        "p": 0.0591,
-        "pf": 0.0283,
-        "pm": 0.0256,
+        "p": 0.0596,
+        "pf": 0.0284,
+        "pm": 0.0261,
         "b": 6,
         "bf": 17
        }
@@ -3020,35 +4428,179 @@
      "h": "Nott'm Forest",
      "a": "Everton",
      "v": "The City Ground",
-     "w": "light",
+     "w": "dry",
      "wx": {
-      "temp": 6,
-      "precip": 0.3,
+      "temp": 7,
+      "precip": 0,
       "snow": 0,
-      "wind": 30
+      "wind": 21
      },
      "odds": {
       "1": {
-       "b": 2.1,
-       "k": "bet365",
-       "a": 2.1,
-       "n": 1,
+       "b": 2.18,
+       "k": "Grosvenor",
+       "a": 2.09,
+       "n": 19,
        "all": [
+        [
+         "Grosvenor",
+         2.18
+        ],
+        [
+         "Unibet (UK)",
+         2.15
+        ],
+        [
+         "LiveScore Bet",
+         2.14
+        ],
+        [
+         "Virgin Bet",
+         2.14
+        ],
         [
          "bet365",
          2.1
+        ],
+        [
+         "Betfair Sportsbook",
+         2.1
+        ],
+        [
+         "Betfred (UK)",
+         2.1
+        ],
+        [
+         "BoyleSports",
+         2.1
+        ],
+        [
+         "Coral",
+         2.1
+        ],
+        [
+         "Ladbrokes",
+         2.1
+        ],
+        [
+         "LeoVegas",
+         2.1
+        ],
+        [
+         "Paddy Power",
+         2.1
+        ],
+        [
+         "Sky Bet",
+         2.1
+        ],
+        [
+         "888sport",
+         2.05
+        ],
+        [
+         "Betway",
+         2.05
+        ],
+        [
+         "Casumo",
+         2.05
+        ],
+        [
+         "William Hill",
+         2.05
+        ],
+        [
+         "Bet Victor",
+         2
+        ],
+        [
+         "Betano (UK)",
+         2
         ]
        ]
       },
       "2": {
        "b": 3.6,
        "k": "bet365",
-       "a": 3.6,
-       "n": 1,
+       "a": 3.4,
+       "n": 19,
        "all": [
         [
          "bet365",
          3.6
+        ],
+        [
+         "888sport",
+         3.5
+        ],
+        [
+         "Betfair Sportsbook",
+         3.5
+        ],
+        [
+         "Betfred (UK)",
+         3.5
+        ],
+        [
+         "BoyleSports",
+         3.5
+        ],
+        [
+         "Paddy Power",
+         3.5
+        ],
+        [
+         "Unibet (UK)",
+         3.5
+        ],
+        [
+         "William Hill",
+         3.5
+        ],
+        [
+         "Betway",
+         3.4
+        ],
+        [
+         "Coral",
+         3.4
+        ],
+        [
+         "Grosvenor",
+         3.4
+        ],
+        [
+         "Ladbrokes",
+         3.4
+        ],
+        [
+         "Sky Bet",
+         3.4
+        ],
+        [
+         "Casumo",
+         3.3
+        ],
+        [
+         "LeoVegas",
+         3.3
+        ],
+        [
+         "LiveScore Bet",
+         3.25
+        ],
+        [
+         "Virgin Bet",
+         3.25
+        ],
+        [
+         "Bet Victor",
+         3.2
+        ],
+        [
+         "Betano (UK)",
+         3.2
         ]
        ]
       },
@@ -3065,14 +4617,126 @@
        ]
       },
       "X": {
-       "b": 3.3,
-       "k": "bet365",
-       "a": 3.3,
-       "n": 1,
+       "b": 3.4,
+       "k": "Betfred (UK)",
+       "a": 3.303,
+       "n": 19,
        "all": [
+        [
+         "Betfred (UK)",
+         3.4
+        ],
+        [
+         "Coral",
+         3.4
+        ],
+        [
+         "Ladbrokes",
+         3.4
+        ],
+        [
+         "Unibet (UK)",
+         3.4
+        ],
+        [
+         "888sport",
+         3.3
+        ],
+        [
+         "Bet Victor",
+         3.3
+        ],
         [
          "bet365",
          3.3
+        ],
+        [
+         "Betano (UK)",
+         3.3
+        ],
+        [
+         "Betfair Sportsbook",
+         3.3
+        ],
+        [
+         "Betway",
+         3.3
+        ],
+        [
+         "Grosvenor",
+         3.3
+        ],
+        [
+         "LeoVegas",
+         3.3
+        ],
+        [
+         "Paddy Power",
+         3.3
+        ],
+        [
+         "Sky Bet",
+         3.3
+        ],
+        [
+         "William Hill",
+         3.3
+        ],
+        [
+         "Casumo",
+         3.25
+        ],
+        [
+         "BoyleSports",
+         3.2
+        ],
+        [
+         "LiveScore Bet",
+         3.2
+        ],
+        [
+         "Virgin Bet",
+         3.2
+        ]
+       ]
+      },
+      "O25": {
+       "b": 2.1,
+       "k": "bet365",
+       "a": 2.053,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         2.1
+        ],
+        [
+         "Grosvenor",
+         2.06
+        ],
+        [
+         "LeoVegas",
+         2
+        ]
+       ]
+      },
+      "U25": {
+       "b": 1.75,
+       "k": "Grosvenor",
+       "a": 1.74,
+       "n": 3,
+       "all": [
+        [
+         "Grosvenor",
+         1.75
+        ],
+        [
+         "LeoVegas",
+         1.75
+        ],
+        [
+         "bet365",
+         1.72
         ]
        ]
       },
@@ -3100,30 +4764,6 @@
         ]
        ]
       },
-      "O25": {
-       "b": 2.1,
-       "k": "bet365",
-       "a": 2.1,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.1
-        ]
-       ]
-      },
-      "U25": {
-       "b": 1.72,
-       "k": "bet365",
-       "a": 1.72,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.72
-        ]
-       ]
-      },
       "O35": {
        "b": 3.75,
        "k": "bet365",
@@ -3145,30 +4785,6 @@
         [
          "bet365",
          1.28
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.28,
-       "k": "bet365",
-       "a": 1.28,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.28
-        ]
-       ]
-      },
-      "X2": {
-       "b": 1.7,
-       "k": "bet365",
-       "a": 1.7,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.7
         ]
        ]
       },
@@ -3243,6 +4859,30 @@
          1.53
         ]
        ]
+      },
+      "1X": {
+       "b": 1.28,
+       "k": "bet365",
+       "a": 1.28,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.28
+        ]
+       ]
+      },
+      "X2": {
+       "b": 1.7,
+       "k": "bet365",
+       "a": 1.7,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.7
+        ]
+       ]
       }
      },
      "us": {
@@ -3287,36 +4927,36 @@
        {
         "n": "Liam Delap",
         "t": "Nott'm Forest",
-        "p": 0.2711,
-        "pf": 0.1147,
-        "pm": 0.2846,
+        "p": 0.2722,
+        "pf": 0.1142,
+        "pm": 0.287,
         "b": 3.1,
         "bf": 7
        },
        {
         "n": "Morgan Gibbs-White",
         "t": "Nott'm Forest",
-        "p": 0.2468,
-        "pf": 0.1086,
-        "pm": 0.236,
+        "p": 0.2479,
+        "pf": 0.1082,
+        "pm": 0.2381,
         "b": 3.1,
         "bf": 7
        },
        {
         "n": "Igor Jesus",
         "t": "Nott'm Forest",
-        "p": 0.189,
-        "pf": 0.0934,
-        "pm": 0.1367,
+        "p": 0.1898,
+        "pf": 0.093,
+        "pm": 0.138,
         "b": 3.1,
         "bf": 7
        },
        {
         "n": "Dan Ndoye",
         "t": "Nott'm Forest",
-        "p": 0.1583,
-        "pf": 0.0676,
-        "pm": 0.1408,
+        "p": 0.1591,
+        "pf": 0.0673,
+        "pm": 0.1422,
         "b": 4.5,
         "bf": 11
        }
@@ -3325,45 +4965,45 @@
        {
         "n": "Thierno Barry",
         "t": "Everton",
-        "p": 0.2959,
-        "pf": 0.1254,
-        "pm": 0.3138,
+        "p": 0.2994,
+        "pf": 0.1255,
+        "pm": 0.3213,
         "b": 2.87,
         "bf": 6.5
        },
        {
         "n": "Kiernan Dewsbury Hall",
         "t": "Everton",
-        "p": 0.1681,
-        "pf": 0.0642,
-        "pm": 0.1939,
+        "p": 0.1704,
+        "pf": 0.0643,
+        "pm": 0.199,
         "b": 5.5,
         "bf": 13
        },
        {
         "n": "Tyrique George",
         "t": "Everton",
-        "p": 0.0763,
+        "p": 0.0774,
         "pf": 0.0459,
-        "pm": 0.0317,
+        "pm": 0.0326,
         "b": 4.5,
         "bf": 11
        },
        {
         "n": "James Tarkowski",
         "t": "Everton",
-        "p": 0.0511,
-        "pf": 0.0229,
-        "pm": 0.039,
+        "p": 0.0518,
+        "pf": 0.023,
+        "pm": 0.0401,
         "b": 12,
         "bf": 29
        },
        {
         "n": "Ainsley Maitland-Niles",
         "t": "Everton",
-        "p": 0.0367,
+        "p": 0.0372,
         "pf": 0.0194,
-        "pm": 0.0201,
+        "pm": 0.0207,
         "b": 12,
         "bf": 29
        }
@@ -3378,35 +5018,179 @@
      "h": "Sunderland",
      "a": "Crystal Palace",
      "v": "Stadium of Light",
-     "w": "wind",
+     "w": "dry",
      "wx": {
       "temp": 6,
-      "precip": 0.5,
+      "precip": 0.1,
       "snow": 0,
-      "wind": 49
+      "wind": 34
      },
      "odds": {
       "1": {
-       "b": 2.37,
-       "k": "bet365",
-       "a": 2.37,
-       "n": 1,
+       "b": 2.38,
+       "k": "Unibet (UK)",
+       "a": 2.273,
+       "n": 19,
        "all": [
+        [
+         "Unibet (UK)",
+         2.38
+        ],
         [
          "bet365",
          2.37
+        ],
+        [
+         "LeoVegas",
+         2.35
+        ],
+        [
+         "Betfair Sportsbook",
+         2.3
+        ],
+        [
+         "Betfred (UK)",
+         2.3
+        ],
+        [
+         "Coral",
+         2.3
+        ],
+        [
+         "Ladbrokes",
+         2.3
+        ],
+        [
+         "Paddy Power",
+         2.3
+        ],
+        [
+         "Sky Bet",
+         2.3
+        ],
+        [
+         "Grosvenor",
+         2.28
+        ],
+        [
+         "888sport",
+         2.25
+        ],
+        [
+         "Betway",
+         2.25
+        ],
+        [
+         "BoyleSports",
+         2.25
+        ],
+        [
+         "Casumo",
+         2.25
+        ],
+        [
+         "William Hill",
+         2.25
+        ],
+        [
+         "LiveScore Bet",
+         2.23
+        ],
+        [
+         "Virgin Bet",
+         2.23
+        ],
+        [
+         "Bet Victor",
+         2.15
+        ],
+        [
+         "Betano (UK)",
+         2.15
         ]
        ]
       },
       "2": {
-       "b": 3.1,
-       "k": "bet365",
-       "a": 3.1,
-       "n": 1,
+       "b": 3.15,
+       "k": "Grosvenor",
+       "a": 2.995,
+       "n": 19,
        "all": [
+        [
+         "Grosvenor",
+         3.15
+        ],
         [
          "bet365",
          3.1
+        ],
+        [
+         "Betfred (UK)",
+         3.1
+        ],
+        [
+         "Coral",
+         3.1
+        ],
+        [
+         "Unibet (UK)",
+         3.1
+        ],
+        [
+         "888sport",
+         3
+        ],
+        [
+         "Betfair Sportsbook",
+         3
+        ],
+        [
+         "BoyleSports",
+         3
+        ],
+        [
+         "Ladbrokes",
+         3
+        ],
+        [
+         "LiveScore Bet",
+         3
+        ],
+        [
+         "Paddy Power",
+         3
+        ],
+        [
+         "Sky Bet",
+         3
+        ],
+        [
+         "Virgin Bet",
+         3
+        ],
+        [
+         "William Hill",
+         3
+        ],
+        [
+         "LeoVegas",
+         2.95
+        ],
+        [
+         "Betway",
+         2.9
+        ],
+        [
+         "Casumo",
+         2.9
+        ],
+        [
+         "Bet Victor",
+         2.8
+        ],
+        [
+         "Betano (UK)",
+         2.8
         ]
        ]
       },
@@ -3423,14 +5207,134 @@
        ]
       },
       "X": {
-       "b": 3.25,
-       "k": "bet365",
-       "a": 3.25,
-       "n": 1,
+       "b": 3.4,
+       "k": "Betfred (UK)",
+       "a": 3.289,
+       "n": 19,
        "all": [
+        [
+         "Betfred (UK)",
+         3.4
+        ],
+        [
+         "Coral",
+         3.4
+        ],
+        [
+         "Grosvenor",
+         3.35
+        ],
+        [
+         "888sport",
+         3.3
+        ],
+        [
+         "Bet Victor",
+         3.3
+        ],
+        [
+         "Betano (UK)",
+         3.3
+        ],
+        [
+         "Betfair Sportsbook",
+         3.3
+        ],
+        [
+         "Betway",
+         3.3
+        ],
+        [
+         "BoyleSports",
+         3.3
+        ],
+        [
+         "Ladbrokes",
+         3.3
+        ],
+        [
+         "Paddy Power",
+         3.3
+        ],
+        [
+         "William Hill",
+         3.3
+        ],
         [
          "bet365",
          3.25
+        ],
+        [
+         "LiveScore Bet",
+         3.25
+        ],
+        [
+         "Sky Bet",
+         3.25
+        ],
+        [
+         "Unibet (UK)",
+         3.25
+        ],
+        [
+         "Virgin Bet",
+         3.25
+        ],
+        [
+         "Casumo",
+         3.2
+        ],
+        [
+         "LeoVegas",
+         3.2
+        ]
+       ]
+      },
+      "O25": {
+       "b": 2,
+       "k": "bet365",
+       "a": 1.958,
+       "n": 4,
+       "all": [
+        [
+         "bet365",
+         2
+        ],
+        [
+         "Casumo",
+         1.95
+        ],
+        [
+         "LeoVegas",
+         1.95
+        ],
+        [
+         "Grosvenor",
+         1.93
+        ]
+       ]
+      },
+      "U25": {
+       "b": 1.83,
+       "k": "Grosvenor",
+       "a": 1.783,
+       "n": 4,
+       "all": [
+        [
+         "Grosvenor",
+         1.83
+        ],
+        [
+         "bet365",
+         1.8
+        ],
+        [
+         "LeoVegas",
+         1.77
+        ],
+        [
+         "Casumo",
+         1.73
         ]
        ]
       },
@@ -3458,30 +5362,6 @@
         ]
        ]
       },
-      "O25": {
-       "b": 2,
-       "k": "bet365",
-       "a": 2,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2
-        ]
-       ]
-      },
-      "U25": {
-       "b": 1.8,
-       "k": "bet365",
-       "a": 1.8,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.8
-        ]
-       ]
-      },
       "O35": {
        "b": 3.5,
        "k": "bet365",
@@ -3503,30 +5383,6 @@
         [
          "bet365",
          1.3
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.36,
-       "k": "bet365",
-       "a": 1.36,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.36
-        ]
-       ]
-      },
-      "X2": {
-       "b": 1.53,
-       "k": "bet365",
-       "a": 1.53,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.53
         ]
        ]
       },
@@ -3601,6 +5457,30 @@
          1.44
         ]
        ]
+      },
+      "1X": {
+       "b": 1.36,
+       "k": "bet365",
+       "a": 1.36,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.36
+        ]
+       ]
+      },
+      "X2": {
+       "b": 1.53,
+       "k": "bet365",
+       "a": 1.53,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.53
+        ]
+       ]
       }
      },
      "us": {
@@ -3645,27 +5525,27 @@
        {
         "n": "Wilson Isidor",
         "t": "Sunderland",
-        "p": 0.2605,
-        "pf": 0.1125,
-        "pm": 0.2328,
+        "p": 0.2654,
+        "pf": 0.1118,
+        "pm": 0.2418,
         "b": 2.75,
         "bf": 6.5
        },
        {
         "n": "Brian Brobbey",
         "t": "Sunderland",
-        "p": 0.2491,
-        "pf": 0.1096,
-        "pm": 0.2124,
+        "p": 0.2538,
+        "pf": 0.1089,
+        "pm": 0.2207,
         "b": 2.75,
         "bf": 6.5
        },
        {
         "n": "Nilson Angulo",
         "t": "Sunderland",
-        "p": 0.0844,
-        "pf": 0.049,
-        "pm": 0.0343,
+        "p": 0.0862,
+        "pf": 0.0487,
+        "pm": 0.0358,
         "b": 4,
         "bf": 10
        }
@@ -3674,45 +5554,45 @@
        {
         "n": "Jean-Philippe Mateta",
         "t": "Crystal Palace",
-        "p": 0.2939,
-        "pf": 0.1257,
-        "pm": 0.2829,
+        "p": 0.2989,
+        "pf": 0.1249,
+        "pm": 0.2927,
         "b": 2.62,
         "bf": 6
        },
        {
         "n": "Jørgen Strand Larsen",
         "t": "Crystal Palace",
-        "p": 0.1715,
-        "pf": 0.0856,
-        "pm": 0.1079,
+        "p": 0.1747,
+        "pf": 0.085,
+        "pm": 0.1121,
         "b": 3,
         "bf": 7
        },
        {
         "n": "Yeremi Pino",
         "t": "Crystal Palace",
-        "p": 0.1512,
-        "pf": 0.0586,
-        "pm": 0.1429,
+        "p": 0.1541,
+        "pf": 0.0582,
+        "pm": 0.1483,
         "b": 5,
         "bf": 13
        },
        {
         "n": "Tyrick Mitchell",
         "t": "Crystal Palace",
-        "p": 0.0871,
-        "pf": 0.0293,
-        "pm": 0.1042,
+        "p": 0.0888,
+        "pf": 0.0291,
+        "pm": 0.1082,
         "b": 11,
         "bf": 29
        },
        {
         "n": "Anan Khalaili",
         "t": "Crystal Palace",
-        "p": 0.0569,
-        "pf": 0.0306,
-        "pm": 0.0258,
+        "p": 0.058,
+        "pf": 0.0304,
+        "pm": 0.0268,
         "b": 6.5,
         "bf": 17
        }
@@ -3729,33 +5609,177 @@
      "v": "Emirates Stadium",
      "w": "dry",
      "wx": {
-      "temp": 8,
-      "precip": 0.1,
+      "temp": 7,
+      "precip": 0,
       "snow": 0,
-      "wind": 18
+      "wind": 20
      },
      "odds": {
       "1": {
-       "b": 1.33,
-       "k": "bet365",
-       "a": 1.33,
-       "n": 1,
+       "b": 1.37,
+       "k": "Unibet (UK)",
+       "a": 1.335,
+       "n": 19,
        "all": [
+        [
+         "Unibet (UK)",
+         1.37
+        ],
+        [
+         "888sport",
+         1.36
+        ],
+        [
+         "Coral",
+         1.36
+        ],
+        [
+         "Ladbrokes",
+         1.36
+        ],
+        [
+         "Sky Bet",
+         1.36
+        ],
+        [
+         "William Hill",
+         1.36
+        ],
+        [
+         "Betway",
+         1.35
+        ],
         [
          "bet365",
          1.33
+        ],
+        [
+         "Betfair Sportsbook",
+         1.33
+        ],
+        [
+         "Betfred (UK)",
+         1.33
+        ],
+        [
+         "BoyleSports",
+         1.33
+        ],
+        [
+         "Grosvenor",
+         1.33
+        ],
+        [
+         "LeoVegas",
+         1.33
+        ],
+        [
+         "Paddy Power",
+         1.33
+        ],
+        [
+         "LiveScore Bet",
+         1.32
+        ],
+        [
+         "Virgin Bet",
+         1.32
+        ],
+        [
+         "Bet Victor",
+         1.3
+        ],
+        [
+         "Betano (UK)",
+         1.3
+        ],
+        [
+         "Casumo",
+         1.3
         ]
        ]
       },
       "2": {
-       "b": 7.5,
-       "k": "bet365",
-       "a": 7.5,
-       "n": 1,
+       "b": 8,
+       "k": "Betfred (UK)",
+       "a": 7.316,
+       "n": 19,
        "all": [
+        [
+         "Betfred (UK)",
+         8
+        ],
+        [
+         "Grosvenor",
+         8
+        ],
+        [
+         "888sport",
+         7.5
+        ],
         [
          "bet365",
          7.5
+        ],
+        [
+         "Betfair Sportsbook",
+         7.5
+        ],
+        [
+         "BoyleSports",
+         7.5
+        ],
+        [
+         "LiveScore Bet",
+         7.5
+        ],
+        [
+         "Paddy Power",
+         7.5
+        ],
+        [
+         "Sky Bet",
+         7.5
+        ],
+        [
+         "Unibet (UK)",
+         7.5
+        ],
+        [
+         "Virgin Bet",
+         7.5
+        ],
+        [
+         "William Hill",
+         7.5
+        ],
+        [
+         "Betway",
+         7
+        ],
+        [
+         "Casumo",
+         7
+        ],
+        [
+         "Coral",
+         7
+        ],
+        [
+         "Ladbrokes",
+         7
+        ],
+        [
+         "LeoVegas",
+         7
+        ],
+        [
+         "Bet Victor",
+         6.5
+        ],
+        [
+         "Betano (UK)",
+         6.5
         ]
        ]
       },
@@ -3772,14 +5796,126 @@
        ]
       },
       "X": {
-       "b": 5.5,
-       "k": "bet365",
-       "a": 5.5,
-       "n": 1,
+       "b": 5.6,
+       "k": "Grosvenor",
+       "a": 5.347,
+       "n": 19,
        "all": [
+        [
+         "Grosvenor",
+         5.6
+        ],
         [
          "bet365",
          5.5
+        ],
+        [
+         "Betfair Sportsbook",
+         5.5
+        ],
+        [
+         "Betfred (UK)",
+         5.5
+        ],
+        [
+         "Coral",
+         5.5
+        ],
+        [
+         "Ladbrokes",
+         5.5
+        ],
+        [
+         "Paddy Power",
+         5.5
+        ],
+        [
+         "Sky Bet",
+         5.5
+        ],
+        [
+         "Unibet (UK)",
+         5.5
+        ],
+        [
+         "LeoVegas",
+         5.4
+        ],
+        [
+         "LiveScore Bet",
+         5.3
+        ],
+        [
+         "Virgin Bet",
+         5.3
+        ],
+        [
+         "Bet Victor",
+         5.25
+        ],
+        [
+         "Betano (UK)",
+         5.25
+        ],
+        [
+         "Betway",
+         5.25
+        ],
+        [
+         "Casumo",
+         5.25
+        ],
+        [
+         "888sport",
+         5
+        ],
+        [
+         "BoyleSports",
+         5
+        ],
+        [
+         "William Hill",
+         5
+        ]
+       ]
+      },
+      "O35": {
+       "b": 2.28,
+       "k": "Grosvenor",
+       "a": 2.153,
+       "n": 3,
+       "all": [
+        [
+         "Grosvenor",
+         2.28
+        ],
+        [
+         "bet365",
+         2.1
+        ],
+        [
+         "LeoVegas",
+         2.08
+        ]
+       ]
+      },
+      "U35": {
+       "b": 1.72,
+       "k": "bet365",
+       "a": 1.68,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         1.72
+        ],
+        [
+         "LeoVegas",
+         1.7
+        ],
+        [
+         "Grosvenor",
+         1.62
         ]
        ]
       },
@@ -3831,54 +5967,6 @@
         ]
        ]
       },
-      "O35": {
-       "b": 2.1,
-       "k": "bet365",
-       "a": 2.1,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.1
-        ]
-       ]
-      },
-      "U35": {
-       "b": 1.72,
-       "k": "bet365",
-       "a": 1.72,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.72
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.1,
-       "k": "bet365",
-       "a": 1.1,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.1
-        ]
-       ]
-      },
-      "X2": {
-       "b": 3.25,
-       "k": "bet365",
-       "a": 3.25,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         3.25
-        ]
-       ]
-      },
       "CO8.5": {
        "b": 1.4,
        "k": "bet365",
@@ -3950,6 +6038,30 @@
          1.66
         ]
        ]
+      },
+      "1X": {
+       "b": 1.1,
+       "k": "bet365",
+       "a": 1.1,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.1
+        ]
+       ]
+      },
+      "X2": {
+       "b": 3.25,
+       "k": "bet365",
+       "a": 3.25,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         3.25
+        ]
+       ]
       }
      },
      "us": {
@@ -3998,45 +6110,45 @@
        {
         "n": "Martin Ødegaard",
         "t": "Arsenal",
-        "p": 0.3653,
-        "pf": 0.1345,
-        "pm": 0.3653,
+        "p": 0.3642,
+        "pf": 0.1342,
+        "pm": 0.3642,
         "b": null,
         "bf": null
        },
        {
         "n": "Kai Havertz",
         "t": "Arsenal",
-        "p": 0.3575,
+        "p": 0.3569,
         "pf": 0.1336,
-        "pm": 0.3267,
+        "pm": 0.3256,
         "b": 2.05,
         "bf": 5.5
        },
        {
         "n": "Bruno Guimarães",
         "t": "Arsenal",
-        "p": 0.2247,
+        "p": 0.2243,
         "pf": 0.0686,
-        "pm": 0.2519,
+        "pm": 0.251,
         "b": 4,
         "bf": 12
        },
        {
         "n": "Noni Madueke",
         "t": "Arsenal",
-        "p": 0.2161,
+        "p": 0.2157,
         "pf": 0.0797,
-        "pm": 0.1659,
+        "pm": 0.1653,
         "b": 2.87,
         "bf": 8.5
        },
        {
         "n": "Eberechi Eze",
         "t": "Arsenal",
-        "p": 0.1806,
-        "pf": 0.0768,
-        "pm": 0.1031,
+        "p": 0.1802,
+        "pf": 0.0767,
+        "pm": 0.1027,
         "b": 2.62,
         "bf": 7.5
        }
@@ -4045,36 +6157,36 @@
        {
         "n": "Bruno Fernandes",
         "t": "Man Utd",
-        "p": 0.1737,
-        "pf": 0.0571,
-        "pm": 0.1633,
+        "p": 0.1741,
+        "pf": 0.0572,
+        "pm": 0.1641,
         "b": 4.33,
         "bf": 13
        },
        {
         "n": "Bryan Mbeumo",
         "t": "Man Utd",
-        "p": 0.1737,
-        "pf": 0.0571,
-        "pm": 0.1633,
+        "p": 0.1741,
+        "pf": 0.0572,
+        "pm": 0.1641,
         "b": 4.33,
         "bf": 13
        },
        {
         "n": "Matheus Cunha",
         "t": "Man Utd",
-        "p": 0.119,
-        "pf": 0.0465,
-        "pm": 0.0756,
+        "p": 0.1193,
+        "pf": 0.0466,
+        "pm": 0.076,
         "b": 4.33,
         "bf": 13
        },
        {
         "n": "Benjamin Šeško",
         "t": "Man Utd",
-        "p": 0.0259,
+        "p": 0.026,
         "pf": 0.0078,
-        "pm": 0.0259,
+        "pm": 0.026,
         "b": null,
         "bf": null
        }
@@ -4092,32 +6204,168 @@
      "w": "light",
      "wx": {
       "temp": 9,
-      "precip": 0.6,
+      "precip": 0.2,
       "snow": 0,
-      "wind": 21
+      "wind": 19
      },
      "odds": {
       "1": {
        "b": 2,
        "k": "bet365",
-       "a": 2,
-       "n": 1,
+       "a": 1.956,
+       "n": 18,
        "all": [
         [
          "bet365",
          2
+        ],
+        [
+         "Betfred (UK)",
+         2
+        ],
+        [
+         "Coral",
+         2
+        ],
+        [
+         "Paddy Power",
+         2
+        ],
+        [
+         "Sky Bet",
+         2
+        ],
+        [
+         "Unibet (UK)",
+         2
+        ],
+        [
+         "LeoVegas",
+         1.98
+        ],
+        [
+         "Grosvenor",
+         1.96
+        ],
+        [
+         "888sport",
+         1.95
+        ],
+        [
+         "Betway",
+         1.95
+        ],
+        [
+         "BoyleSports",
+         1.95
+        ],
+        [
+         "Casumo",
+         1.95
+        ],
+        [
+         "Ladbrokes",
+         1.95
+        ],
+        [
+         "William Hill",
+         1.95
+        ],
+        [
+         "LiveScore Bet",
+         1.93
+        ],
+        [
+         "Virgin Bet",
+         1.93
+        ],
+        [
+         "Bet Victor",
+         1.85
+        ],
+        [
+         "Betano (UK)",
+         1.85
         ]
        ]
       },
       "2": {
        "b": 3.5,
        "k": "bet365",
-       "a": 3.5,
-       "n": 1,
+       "a": 3.333,
+       "n": 18,
        "all": [
         [
          "bet365",
          3.5
+        ],
+        [
+         "Coral",
+         3.5
+        ],
+        [
+         "Grosvenor",
+         3.5
+        ],
+        [
+         "Betfred (UK)",
+         3.4
+        ],
+        [
+         "BoyleSports",
+         3.4
+        ],
+        [
+         "Ladbrokes",
+         3.4
+        ],
+        [
+         "Unibet (UK)",
+         3.4
+        ],
+        [
+         "William Hill",
+         3.4
+        ],
+        [
+         "LiveScore Bet",
+         3.35
+        ],
+        [
+         "Virgin Bet",
+         3.35
+        ],
+        [
+         "888sport",
+         3.3
+        ],
+        [
+         "Betway",
+         3.3
+        ],
+        [
+         "Casumo",
+         3.3
+        ],
+        [
+         "LeoVegas",
+         3.3
+        ],
+        [
+         "Paddy Power",
+         3.3
+        ],
+        [
+         "Sky Bet",
+         3.3
+        ],
+        [
+         "Bet Victor",
+         3
+        ],
+        [
+         "Betano (UK)",
+         3
         ]
        ]
       },
@@ -4135,13 +6383,121 @@
       },
       "X": {
        "b": 3.8,
-       "k": "bet365",
-       "a": 3.8,
-       "n": 1,
+       "k": "Bet Victor",
+       "a": 3.731,
+       "n": 18,
        "all": [
+        [
+         "Bet Victor",
+         3.8
+        ],
         [
          "bet365",
          3.8
+        ],
+        [
+         "Betano (UK)",
+         3.8
+        ],
+        [
+         "Coral",
+         3.8
+        ],
+        [
+         "Betfred (UK)",
+         3.75
+        ],
+        [
+         "Betway",
+         3.75
+        ],
+        [
+         "BoyleSports",
+         3.75
+        ],
+        [
+         "Grosvenor",
+         3.75
+        ],
+        [
+         "Ladbrokes",
+         3.75
+        ],
+        [
+         "Unibet (UK)",
+         3.75
+        ],
+        [
+         "William Hill",
+         3.75
+        ],
+        [
+         "888sport",
+         3.7
+        ],
+        [
+         "LeoVegas",
+         3.7
+        ],
+        [
+         "Paddy Power",
+         3.7
+        ],
+        [
+         "Sky Bet",
+         3.7
+        ],
+        [
+         "LiveScore Bet",
+         3.65
+        ],
+        [
+         "Virgin Bet",
+         3.65
+        ],
+        [
+         "Casumo",
+         3.6
+        ]
+       ]
+      },
+      "O35": {
+       "b": 2.35,
+       "k": "Grosvenor",
+       "a": 2.317,
+       "n": 3,
+       "all": [
+        [
+         "Grosvenor",
+         2.35
+        ],
+        [
+         "bet365",
+         2.3
+        ],
+        [
+         "LeoVegas",
+         2.3
+        ]
+       ]
+      },
+      "U35": {
+       "b": 1.61,
+       "k": "bet365",
+       "a": 1.583,
+       "n": 3,
+       "all": [
+        [
+         "bet365",
+         1.61
+        ],
+        [
+         "Grosvenor",
+         1.57
+        ],
+        [
+         "LeoVegas",
+         1.57
         ]
        ]
       },
@@ -4190,54 +6546,6 @@
         [
          "bet365",
          2.37
-        ]
-       ]
-      },
-      "O35": {
-       "b": 2.3,
-       "k": "bet365",
-       "a": 2.3,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         2.3
-        ]
-       ]
-      },
-      "U35": {
-       "b": 1.61,
-       "k": "bet365",
-       "a": 1.61,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.61
-        ]
-       ]
-      },
-      "1X": {
-       "b": 1.28,
-       "k": "bet365",
-       "a": 1.28,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.28
-        ]
-       ]
-      },
-      "X2": {
-       "b": 1.8,
-       "k": "bet365",
-       "a": 1.8,
-       "n": 1,
-       "all": [
-        [
-         "bet365",
-         1.8
         ]
        ]
       },
@@ -4312,6 +6620,30 @@
          1.8
         ]
        ]
+      },
+      "1X": {
+       "b": 1.28,
+       "k": "bet365",
+       "a": 1.28,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.28
+        ]
+       ]
+      },
+      "X2": {
+       "b": 1.8,
+       "k": "bet365",
+       "a": 1.8,
+       "n": 1,
+       "all": [
+        [
+         "bet365",
+         1.8
+        ]
+       ]
       }
      },
      "us": {
@@ -4353,45 +6685,45 @@
        {
         "n": "Emanuel Emegha",
         "t": "Chelsea",
-        "p": 0.2893,
+        "p": 0.2889,
         "pf": 0.1111,
-        "pm": 0.2387,
+        "pm": 0.2381,
         "b": 2.3,
         "bf": 6
        },
        {
         "n": "Morgan Rogers",
         "t": "Chelsea",
-        "p": 0.2734,
-        "pf": 0.0903,
-        "pm": 0.2895,
+        "p": 0.2731,
+        "pf": 0.0902,
+        "pm": 0.2889,
         "b": 3.1,
         "bf": 8.5
        },
        {
         "n": "Cole Palmer",
         "t": "Chelsea",
-        "p": 0.2618,
-        "pf": 0.1007,
-        "pm": 0.2033,
+        "p": 0.2615,
+        "pf": 0.1006,
+        "pm": 0.2028,
         "b": 2.4,
         "bf": 6.5
        },
        {
         "n": "João Pedro",
         "t": "Chelsea",
-        "p": 0.2099,
-        "pf": 0.0923,
-        "pm": 0.1218,
+        "p": 0.2096,
+        "pf": 0.0922,
+        "pm": 0.1214,
         "b": 2.3,
         "bf": 6
        },
        {
         "n": "Pedro Neto",
         "t": "Chelsea",
-        "p": 0.1784,
-        "pf": 0.0653,
-        "pm": 0.1382,
+        "p": 0.1781,
+        "pf": 0.0652,
+        "pm": 0.1378,
         "b": 3.5,
         "bf": 10
        }
@@ -4400,45 +6732,45 @@
        {
         "n": "Nicolas Jackson",
         "t": "Aston Villa",
-        "p": 0.3637,
-        "pf": 0.1229,
-        "pm": 0.3959,
+        "p": 0.3642,
+        "pf": 0.123,
+        "pm": 0.397,
         "b": 2.4,
         "bf": 6.5
        },
        {
         "n": "Alysson",
         "t": "Aston Villa",
-        "p": 0.2086,
+        "p": 0.2089,
         "pf": 0.0651,
-        "pm": 0.2175,
+        "pm": 0.2182,
         "b": 4,
         "bf": 12
        },
        {
         "n": "Johan Manzambi",
         "t": "Aston Villa",
-        "p": 0.1939,
-        "pf": 0.0652,
-        "pm": 0.1761,
+        "p": 0.1943,
+        "pf": 0.0653,
+        "pm": 0.1767,
         "b": 3.75,
         "bf": 11
        },
        {
         "n": "John McGinn",
         "t": "Aston Villa",
-        "p": 0.1183,
+        "p": 0.1185,
         "pf": 0.0427,
-        "pm": 0.0868,
+        "pm": 0.0872,
         "b": 5,
         "bf": 15
        },
        {
         "n": "Brian Madjo",
         "t": "Aston Villa",
-        "p": 0.0936,
+        "p": 0.0938,
         "pf": 0.0487,
-        "pm": 0.033,
+        "pm": 0.0332,
         "b": 3.2,
         "bf": 9
        }
@@ -4447,7 +6779,7 @@
     }
    ],
    "sim": {
-    "at": "2026-12-16T10:09:57.547Z",
+    "at": "2026-12-16T12:09:27.055Z",
     "n": 10000,
     "left": 230,
     "rows": [
@@ -4460,22 +6792,22 @@
       "gf": 25,
       "ga": 12,
       "pts": 34,
-      "xp": 76.9,
+      "xp": 76.8,
       "title": 0.617,
-      "top4": 0.953,
+      "top4": 0.952,
       "rel": 0,
       "pos": [
        0.617,
-       0.194,
-       0.092,
-       0.051,
-       0.023,
+       0.187,
+       0.1,
+       0.048,
+       0.022,
        0.012,
-       0.006,
-       0.003,
+       0.007,
+       0.004,
        0.002,
-       0,
-       0,
+       0.001,
+       0.001,
        0,
        0,
        0,
@@ -4496,24 +6828,24 @@
       "gf": 28,
       "ga": 11,
       "pts": 27,
-      "xp": 69,
-      "title": 0.155,
-      "top4": 0.731,
+      "xp": 68.9,
+      "title": 0.151,
+      "top4": 0.734,
       "rel": 0,
       "pos": [
-       0.155,
-       0.247,
-       0.197,
-       0.133,
-       0.099,
-       0.064,
+       0.151,
+       0.255,
+       0.188,
+       0.139,
+       0.096,
+       0.065,
        0.041,
-       0.028,
-       0.017,
+       0.029,
+       0.016,
        0.01,
-       0.005,
-       0.003,
+       0.006,
        0.002,
+       0.001,
        0,
        0,
        0,
@@ -4533,23 +6865,23 @@
       "ga": 20,
       "pts": 28,
       "xp": 66.7,
-      "title": 0.091,
-      "top4": 0.588,
+      "title": 0.094,
+      "top4": 0.584,
       "rel": 0,
       "pos": [
-       0.091,
-       0.179,
-       0.168,
-       0.149,
-       0.121,
+       0.094,
+       0.175,
+       0.17,
+       0.145,
+       0.124,
        0.09,
-       0.07,
-       0.048,
-       0.034,
+       0.069,
+       0.05,
+       0.032,
        0.023,
-       0.013,
+       0.015,
        0.008,
-       0.004,
+       0.005,
        0.001,
        0,
        0,
@@ -4569,25 +6901,25 @@
       "ga": 13,
       "pts": 25,
       "xp": 65.4,
-      "title": 0.068,
-      "top4": 0.541,
+      "title": 0.069,
+      "top4": 0.538,
       "rel": 0,
       "pos": [
-       0.068,
-       0.148,
+       0.069,
+       0.155,
        0.16,
-       0.164,
-       0.131,
-       0.101,
-       0.076,
-       0.059,
-       0.038,
-       0.026,
-       0.015,
-       0.009,
-       0.004,
+       0.154,
+       0.125,
+       0.098,
+       0.081,
+       0.06,
+       0.039,
+       0.025,
+       0.016,
+       0.01,
+       0.005,
        0.002,
-       0.001,
+       0,
        0,
        0,
        0,
@@ -4605,25 +6937,25 @@
       "ga": 15,
       "pts": 26,
       "xp": 62.3,
-      "title": 0.027,
-      "top4": 0.332,
+      "title": 0.028,
+      "top4": 0.331,
       "rel": 0,
       "pos": [
-       0.027,
-       0.076,
-       0.108,
-       0.122,
-       0.125,
+       0.028,
+       0.074,
+       0.106,
+       0.123,
        0.126,
-       0.115,
-       0.088,
-       0.072,
-       0.055,
-       0.039,
-       0.026,
-       0.013,
-       0.005,
+       0.123,
+       0.108,
+       0.094,
+       0.075,
+       0.056,
+       0.041,
+       0.023,
+       0.015,
        0.004,
+       0.002,
        0.001,
        0,
        0,
@@ -4640,28 +6972,28 @@
       "gf": 19,
       "ga": 12,
       "pts": 24,
-      "xp": 61.1,
-      "title": 0.019,
-      "top4": 0.276,
+      "xp": 61,
+      "title": 0.017,
+      "top4": 0.273,
       "rel": 0,
       "pos": [
-       0.019,
-       0.059,
+       0.017,
+       0.057,
        0.09,
        0.108,
-       0.121,
-       0.125,
-       0.116,
-       0.107,
-       0.086,
-       0.066,
-       0.047,
-       0.028,
-       0.016,
+       0.128,
+       0.12,
+       0.115,
+       0.104,
+       0.089,
+       0.062,
+       0.048,
+       0.032,
+       0.017,
        0.008,
-       0.003,
-       0.001,
-       0.001,
+       0.004,
+       0.002,
+       0,
        0,
        0,
        0
@@ -4676,26 +7008,26 @@
       "gf": 21,
       "ga": 14,
       "pts": 24,
-      "xp": 58.5,
-      "title": 0.007,
-      "top4": 0.171,
+      "xp": 58.6,
+      "title": 0.008,
+      "top4": 0.176,
       "rel": 0.001,
       "pos": [
-       0.007,
-       0.03,
-       0.056,
-       0.078,
-       0.094,
-       0.107,
+       0.008,
+       0.031,
+       0.058,
+       0.08,
+       0.093,
+       0.108,
+       0.122,
        0.118,
-       0.112,
-       0.116,
-       0.095,
-       0.075,
-       0.055,
+       0.105,
+       0.098,
+       0.073,
+       0.052,
        0.03,
-       0.016,
-       0.007,
+       0.013,
+       0.006,
        0.004,
        0.001,
        0.001,
@@ -4712,29 +7044,29 @@
       "gf": 30,
       "ga": 27,
       "pts": 23,
-      "xp": 57,
-      "title": 0.006,
-      "top4": 0.124,
+      "xp": 57.1,
+      "title": 0.005,
+      "top4": 0.129,
       "rel": 0.002,
       "pos": [
-       0.006,
+       0.005,
        0.023,
-       0.039,
-       0.056,
-       0.076,
-       0.095,
-       0.108,
-       0.119,
+       0.041,
+       0.06,
+       0.077,
+       0.094,
+       0.102,
        0.112,
-       0.1,
-       0.093,
-       0.072,
-       0.049,
-       0.028,
-       0.014,
+       0.115,
+       0.104,
+       0.092,
+       0.076,
+       0.045,
+       0.027,
+       0.016,
        0.007,
        0.003,
-       0.002,
+       0.001,
        0,
        0
       ]
@@ -4748,27 +7080,27 @@
       "gf": 27,
       "ga": 23,
       "pts": 22,
-      "xp": 56.8,
+      "xp": 57,
       "title": 0.006,
-      "top4": 0.127,
-      "rel": 0.001,
+      "top4": 0.125,
+      "rel": 0.002,
       "pos": [
        0.006,
-       0.021,
-       0.042,
-       0.059,
-       0.08,
-       0.093,
+       0.023,
+       0.04,
+       0.057,
+       0.082,
+       0.099,
        0.1,
-       0.112,
-       0.107,
-       0.111,
-       0.095,
-       0.076,
-       0.05,
-       0.027,
-       0.014,
-       0.005,
+       0.11,
+       0.119,
+       0.105,
+       0.093,
+       0.071,
+       0.045,
+       0.025,
+       0.015,
+       0.007,
        0.002,
        0.001,
        0,
@@ -4784,26 +7116,26 @@
       "gf": 21,
       "ga": 21,
       "pts": 22,
-      "xp": 54.7,
+      "xp": 54.5,
       "title": 0.002,
-      "top4": 0.063,
+      "top4": 0.065,
       "rel": 0.004,
       "pos": [
        0.002,
-       0.01,
-       0.021,
-       0.031,
-       0.052,
-       0.068,
-       0.086,
-       0.103,
-       0.117,
-       0.123,
-       0.118,
-       0.101,
-       0.075,
+       0.008,
+       0.019,
+       0.036,
        0.047,
-       0.025,
+       0.07,
+       0.086,
+       0.096,
+       0.116,
+       0.126,
+       0.122,
+       0.103,
+       0.079,
+       0.045,
+       0.024,
        0.012,
        0.006,
        0.003,
@@ -4820,29 +7152,29 @@
       "gf": 21,
       "ga": 20,
       "pts": 22,
-      "xp": 53.9,
+      "xp": 53.8,
       "title": 0.002,
-      "top4": 0.058,
+      "top4": 0.059,
       "rel": 0.005,
       "pos": [
        0.002,
-       0.009,
-       0.018,
-       0.028,
-       0.045,
-       0.061,
-       0.076,
-       0.095,
-       0.11,
-       0.121,
-       0.129,
-       0.108,
-       0.087,
-       0.055,
+       0.008,
+       0.02,
        0.029,
-       0.014,
-       0.009,
-       0.003,
+       0.048,
+       0.059,
+       0.075,
+       0.091,
+       0.108,
+       0.124,
+       0.124,
+       0.111,
+       0.088,
+       0.055,
+       0.032,
+       0.015,
+       0.007,
+       0.004,
        0.001,
        0
       ]
@@ -4857,29 +7189,29 @@
       "ga": 15,
       "pts": 20,
       "xp": 51.4,
-      "title": 0.001,
-      "top4": 0.027,
-      "rel": 0.01,
+      "title": 0,
+      "top4": 0.028,
+      "rel": 0.009,
       "pos": [
-       0.001,
+       0,
        0.003,
-       0.008,
-       0.016,
-       0.025,
-       0.039,
-       0.055,
-       0.069,
-       0.099,
-       0.115,
-       0.137,
-       0.143,
-       0.114,
-       0.077,
-       0.05,
-       0.025,
-       0.015,
        0.007,
-       0.003,
+       0.017,
+       0.024,
+       0.042,
+       0.057,
+       0.077,
+       0.091,
+       0.117,
+       0.13,
+       0.129,
+       0.119,
+       0.086,
+       0.05,
+       0.027,
+       0.016,
+       0.006,
+       0.002,
        0.001
       ]
      },
@@ -4892,31 +7224,31 @@
       "gf": 15,
       "ga": 20,
       "pts": 15,
-      "xp": 46,
+      "xp": 46.1,
       "title": 0,
-      "top4": 0.005,
-      "rel": 0.055,
+      "top4": 0.004,
+      "rel": 0.059,
       "pos": [
        0,
        0,
        0.001,
        0.003,
-       0.005,
-       0.011,
-       0.018,
-       0.029,
-       0.042,
-       0.064,
-       0.091,
-       0.126,
+       0.004,
+       0.01,
+       0.02,
+       0.027,
+       0.046,
+       0.067,
+       0.09,
+       0.133,
        0.153,
-       0.151,
-       0.117,
-       0.086,
-       0.048,
-       0.03,
-       0.019,
-       0.006
+       0.145,
+       0.109,
+       0.081,
+       0.052,
+       0.032,
+       0.02,
+       0.007
       ]
      },
      {
@@ -4931,27 +7263,27 @@
       "xp": 44.3,
       "title": 0,
       "top4": 0.002,
-      "rel": 0.091,
+      "rel": 0.09,
       "pos": [
        0,
        0,
        0,
        0.002,
        0.003,
-       0.006,
+       0.007,
        0.011,
        0.017,
-       0.029,
-       0.046,
-       0.062,
-       0.104,
-       0.143,
-       0.163,
-       0.139,
-       0.104,
-       0.079,
+       0.026,
+       0.042,
+       0.068,
+       0.105,
+       0.144,
+       0.161,
+       0.138,
+       0.111,
+       0.076,
        0.051,
-       0.03,
+       0.028,
        0.011
       ]
      },
@@ -4967,7 +7299,7 @@
       "xp": 39.3,
       "title": 0,
       "top4": 0,
-      "rel": 0.274,
+      "rel": 0.275,
       "pos": [
        0,
        0,
@@ -4975,20 +7307,20 @@
        0,
        0,
        0.001,
-       0.002,
+       0.003,
        0.004,
-       0.008,
+       0.009,
        0.015,
-       0.024,
-       0.043,
-       0.078,
-       0.112,
-       0.145,
-       0.156,
-       0.138,
-       0.121,
-       0.092,
-       0.061
+       0.025,
+       0.044,
+       0.077,
+       0.113,
+       0.143,
+       0.151,
+       0.14,
+       0.114,
+       0.097,
+       0.064
       ]
      },
      {
@@ -5003,28 +7335,28 @@
       "xp": 39,
       "title": 0,
       "top4": 0,
-      "rel": 0.273,
+      "rel": 0.27,
       "pos": [
        0,
        0,
        0,
        0,
+       0,
        0.001,
-       0.001,
-       0.002,
+       0.003,
        0.004,
        0.008,
-       0.015,
-       0.028,
-       0.044,
-       0.072,
-       0.113,
-       0.144,
-       0.156,
-       0.14,
+       0.014,
+       0.026,
+       0.045,
+       0.07,
+       0.111,
+       0.15,
+       0.154,
+       0.145,
        0.122,
-       0.094,
-       0.056
+       0.089,
+       0.06
       ]
      },
      {
@@ -5039,7 +7371,7 @@
       "xp": 36,
       "title": 0,
       "top4": 0,
-      "rel": 0.469,
+      "rel": 0.464,
       "pos": [
        0,
        0,
@@ -5047,20 +7379,20 @@
        0,
        0,
        0,
-       0,
        0.001,
-       0.002,
-       0.007,
+       0.001,
+       0.003,
+       0.005,
        0.013,
        0.023,
-       0.043,
-       0.07,
-       0.099,
-       0.125,
-       0.148,
-       0.157,
-       0.164,
-       0.148
+       0.038,
+       0.073,
+       0.103,
+       0.127,
+       0.151,
+       0.159,
+       0.155,
+       0.149
       ]
      },
      {
@@ -5075,7 +7407,7 @@
       "xp": 35.6,
       "title": 0,
       "top4": 0,
-      "rel": 0.515,
+      "rel": 0.519,
       "pos": [
        0,
        0,
@@ -5086,17 +7418,17 @@
        0,
        0.001,
        0.002,
-       0.005,
+       0.003,
        0.007,
-       0.017,
-       0.03,
-       0.054,
-       0.087,
-       0.119,
-       0.163,
-       0.174,
-       0.179,
-       0.162
+       0.015,
+       0.032,
+       0.057,
+       0.086,
+       0.123,
+       0.154,
+       0.178,
+       0.187,
+       0.155
       ]
      },
      {
@@ -5111,7 +7443,7 @@
       "xp": 34.2,
       "title": 0,
       "top4": 0,
-      "rel": 0.58,
+      "rel": 0.585,
       "pos": [
        0,
        0,
@@ -5119,20 +7451,20 @@
        0,
        0,
        0,
-       0,
        0.001,
        0.001,
-       0.004,
+       0.001,
+       0.003,
        0.007,
-       0.011,
+       0.014,
        0.026,
-       0.047,
-       0.076,
-       0.108,
-       0.139,
-       0.169,
-       0.19,
-       0.22
+       0.048,
+       0.077,
+       0.102,
+       0.135,
+       0.165,
+       0.193,
+       0.226
       ]
      },
      {
@@ -5144,10 +7476,10 @@
       "gf": 18,
       "ga": 31,
       "pts": 12,
-      "xp": 31.9,
+      "xp": 32.1,
       "title": 0,
       "top4": 0,
-      "rel": 0.72,
+      "rel": 0.717,
       "pos": [
        0,
        0,
@@ -5156,19 +7488,19 @@
        0,
        0,
        0,
-       0,
-       0,
        0.001,
-       0.003,
+       0.001,
+       0.001,
        0.004,
-       0.013,
-       0.025,
+       0.005,
+       0.012,
+       0.026,
        0.046,
-       0.079,
-       0.109,
-       0.16,
+       0.077,
+       0.112,
+       0.163,
        0.226,
-       0.334
+       0.327
       ]
      }
     ]
@@ -6717,7 +9049,7 @@
        "players": [],
        "others": 1,
        "all": [
-        "O. El Hilali – injured (starts 6 of last 6)"
+        "O. El Hilali – injured (starts 5 of last 5)"
        ]
       }
      },
@@ -6764,9 +9096,9 @@
        {
         "n": "Tyrhys Dolan",
         "t": "Espanyol",
-        "p": 0.0733,
-        "pf": 0.0449,
-        "pm": 0.0292,
+        "p": 0.0769,
+        "pf": 0.046,
+        "pm": 0.0322,
         "b": 4.5,
         "bf": 11
        },
@@ -6792,7 +9124,7 @@
      "v": "Estadio El Sadar",
      "w": "dry",
      "wx": {
-      "temp": 8,
+      "temp": 9,
       "precip": 0,
       "snow": 0,
       "wind": 22
@@ -9594,7 +11926,7 @@
     }
    ],
    "sim": {
-    "at": "2026-12-16T10:09:58.236Z",
+    "at": "2026-12-16T12:09:27.574Z",
     "n": 10000,
     "left": 218,
     "rows": [
@@ -9608,12 +11940,12 @@
       "ga": 18,
       "pts": 48,
       "xp": 99.5,
-      "title": 0.971,
+      "title": 0.968,
       "top4": 1,
       "rel": 0,
       "pos": [
-       0.971,
-       0.029,
+       0.968,
+       0.032,
        0,
        0,
        0,
@@ -9644,15 +11976,15 @@
       "ga": 14,
       "pts": 40,
       "xp": 83.6,
-      "title": 0.029,
-      "top4": 0.996,
+      "title": 0.031,
+      "top4": 0.995,
       "rel": 0,
       "pos": [
-       0.029,
-       0.845,
+       0.031,
+       0.843,
        0.106,
-       0.017,
-       0.002,
+       0.016,
+       0.003,
        0.001,
        0,
        0,
@@ -9679,22 +12011,22 @@
       "gf": 37,
       "ga": 22,
       "pts": 35,
-      "xp": 72.1,
-      "title": 0,
-      "top4": 0.821,
+      "xp": 72.2,
+      "title": 0.001,
+      "top4": 0.823,
       "rel": 0,
       "pos": [
-       0,
-       0.097,
-       0.522,
-       0.202,
-       0.099,
-       0.049,
-       0.02,
-       0.008,
+       0.001,
+       0.098,
+       0.52,
+       0.204,
+       0.1,
+       0.044,
+       0.022,
+       0.007,
        0.003,
        0.001,
-       0,
+       0.001,
        0,
        0,
        0,
@@ -9715,24 +12047,24 @@
       "gf": 28,
       "ga": 23,
       "pts": 31,
-      "xp": 64.4,
+      "xp": 64.5,
       "title": 0,
-      "top4": 0.383,
+      "top4": 0.384,
       "rel": 0,
       "pos": [
        0,
-       0.015,
-       0.133,
-       0.235,
+       0.013,
+       0.134,
+       0.238,
        0.21,
-       0.151,
-       0.118,
+       0.158,
+       0.11,
        0.063,
-       0.038,
-       0.017,
-       0.011,
-       0.005,
-       0.003,
+       0.039,
+       0.016,
+       0.009,
+       0.004,
+       0.004,
        0.001,
        0.001,
        0,
@@ -9751,26 +12083,26 @@
       "gf": 26,
       "ga": 20,
       "pts": 24,
-      "xp": 63.2,
+      "xp": 63.1,
       "title": 0,
-      "top4": 0.341,
+      "top4": 0.336,
       "rel": 0,
       "pos": [
        0,
-       0.009,
-       0.113,
-       0.22,
+       0.008,
+       0.116,
        0.213,
-       0.169,
-       0.118,
+       0.21,
+       0.167,
+       0.13,
        0.074,
-       0.04,
-       0.022,
-       0.011,
-       0.005,
-       0.004,
-       0.002,
-       0,
+       0.039,
+       0.021,
+       0.012,
+       0.006,
+       0.003,
+       0.001,
+       0.001,
        0.001,
        0,
        0,
@@ -9787,28 +12119,28 @@
       "gf": 28,
       "ga": 23,
       "pts": 26,
-      "xp": 60.6,
+      "xp": 60.5,
       "title": 0,
-      "top4": 0.204,
+      "top4": 0.196,
       "rel": 0,
       "pos": [
        0,
-       0.003,
-       0.058,
-       0.143,
-       0.173,
-       0.191,
-       0.164,
-       0.108,
-       0.064,
-       0.037,
-       0.025,
-       0.017,
+       0.005,
+       0.057,
+       0.135,
+       0.175,
+       0.192,
+       0.156,
+       0.115,
+       0.071,
+       0.04,
+       0.027,
+       0.013,
        0.008,
        0.005,
        0.002,
        0.001,
-       0,
+       0.001,
        0,
        0,
        0
@@ -9823,26 +12155,26 @@
       "gf": 26,
       "ga": 17,
       "pts": 24,
-      "xp": 60.1,
+      "xp": 60.2,
       "title": 0,
-      "top4": 0.187,
-      "rel": 0,
+      "top4": 0.202,
+      "rel": 0.001,
       "pos": [
        0,
        0.004,
        0.055,
-       0.129,
-       0.172,
-       0.194,
-       0.169,
-       0.109,
-       0.072,
-       0.039,
-       0.025,
-       0.016,
-       0.008,
-       0.004,
-       0.002,
+       0.144,
+       0.175,
+       0.187,
+       0.158,
+       0.112,
+       0.068,
+       0.043,
+       0.023,
+       0.014,
+       0.009,
+       0.005,
+       0.003,
        0.001,
        0,
        0,
@@ -9859,29 +12191,29 @@
       "gf": 25,
       "ga": 24,
       "pts": 21,
-      "xp": 53.7,
+      "xp": 53.6,
       "title": 0,
-      "top4": 0.04,
-      "rel": 0.003,
+      "top4": 0.037,
+      "rel": 0.004,
       "pos": [
        0,
        0,
-       0.009,
-       0.031,
-       0.064,
-       0.1,
+       0.008,
+       0.029,
+       0.063,
+       0.098,
+       0.14,
+       0.162,
        0.136,
-       0.163,
-       0.137,
-       0.104,
-       0.085,
+       0.11,
+       0.077,
        0.059,
-       0.041,
-       0.031,
+       0.046,
+       0.03,
        0.02,
        0.012,
-       0.007,
-       0.002,
+       0.008,
+       0.003,
        0.001,
        0
       ]
@@ -9895,29 +12227,29 @@
       "gf": 28,
       "ga": 34,
       "pts": 25,
-      "xp": 50.5,
+      "xp": 50.4,
       "title": 0,
-      "top4": 0.012,
-      "rel": 0.01,
+      "top4": 0.01,
+      "rel": 0.012,
       "pos": [
        0,
        0,
        0.002,
-       0.01,
-       0.027,
-       0.048,
-       0.081,
-       0.117,
-       0.13,
-       0.127,
-       0.115,
-       0.094,
-       0.082,
-       0.063,
-       0.046,
-       0.032,
-       0.018,
        0.008,
+       0.023,
+       0.05,
+       0.082,
+       0.119,
+       0.132,
+       0.128,
+       0.11,
+       0.096,
+       0.079,
+       0.064,
+       0.046,
+       0.031,
+       0.019,
+       0.01,
        0.002,
        0
       ]
@@ -9931,30 +12263,30 @@
       "gf": 25,
       "ga": 36,
       "pts": 21,
-      "xp": 47.8,
+      "xp": 48,
       "title": 0,
-      "top4": 0.006,
+      "top4": 0.007,
       "rel": 0.027,
       "pos": [
        0,
        0,
        0.001,
-       0.005,
-       0.012,
-       0.026,
-       0.05,
-       0.073,
-       0.103,
-       0.117,
-       0.115,
+       0.006,
+       0.013,
+       0.03,
+       0.052,
+       0.072,
+       0.099,
+       0.116,
+       0.122,
        0.111,
-       0.102,
-       0.088,
-       0.074,
-       0.057,
-       0.04,
-       0.02,
-       0.007,
+       0.099,
+       0.085,
+       0.075,
+       0.056,
+       0.036,
+       0.022,
+       0.005,
        0
       ]
      },
@@ -9967,29 +12299,29 @@
       "gf": 20,
       "ga": 24,
       "pts": 19,
-      "xp": 46.6,
+      "xp": 46.7,
       "title": 0,
-      "top4": 0.003,
-      "rel": 0.038,
+      "top4": 0.004,
+      "rel": 0.036,
       "pos": [
        0,
        0,
-       0,
-       0.002,
-       0.007,
+       0.001,
+       0.003,
+       0.01,
        0.019,
-       0.037,
-       0.069,
-       0.094,
-       0.11,
+       0.042,
+       0.068,
+       0.091,
+       0.105,
        0.115,
-       0.11,
-       0.106,
-       0.095,
-       0.082,
-       0.069,
-       0.048,
-       0.027,
+       0.115,
+       0.105,
+       0.096,
+       0.08,
+       0.07,
+       0.046,
+       0.026,
        0.01,
        0.001
       ]
@@ -10003,31 +12335,31 @@
       "gf": 17,
       "ga": 17,
       "pts": 18,
-      "xp": 46.1,
+      "xp": 46,
       "title": 0,
-      "top4": 0.002,
-      "rel": 0.041,
+      "top4": 0.003,
+      "rel": 0.039,
       "pos": [
        0,
        0,
-       0,
+       0.001,
        0.002,
-       0.008,
+       0.007,
        0.017,
-       0.031,
+       0.033,
        0.061,
-       0.091,
-       0.109,
-       0.111,
-       0.116,
-       0.106,
-       0.105,
        0.083,
-       0.072,
-       0.047,
-       0.031,
-       0.01,
-       0.001
+       0.105,
+       0.119,
+       0.114,
+       0.109,
+       0.105,
+       0.087,
+       0.069,
+       0.049,
+       0.03,
+       0.009,
+       0
       ]
      },
      {
@@ -10039,31 +12371,31 @@
       "gf": 18,
       "ga": 30,
       "pts": 18,
-      "xp": 45.2,
+      "xp": 45.3,
       "title": 0,
       "top4": 0.002,
-      "rel": 0.067,
+      "rel": 0.064,
       "pos": [
        0,
        0,
        0,
        0.002,
-       0.006,
-       0.01,
+       0.004,
+       0.014,
        0.026,
-       0.05,
-       0.068,
-       0.091,
-       0.099,
-       0.11,
-       0.111,
-       0.103,
-       0.1,
-       0.089,
-       0.068,
        0.049,
-       0.017,
-       0.002
+       0.076,
+       0.093,
+       0.097,
+       0.102,
+       0.113,
+       0.11,
+       0.099,
+       0.084,
+       0.067,
+       0.045,
+       0.018,
+       0.001
       ]
      },
      {
@@ -10075,30 +12407,30 @@
       "gf": 16,
       "ga": 29,
       "pts": 19,
-      "xp": 45,
+      "xp": 44.9,
       "title": 0,
-      "top4": 0.001,
-      "rel": 0.063,
+      "top4": 0.002,
+      "rel": 0.066,
       "pos": [
        0,
        0,
        0,
        0.001,
        0.004,
-       0.013,
-       0.026,
-       0.042,
+       0.012,
+       0.024,
+       0.045,
        0.063,
-       0.086,
-       0.098,
-       0.112,
+       0.083,
+       0.095,
+       0.107,
+       0.108,
        0.113,
        0.11,
-       0.104,
        0.093,
-       0.072,
-       0.045,
-       0.017,
+       0.075,
+       0.047,
+       0.018,
        0.001
       ]
      },
@@ -10113,65 +12445,29 @@
       "pts": 17,
       "xp": 43.6,
       "title": 0,
-      "top4": 0.001,
-      "rel": 0.096,
-      "pos": [
-       0,
-       0,
-       0,
-       0.001,
-       0.002,
-       0.008,
-       0.016,
-       0.039,
-       0.054,
-       0.071,
-       0.082,
-       0.098,
-       0.109,
-       0.116,
-       0.113,
-       0.109,
-       0.086,
-       0.068,
-       0.025,
-       0.003
-      ]
-     },
-     {
-      "t": "Elche",
-      "p": 16,
-      "w": 2,
-      "d": 6,
-      "l": 8,
-      "gf": 17,
-      "ga": 26,
-      "pts": 12,
-      "xp": 38.4,
-      "title": 0,
       "top4": 0,
-      "rel": 0.284,
+      "rel": 0.094,
       "pos": [
        0,
        0,
        0,
        0,
-       0,
-       0.001,
        0.004,
-       0.01,
-       0.019,
-       0.026,
-       0.036,
-       0.052,
-       0.065,
-       0.092,
-       0.116,
-       0.132,
-       0.164,
-       0.159,
-       0.106,
-       0.019
+       0.008,
+       0.017,
+       0.033,
+       0.056,
+       0.07,
+       0.087,
+       0.107,
+       0.11,
+       0.112,
+       0.111,
+       0.105,
+       0.085,
+       0.063,
+       0.028,
+       0.003
       ]
      },
      {
@@ -10186,7 +12482,7 @@
       "xp": 38.3,
       "title": 0,
       "top4": 0,
-      "rel": 0.276,
+      "rel": 0.273,
       "pos": [
        0,
        0,
@@ -10198,16 +12494,52 @@
        0.008,
        0.015,
        0.023,
-       0.038,
-       0.051,
-       0.073,
-       0.089,
-       0.12,
+       0.036,
+       0.054,
+       0.071,
+       0.091,
+       0.116,
+       0.142,
+       0.166,
+       0.162,
+       0.097,
+       0.014
+      ]
+     },
+     {
+      "t": "Elche",
+      "p": 16,
+      "w": 2,
+      "d": 6,
+      "l": 8,
+      "gf": 17,
+      "ga": 26,
+      "pts": 12,
+      "xp": 38.2,
+      "title": 0,
+      "top4": 0,
+      "rel": 0.288,
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0.001,
+       0.001,
+       0.003,
+       0.007,
+       0.017,
+       0.024,
+       0.037,
+       0.052,
+       0.067,
+       0.09,
+       0.111,
        0.139,
        0.164,
-       0.164,
-       0.098,
-       0.014
+       0.16,
+       0.108,
+       0.02
       ]
      },
      {
@@ -10222,28 +12554,28 @@
       "xp": 37,
       "title": 0,
       "top4": 0,
-      "rel": 0.366,
+      "rel": 0.373,
       "pos": [
        0,
        0,
        0,
        0,
        0,
-       0.001,
-       0.001,
-       0.006,
-       0.01,
+       0,
+       0.002,
+       0.005,
+       0.012,
        0.019,
-       0.031,
-       0.037,
-       0.057,
-       0.074,
+       0.028,
+       0.039,
+       0.056,
+       0.072,
        0.098,
        0.128,
-       0.172,
-       0.194,
-       0.146,
-       0.026
+       0.168,
+       0.199,
+       0.148,
+       0.027
       ]
      },
      {
@@ -10258,7 +12590,7 @@
       "xp": 31.5,
       "title": 0,
       "top4": 0,
-      "rel": 0.747,
+      "rel": 0.74,
       "pos": [
        0,
        0,
@@ -10267,19 +12599,19 @@
        0,
        0,
        0,
-       0,
+       0.001,
        0.001,
        0.002,
        0.005,
        0.007,
-       0.014,
+       0.013,
        0.022,
        0.038,
-       0.06,
-       0.105,
-       0.198,
-       0.443,
-       0.106
+       0.065,
+       0.106,
+       0.199,
+       0.424,
+       0.118
       ]
      },
      {
@@ -10291,10 +12623,10 @@
       "gf": 13,
       "ga": 40,
       "pts": 5,
-      "xp": 21.8,
+      "xp": 21.9,
       "title": 0,
       "top4": 0,
-      "rel": 0.982,
+      "rel": 0.984,
       "pos": [
        0,
        0,
@@ -10309,13 +12641,13 @@
        0,
        0,
        0,
-       0.001,
+       0,
        0.002,
-       0.005,
+       0.003,
        0.01,
        0.036,
-       0.12,
-       0.827
+       0.132,
+       0.816
       ]
      }
     ]
@@ -15758,7 +18090,7 @@
      "v": "Veltins-Arena",
      "w": "dry",
      "wx": {
-      "temp": 6,
+      "temp": 7,
       "precip": 0,
       "snow": 0,
       "wind": 4
@@ -16321,7 +18653,7 @@
     }
    ],
    "sim": {
-    "at": "2026-12-16T10:09:58.847Z",
+    "at": "2026-12-16T12:09:28.028Z",
     "n": 10000,
     "left": 189,
     "rows": [
@@ -16334,19 +18666,19 @@
       "gf": 32,
       "ga": 19,
       "pts": 28,
-      "xp": 69.9,
-      "title": 0.434,
-      "top4": 0.938,
+      "xp": 70,
+      "title": 0.438,
+      "top4": 0.941,
       "rel": 0,
       "pos": [
-       0.434,
-       0.257,
-       0.155,
-       0.092,
-       0.037,
-       0.013,
+       0.438,
+       0.248,
+       0.162,
+       0.093,
+       0.036,
+       0.014,
        0.006,
-       0.003,
+       0.002,
        0.001,
        0.001,
        0,
@@ -16369,20 +18701,20 @@
       "ga": 11,
       "pts": 30,
       "xp": 66.2,
-      "title": 0.197,
-      "top4": 0.829,
+      "title": 0.195,
+      "top4": 0.84,
       "rel": 0,
       "pos": [
-       0.197,
-       0.235,
-       0.219,
-       0.179,
-       0.093,
-       0.042,
-       0.019,
-       0.01,
-       0.005,
-       0.002,
+       0.195,
+       0.233,
+       0.229,
+       0.183,
+       0.086,
+       0.039,
+       0.02,
+       0.008,
+       0.004,
+       0.001,
        0.001,
        0,
        0,
@@ -16403,22 +18735,22 @@
       "ga": 13,
       "pts": 26,
       "xp": 65.9,
-      "title": 0.205,
-      "top4": 0.847,
+      "title": 0.203,
+      "top4": 0.848,
       "rel": 0,
       "pos": [
-       0.205,
-       0.242,
+       0.203,
+       0.249,
        0.231,
-       0.169,
-       0.082,
-       0.038,
-       0.015,
-       0.009,
+       0.165,
+       0.078,
+       0.04,
+       0.018,
+       0.008,
        0.005,
        0.002,
        0.001,
-       0.001,
+       0,
        0,
        0,
        0,
@@ -16436,24 +18768,24 @@
       "gf": 28,
       "ga": 14,
       "pts": 27,
-      "xp": 64.4,
-      "title": 0.141,
-      "top4": 0.776,
+      "xp": 64.5,
+      "title": 0.142,
+      "top4": 0.767,
       "rel": 0,
       "pos": [
-       0.141,
-       0.199,
-       0.228,
-       0.208,
-       0.108,
+       0.142,
+       0.202,
+       0.218,
+       0.205,
+       0.115,
        0.056,
-       0.028,
-       0.015,
+       0.032,
+       0.016,
        0.008,
        0.004,
        0.002,
        0.002,
-       0.001,
+       0,
        0,
        0,
        0,
@@ -16470,27 +18802,27 @@
       "gf": 36,
       "ga": 23,
       "pts": 22,
-      "xp": 55.2,
+      "xp": 55.3,
       "title": 0.013,
-      "top4": 0.241,
-      "rel": 0,
+      "top4": 0.24,
+      "rel": 0.001,
       "pos": [
        0.013,
-       0.037,
-       0.07,
-       0.12,
-       0.186,
-       0.165,
-       0.134,
-       0.088,
+       0.035,
        0.069,
-       0.046,
-       0.03,
-       0.02,
-       0.012,
-       0.007,
-       0.003,
-       0,
+       0.125,
+       0.197,
+       0.164,
+       0.124,
+       0.094,
+       0.065,
+       0.045,
+       0.034,
+       0.019,
+       0.01,
+       0.006,
+       0.002,
+       0.001,
        0,
        0
       ]
@@ -16506,24 +18838,24 @@
       "pts": 18,
       "xp": 52.8,
       "title": 0.005,
-      "top4": 0.146,
-      "rel": 0.002,
+      "top4": 0.148,
+      "rel": 0.003,
       "pos": [
        0.005,
-       0.015,
-       0.043,
-       0.084,
-       0.153,
-       0.156,
-       0.136,
-       0.114,
-       0.092,
-       0.072,
-       0.048,
-       0.037,
+       0.016,
+       0.04,
+       0.086,
+       0.147,
+       0.161,
+       0.141,
+       0.116,
+       0.09,
+       0.068,
+       0.05,
+       0.036,
        0.024,
-       0.013,
-       0.006,
+       0.012,
+       0.007,
        0.002,
        0,
        0
@@ -16538,27 +18870,27 @@
       "gf": 26,
       "ga": 27,
       "pts": 19,
-      "xp": 50.4,
+      "xp": 50.3,
       "title": 0.002,
-      "top4": 0.067,
+      "top4": 0.063,
       "rel": 0.005,
       "pos": [
        0.002,
-       0.005,
-       0.018,
-       0.043,
-       0.097,
-       0.13,
-       0.137,
-       0.127,
-       0.112,
-       0.099,
+       0.006,
+       0.015,
+       0.041,
+       0.096,
+       0.125,
+       0.132,
+       0.131,
+       0.117,
+       0.105,
        0.083,
-       0.064,
-       0.044,
-       0.024,
-       0.013,
-       0.004,
+       0.065,
+       0.046,
+       0.022,
+       0.012,
+       0.005,
        0,
        0
       ]
@@ -16573,26 +18905,26 @@
       "ga": 25,
       "pts": 20,
       "xp": 49.6,
-      "title": 0.002,
-      "top4": 0.055,
-      "rel": 0.005,
+      "title": 0.001,
+      "top4": 0.058,
+      "rel": 0.006,
       "pos": [
-       0.002,
-       0.004,
-       0.014,
+       0.001,
+       0.006,
+       0.015,
        0.036,
-       0.078,
-       0.105,
+       0.074,
+       0.107,
+       0.128,
        0.124,
-       0.13,
-       0.119,
-       0.115,
-       0.096,
-       0.072,
-       0.056,
+       0.125,
+       0.11,
+       0.095,
+       0.076,
+       0.053,
        0.031,
-       0.013,
-       0.004,
+       0.014,
+       0.005,
        0.001,
        0
       ]
@@ -16608,25 +18940,25 @@
       "pts": 19,
       "xp": 47.5,
       "title": 0,
-      "top4": 0.033,
-      "rel": 0.012,
+      "top4": 0.031,
+      "rel": 0.013,
       "pos": [
        0,
        0.002,
-       0.009,
-       0.023,
-       0.046,
-       0.08,
-       0.097,
-       0.116,
-       0.127,
-       0.123,
+       0.008,
+       0.021,
+       0.054,
+       0.079,
+       0.102,
+       0.112,
+       0.119,
+       0.119,
        0.114,
-       0.104,
-       0.077,
-       0.048,
-       0.024,
-       0.01,
+       0.097,
+       0.082,
+       0.049,
+       0.028,
+       0.011,
        0.002,
        0
       ]
@@ -16640,28 +18972,28 @@
       "gf": 20,
       "ga": 18,
       "pts": 16,
-      "xp": 45.9,
+      "xp": 45.8,
       "title": 0,
       "top4": 0.018,
-      "rel": 0.016,
+      "rel": 0.017,
       "pos": [
        0,
        0.001,
        0.003,
-       0.014,
-       0.034,
-       0.057,
+       0.013,
+       0.031,
+       0.061,
        0.083,
-       0.107,
-       0.119,
-       0.126,
-       0.126,
+       0.106,
        0.111,
-       0.098,
-       0.068,
-       0.037,
+       0.125,
+       0.128,
+       0.118,
+       0.092,
+       0.071,
+       0.039,
        0.014,
-       0.002,
+       0.003,
        0
       ]
      },
@@ -16676,26 +19008,26 @@
       "pts": 16,
       "xp": 45.3,
       "title": 0,
-      "top4": 0.013,
-      "rel": 0.025,
+      "top4": 0.015,
+      "rel": 0.024,
       "pos": [
        0,
        0.001,
        0.003,
-       0.009,
+       0.012,
        0.03,
-       0.055,
-       0.075,
-       0.09,
-       0.106,
+       0.052,
+       0.07,
+       0.094,
+       0.107,
        0.115,
-       0.126,
+       0.123,
        0.124,
-       0.112,
-       0.082,
+       0.115,
+       0.087,
        0.046,
        0.019,
-       0.005,
+       0.004,
        0.001
       ]
      },
@@ -16708,29 +19040,29 @@
       "gf": 21,
       "ga": 23,
       "pts": 17,
-      "xp": 45.3,
-      "title": 0.001,
-      "top4": 0.023,
-      "rel": 0.024,
+      "xp": 45.2,
+      "title": 0,
+      "top4": 0.019,
+      "rel": 0.028,
       "pos": [
-       0.001,
+       0,
        0.001,
        0.005,
-       0.016,
-       0.034,
+       0.013,
+       0.033,
        0.051,
-       0.072,
+       0.069,
        0.087,
-       0.098,
-       0.111,
+       0.104,
+       0.116,
        0.12,
-       0.127,
-       0.113,
-       0.09,
-       0.051,
-       0.019,
-       0.004,
-       0
+       0.125,
+       0.119,
+       0.08,
+       0.05,
+       0.022,
+       0.005,
+       0.001
       ]
      },
      {
@@ -16744,26 +19076,26 @@
       "pts": 16,
       "xp": 43.8,
       "title": 0,
-      "top4": 0.012,
-      "rel": 0.043,
+      "top4": 0.01,
+      "rel": 0.046,
       "pos": [
        0,
-       0.001,
-       0.002,
-       0.008,
+       0,
+       0.003,
+       0.007,
        0.021,
-       0.042,
+       0.043,
        0.057,
-       0.073,
-       0.088,
-       0.1,
-       0.123,
-       0.131,
-       0.135,
+       0.072,
+       0.089,
        0.107,
-       0.07,
-       0.034,
-       0.008,
+       0.119,
+       0.13,
+       0.127,
+       0.107,
+       0.073,
+       0.036,
+       0.009,
        0.001
       ]
      },
@@ -16779,24 +19111,24 @@
       "xp": 37.6,
       "title": 0,
       "top4": 0.001,
-      "rel": 0.21,
+      "rel": 0.204,
       "pos": [
        0,
        0,
        0,
        0.001,
        0.001,
-       0.006,
-       0.01,
-       0.017,
-       0.024,
+       0.003,
+       0.011,
+       0.016,
+       0.029,
        0.04,
-       0.058,
+       0.059,
        0.089,
-       0.135,
-       0.197,
-       0.211,
-       0.15,
+       0.133,
+       0.195,
+       0.217,
+       0.144,
        0.052,
        0.008
       ]
@@ -16810,29 +19142,29 @@
       "gf": 17,
       "ga": 21,
       "pts": 13,
-      "xp": 36.3,
+      "xp": 36.4,
       "title": 0,
       "top4": 0.001,
-      "rel": 0.237,
+      "rel": 0.239,
       "pos": [
        0,
        0,
        0,
-       0.001,
+       0,
        0.002,
-       0.003,
-       0.007,
-       0.012,
+       0.004,
+       0.006,
+       0.013,
        0.024,
-       0.034,
-       0.055,
-       0.081,
-       0.127,
+       0.036,
+       0.054,
+       0.085,
+       0.124,
        0.191,
-       0.228,
+       0.221,
        0.161,
-       0.063,
-       0.014
+       0.065,
+       0.013
       ]
      },
      {
@@ -16847,7 +19179,7 @@
       "xp": 31.4,
       "title": 0,
       "top4": 0,
-      "rel": 0.595,
+      "rel": 0.593,
       "pos": [
        0,
        0,
@@ -16857,16 +19189,16 @@
        0,
        0.001,
        0.002,
-       0.004,
-       0.01,
+       0.003,
+       0.007,
        0.014,
        0.028,
-       0.05,
-       0.101,
-       0.194,
-       0.322,
-       0.21,
-       0.063
+       0.058,
+       0.106,
+       0.188,
+       0.316,
+       0.209,
+       0.068
       ]
      },
      {
@@ -16878,10 +19210,10 @@
       "gf": 18,
       "ga": 34,
       "pts": 6,
-      "xp": 25.9,
+      "xp": 26,
       "title": 0,
       "top4": 0,
-      "rel": 0.865,
+      "rel": 0.859,
       "pos": [
        0,
        0,
@@ -16895,12 +19227,12 @@
        0.001,
        0.003,
        0.006,
-       0.014,
+       0.015,
        0.034,
-       0.078,
-       0.186,
-       0.4,
-       0.279
+       0.08,
+       0.184,
+       0.395,
+       0.281
       ]
      },
      {
@@ -16912,7 +19244,7 @@
       "gf": 11,
       "ga": 32,
       "pts": 7,
-      "xp": 22,
+      "xp": 21.9,
       "title": 0,
       "top4": 0,
       "rel": 0.961,
@@ -16926,15 +19258,15 @@
        0,
        0,
        0,
-       0,
-       0,
+       0.001,
+       0.001,
+       0.001,
        0.002,
-       0.002,
-       0.008,
-       0.027,
-       0.075,
-       0.253,
-       0.633
+       0.01,
+       0.025,
+       0.079,
+       0.255,
+       0.627
       ]
      }
     ]
@@ -20995,7 +23327,7 @@
     }
    ],
    "sim": {
-    "at": "2026-12-16T10:09:59.417Z",
+    "at": "2026-12-16T12:09:28.450Z",
     "n": 10000,
     "left": 180,
     "rows": [
@@ -21009,13 +23341,13 @@
       "ga": 12,
       "pts": 35,
       "xp": 78.9,
-      "title": 0.97,
+      "title": 0.971,
       "top4": 1,
       "rel": 0,
       "pos": [
-       0.97,
-       0.024,
-       0.004,
+       0.971,
+       0.025,
+       0.003,
        0.001,
        0,
        0,
@@ -21044,23 +23376,23 @@
       "pts": 27,
       "xp": 60,
       "title": 0.018,
-      "top4": 0.73,
+      "top4": 0.731,
       "rel": 0,
       "pos": [
        0.018,
-       0.397,
-       0.192,
-       0.123,
-       0.085,
-       0.057,
+       0.393,
+       0.201,
+       0.118,
+       0.084,
+       0.06,
        0.045,
-       0.031,
-       0.019,
-       0.014,
-       0.01,
-       0.006,
-       0.002,
-       0,
+       0.029,
+       0.018,
+       0.015,
+       0.008,
+       0.005,
+       0.003,
+       0.001,
        0,
        0,
        0,
@@ -21076,27 +23408,27 @@
       "gf": 21,
       "ga": 13,
       "pts": 24,
-      "xp": 55.7,
-      "title": 0.004,
-      "top4": 0.485,
-      "rel": 0,
+      "xp": 55.6,
+      "title": 0.003,
+      "top4": 0.477,
+      "rel": 0.001,
       "pos": [
-       0.004,
-       0.16,
-       0.17,
-       0.151,
-       0.119,
-       0.105,
-       0.078,
-       0.069,
-       0.049,
-       0.038,
-       0.025,
+       0.003,
+       0.156,
+       0.172,
+       0.146,
+       0.129,
+       0.099,
+       0.083,
+       0.068,
+       0.051,
+       0.036,
+       0.026,
        0.018,
-       0.008,
-       0.004,
+       0.01,
+       0.003,
        0.002,
-       0,
+       0.001,
        0,
        0
       ]
@@ -21111,25 +23443,25 @@
       "ga": 30,
       "pts": 23,
       "xp": 54.6,
-      "title": 0.002,
+      "title": 0.004,
       "top4": 0.408,
       "rel": 0.002,
       "pos": [
-       0.002,
-       0.124,
-       0.147,
-       0.136,
-       0.12,
-       0.101,
-       0.092,
-       0.078,
-       0.063,
-       0.048,
-       0.036,
-       0.025,
-       0.015,
-       0.008,
        0.004,
+       0.123,
+       0.148,
+       0.134,
+       0.119,
+       0.097,
+       0.095,
+       0.075,
+       0.059,
+       0.049,
+       0.039,
+       0.028,
+       0.015,
+       0.009,
+       0.005,
        0.001,
        0,
        0
@@ -21144,25 +23476,25 @@
       "gf": 21,
       "ga": 18,
       "pts": 23,
-      "xp": 52.4,
+      "xp": 52.3,
       "title": 0.001,
-      "top4": 0.279,
+      "top4": 0.274,
       "rel": 0.003,
       "pos": [
        0.001,
        0.068,
-       0.098,
+       0.095,
+       0.11,
+       0.109,
        0.112,
-       0.114,
-       0.106,
        0.101,
-       0.092,
-       0.086,
-       0.073,
-       0.053,
-       0.043,
-       0.027,
-       0.016,
+       0.099,
+       0.083,
+       0.07,
+       0.055,
+       0.045,
+       0.03,
+       0.015,
        0.006,
        0.002,
        0.001,
@@ -21178,26 +23510,26 @@
       "gf": 20,
       "ga": 15,
       "pts": 23,
-      "xp": 51.6,
+      "xp": 51.7,
       "title": 0.001,
-      "top4": 0.247,
-      "rel": 0.004,
+      "top4": 0.246,
+      "rel": 0.003,
       "pos": [
        0.001,
-       0.056,
-       0.091,
-       0.098,
-       0.107,
-       0.105,
-       0.107,
-       0.098,
-       0.087,
-       0.075,
-       0.062,
-       0.05,
-       0.03,
-       0.019,
-       0.01,
+       0.057,
+       0.084,
+       0.104,
+       0.108,
+       0.109,
+       0.102,
+       0.097,
+       0.088,
+       0.076,
+       0.065,
+       0.048,
+       0.032,
+       0.018,
+       0.008,
        0.003,
        0.001,
        0
@@ -21212,28 +23544,28 @@
       "gf": 25,
       "ga": 20,
       "pts": 20,
-      "xp": 51,
-      "title": 0.002,
+      "xp": 50.9,
+      "title": 0.001,
       "top4": 0.232,
-      "rel": 0.005,
+      "rel": 0.006,
       "pos": [
-       0.002,
-       0.05,
-       0.087,
-       0.092,
-       0.103,
-       0.107,
-       0.099,
-       0.093,
-       0.09,
-       0.083,
-       0.069,
+       0.001,
+       0.053,
+       0.082,
+       0.096,
+       0.097,
+       0.102,
+       0.101,
+       0.095,
+       0.095,
+       0.081,
+       0.073,
        0.054,
        0.034,
-       0.022,
-       0.01,
+       0.019,
+       0.011,
        0.004,
-       0.001,
+       0.002,
        0
       ]
      },
@@ -21246,28 +23578,28 @@
       "gf": 23,
       "ga": 17,
       "pts": 21,
-      "xp": 50.6,
+      "xp": 50.8,
       "title": 0.001,
-      "top4": 0.218,
-      "rel": 0.006,
+      "top4": 0.227,
+      "rel": 0.005,
       "pos": [
        0.001,
-       0.053,
-       0.075,
-       0.089,
-       0.093,
-       0.1,
+       0.054,
+       0.079,
+       0.094,
+       0.097,
+       0.099,
        0.1,
        0.095,
-       0.097,
-       0.09,
-       0.073,
-       0.055,
-       0.038,
-       0.024,
-       0.012,
+       0.091,
+       0.087,
+       0.071,
+       0.058,
+       0.037,
+       0.023,
+       0.01,
        0.004,
-       0.002,
+       0.001,
        0
       ]
      },
@@ -21282,26 +23614,26 @@
       "pts": 22,
       "xp": 49.1,
       "title": 0,
-      "top4": 0.136,
-      "rel": 0.007,
+      "top4": 0.139,
+      "rel": 0.008,
       "pos": [
        0,
-       0.027,
-       0.045,
-       0.063,
-       0.074,
-       0.091,
-       0.097,
-       0.103,
-       0.103,
+       0.028,
+       0.05,
+       0.061,
+       0.073,
+       0.087,
+       0.098,
        0.104,
-       0.1,
-       0.079,
-       0.058,
+       0.107,
+       0.106,
+       0.097,
+       0.076,
+       0.057,
        0.033,
        0.016,
-       0.005,
-       0.002,
+       0.006,
+       0.003,
        0
       ]
      },
@@ -21316,27 +23648,27 @@
       "pts": 22,
       "xp": 48.8,
       "title": 0,
-      "top4": 0.116,
-      "rel": 0.007,
+      "top4": 0.121,
+      "rel": 0.01,
       "pos": [
        0,
-       0.02,
-       0.041,
-       0.054,
+       0.024,
+       0.038,
+       0.059,
        0.076,
-       0.083,
+       0.087,
        0.097,
+       0.099,
+       0.108,
        0.105,
-       0.111,
-       0.105,
-       0.105,
-       0.085,
-       0.058,
-       0.037,
-       0.016,
-       0.005,
-       0.002,
-       0
+       0.103,
+       0.086,
+       0.059,
+       0.032,
+       0.018,
+       0.007,
+       0.003,
+       0.001
       ]
      },
      {
@@ -21348,29 +23680,29 @@
       "gf": 22,
       "ga": 19,
       "pts": 20,
-      "xp": 46.1,
+      "xp": 46,
       "title": 0,
-      "top4": 0.067,
-      "rel": 0.025,
+      "top4": 0.068,
+      "rel": 0.029,
       "pos": [
        0,
-       0.009,
-       0.024,
-       0.034,
-       0.049,
-       0.059,
-       0.069,
-       0.084,
-       0.098,
-       0.109,
-       0.116,
-       0.119,
+       0.011,
+       0.023,
+       0.035,
+       0.046,
+       0.061,
+       0.067,
+       0.086,
        0.099,
-       0.065,
-       0.04,
-       0.017,
-       0.007,
-       0.001
+       0.11,
+       0.116,
+       0.114,
+       0.095,
+       0.072,
+       0.038,
+       0.019,
+       0.008,
+       0.002
       ]
      },
      {
@@ -21384,26 +23716,26 @@
       "pts": 18,
       "xp": 45.8,
       "title": 0,
-      "top4": 0.066,
-      "rel": 0.032,
+      "top4": 0.062,
+      "rel": 0.028,
       "pos": [
        0,
-       0.01,
-       0.02,
-       0.036,
-       0.042,
-       0.057,
+       0.009,
+       0.021,
+       0.032,
+       0.044,
+       0.059,
        0.068,
-       0.082,
-       0.094,
-       0.107,
-       0.116,
-       0.12,
-       0.107,
+       0.084,
+       0.098,
+       0.108,
+       0.118,
+       0.123,
+       0.099,
        0.069,
        0.042,
-       0.021,
-       0.008,
+       0.019,
+       0.007,
        0.002
       ]
      },
@@ -21418,26 +23750,26 @@
       "pts": 15,
       "xp": 39.8,
       "title": 0,
-      "top4": 0.009,
-      "rel": 0.171,
+      "top4": 0.008,
+      "rel": 0.164,
       "pos": [
        0,
        0.001,
        0.003,
-       0.006,
-       0.01,
-       0.013,
-       0.022,
-       0.029,
-       0.041,
-       0.064,
-       0.08,
-       0.113,
-       0.151,
+       0.005,
+       0.009,
+       0.015,
+       0.019,
+       0.031,
+       0.044,
+       0.058,
+       0.087,
+       0.112,
+       0.156,
        0.161,
        0.138,
-       0.097,
-       0.052,
+       0.09,
+       0.053,
        0.022
       ]
      },
@@ -21450,29 +23782,29 @@
       "gf": 21,
       "ga": 27,
       "pts": 13,
-      "xp": 38.1,
+      "xp": 38,
       "title": 0,
       "top4": 0.005,
-      "rel": 0.232,
+      "rel": 0.24,
       "pos": [
        0,
-       0.001,
-       0.001,
+       0,
+       0.002,
        0.003,
        0.006,
-       0.01,
-       0.014,
-       0.023,
-       0.032,
-       0.043,
-       0.068,
-       0.097,
-       0.133,
+       0.008,
+       0.013,
+       0.021,
+       0.031,
+       0.048,
+       0.063,
+       0.094,
+       0.138,
        0.17,
-       0.169,
-       0.122,
-       0.077,
-       0.033
+       0.162,
+       0.125,
+       0.082,
+       0.034
       ]
      },
      {
@@ -21484,29 +23816,29 @@
       "gf": 13,
       "ga": 24,
       "pts": 14,
-      "xp": 37,
+      "xp": 36.9,
       "title": 0,
       "top4": 0.002,
-      "rel": 0.309,
+      "rel": 0.314,
       "pos": [
        0,
        0,
-       0,
+       0.001,
        0.002,
-       0.003,
+       0.004,
        0.005,
-       0.007,
-       0.013,
-       0.023,
-       0.032,
-       0.054,
-       0.077,
-       0.117,
-       0.168,
-       0.191,
-       0.16,
+       0.008,
+       0.014,
+       0.02,
+       0.034,
+       0.048,
+       0.078,
+       0.121,
+       0.164,
+       0.189,
+       0.157,
        0.102,
-       0.047
+       0.054
       ]
      },
      {
@@ -21521,26 +23853,26 @@
       "xp": 32.7,
       "title": 0,
       "top4": 0.001,
-      "rel": 0.609,
+      "rel": 0.603,
       "pos": [
        0,
        0,
        0,
-       0,
+       0.001,
        0,
        0.001,
-       0.003,
+       0.002,
        0.004,
        0.006,
        0.01,
        0.017,
        0.033,
-       0.061,
-       0.1,
-       0.156,
+       0.058,
+       0.104,
+       0.162,
        0.228,
-       0.229,
-       0.152
+       0.222,
+       0.153
       ]
      },
      {
@@ -21564,17 +23896,17 @@
        0,
        0,
        0.001,
-       0.002,
+       0.001,
        0.003,
-       0.005,
-       0.012,
+       0.006,
+       0.011,
        0.021,
-       0.044,
-       0.07,
-       0.119,
-       0.194,
-       0.262,
-       0.269
+       0.038,
+       0.072,
+       0.122,
+       0.192,
+       0.267,
+       0.266
       ]
      },
      {
@@ -21586,10 +23918,10 @@
       "gf": 13,
       "ga": 30,
       "pts": 11,
-      "xp": 27.7,
+      "xp": 27.8,
       "title": 0,
       "top4": 0,
-      "rel": 0.866,
+      "rel": 0.86,
       "pos": [
        0,
        0,
@@ -21599,16 +23931,16 @@
        0,
        0,
        0,
-       0,
        0.001,
-       0.004,
-       0.007,
-       0.018,
-       0.034,
-       0.069,
-       0.139,
-       0.254,
-       0.473
+       0.002,
+       0.003,
+       0.008,
+       0.019,
+       0.036,
+       0.072,
+       0.144,
+       0.25,
+       0.466
       ]
      }
     ]
@@ -26134,7 +28466,7 @@
     }
    ],
    "sim": {
-    "at": "2026-12-16T10:10:00.071Z",
+    "at": "2026-12-16T12:09:28.928Z",
     "n": 10000,
     "left": 230,
     "rows": [
@@ -26148,18 +28480,18 @@
       "ga": 13,
       "pts": 39,
       "xp": 80.4,
-      "title": 0.384,
-      "top4": 0.894,
+      "title": 0.379,
+      "top4": 0.887,
       "rel": 0,
       "pos": [
-       0.384,
-       0.23,
-       0.166,
-       0.114,
-       0.064,
-       0.029,
-       0.009,
-       0.004,
+       0.379,
+       0.233,
+       0.16,
+       0.115,
+       0.068,
+       0.03,
+       0.011,
+       0.003,
        0.001,
        0,
        0,
@@ -26183,19 +28515,19 @@
       "gf": 43,
       "ga": 24,
       "pts": 34,
-      "xp": 76.8,
-      "title": 0.212,
-      "top4": 0.791,
+      "xp": 76.9,
+      "title": 0.22,
+      "top4": 0.783,
       "rel": 0,
       "pos": [
-       0.212,
-       0.21,
-       0.206,
-       0.164,
-       0.114,
-       0.056,
-       0.026,
-       0.009,
+       0.22,
+       0.208,
+       0.189,
+       0.166,
+       0.13,
+       0.053,
+       0.022,
+       0.008,
        0.003,
        0.001,
        0,
@@ -26220,21 +28552,21 @@
       "ga": 14,
       "pts": 33,
       "xp": 75.7,
-      "title": 0.17,
-      "top4": 0.751,
+      "title": 0.177,
+      "top4": 0.75,
       "rel": 0,
       "pos": [
-       0.17,
-       0.211,
-       0.191,
-       0.179,
-       0.136,
-       0.065,
-       0.03,
-       0.011,
-       0.005,
+       0.177,
+       0.206,
+       0.201,
+       0.167,
+       0.132,
+       0.073,
+       0.029,
+       0.012,
+       0.002,
        0.001,
-       0.001,
+       0,
        0,
        0,
        0,
@@ -26255,20 +28587,20 @@
       "gf": 25,
       "ga": 13,
       "pts": 32,
-      "xp": 74.5,
-      "title": 0.117,
-      "top4": 0.669,
+      "xp": 74.4,
+      "title": 0.107,
+      "top4": 0.667,
       "rel": 0,
       "pos": [
-       0.117,
-       0.167,
-       0.184,
-       0.2,
+       0.107,
+       0.165,
+       0.19,
+       0.205,
        0.176,
-       0.092,
+       0.089,
        0.039,
-       0.016,
-       0.006,
+       0.019,
+       0.007,
        0.002,
        0.001,
        0,
@@ -26291,22 +28623,22 @@
       "gf": 31,
       "ga": 15,
       "pts": 34,
-      "xp": 74,
+      "xp": 74.1,
       "title": 0.107,
-      "top4": 0.634,
+      "top4": 0.649,
       "rel": 0,
       "pos": [
        0.107,
-       0.152,
-       0.183,
-       0.193,
-       0.193,
-       0.101,
-       0.043,
-       0.019,
-       0.007,
-       0.003,
-       0.001,
+       0.157,
+       0.189,
+       0.196,
+       0.185,
+       0.097,
+       0.041,
+       0.017,
+       0.008,
+       0.002,
+       0,
        0,
        0,
        0,
@@ -26328,25 +28660,25 @@
       "ga": 26,
       "pts": 27,
       "xp": 64.1,
-      "title": 0.008,
-      "top4": 0.155,
+      "title": 0.009,
+      "top4": 0.153,
       "rel": 0,
       "pos": [
-       0.008,
-       0.021,
-       0.045,
+       0.009,
+       0.023,
+       0.043,
+       0.078,
+       0.139,
+       0.232,
+       0.185,
+       0.131,
        0.08,
-       0.143,
-       0.231,
-       0.183,
-       0.125,
-       0.082,
-       0.048,
-       0.022,
-       0.007,
+       0.045,
+       0.02,
+       0.009,
        0.003,
        0.001,
-       0.001,
+       0,
        0,
        0,
        0,
@@ -26364,24 +28696,24 @@
       "ga": 17,
       "pts": 24,
       "xp": 60.2,
-      "title": 0.002,
-      "top4": 0.055,
+      "title": 0.001,
+      "top4": 0.057,
       "rel": 0,
       "pos": [
-       0.002,
+       0.001,
        0.005,
-       0.015,
-       0.033,
+       0.016,
+       0.035,
        0.076,
        0.157,
-       0.21,
-       0.196,
-       0.145,
-       0.086,
+       0.216,
+       0.188,
+       0.138,
+       0.09,
        0.044,
-       0.018,
-       0.008,
-       0.004,
+       0.019,
+       0.009,
+       0.003,
        0.001,
        0.001,
        0,
@@ -26399,27 +28731,27 @@
       "gf": 28,
       "ga": 27,
       "pts": 22,
-      "xp": 56.5,
+      "xp": 56.3,
       "title": 0,
-      "top4": 0.02,
-      "rel": 0.002,
+      "top4": 0.022,
+      "rel": 0.001,
       "pos": [
        0,
        0.002,
-       0.004,
+       0.005,
        0.015,
-       0.037,
-       0.088,
-       0.146,
-       0.17,
-       0.18,
-       0.155,
-       0.094,
-       0.052,
-       0.028,
-       0.015,
+       0.033,
+       0.092,
+       0.143,
+       0.169,
+       0.178,
+       0.152,
+       0.095,
+       0.056,
+       0.027,
+       0.016,
        0.008,
-       0.004,
+       0.005,
        0.002,
        0.001,
        0,
@@ -26435,30 +28767,30 @@
       "gf": 20,
       "ga": 16,
       "pts": 20,
-      "xp": 56.1,
+      "xp": 56,
       "title": 0,
-      "top4": 0.015,
-      "rel": 0.001,
+      "top4": 0.017,
+      "rel": 0.002,
       "pos": [
        0,
        0.001,
-       0.003,
-       0.011,
-       0.032,
-       0.085,
-       0.145,
-       0.186,
-       0.188,
-       0.154,
-       0.093,
-       0.05,
-       0.025,
-       0.012,
-       0.009,
        0.004,
+       0.012,
+       0.029,
+       0.086,
+       0.139,
+       0.185,
+       0.185,
+       0.159,
+       0.097,
+       0.049,
+       0.028,
+       0.012,
+       0.006,
+       0.004,
+       0.002,
        0.001,
        0.001,
-       0,
        0
       ]
      },
@@ -26473,25 +28805,25 @@
       "pts": 22,
       "xp": 55.7,
       "title": 0,
-      "top4": 0.015,
+      "top4": 0.012,
       "rel": 0.001,
       "pos": [
        0,
        0.001,
        0.003,
-       0.01,
-       0.026,
-       0.077,
-       0.126,
-       0.169,
-       0.191,
-       0.173,
-       0.107,
-       0.059,
-       0.029,
-       0.015,
+       0.009,
+       0.027,
+       0.076,
+       0.131,
+       0.17,
+       0.196,
+       0.177,
+       0.098,
+       0.054,
+       0.028,
+       0.017,
        0.008,
-       0.003,
+       0.004,
        0.002,
        0.001,
        0,
@@ -26509,29 +28841,29 @@
       "pts": 16,
       "xp": 47.7,
       "title": 0,
-      "top4": 0.001,
-      "rel": 0.029,
+      "top4": 0.002,
+      "rel": 0.028,
       "pos": [
        0,
        0,
        0,
        0.001,
        0.003,
-       0.014,
+       0.012,
+       0.028,
+       0.053,
+       0.094,
+       0.143,
+       0.185,
+       0.147,
+       0.109,
+       0.076,
+       0.057,
+       0.038,
        0.026,
-       0.051,
-       0.09,
-       0.142,
-       0.19,
-       0.15,
-       0.107,
-       0.079,
-       0.056,
-       0.04,
-       0.023,
        0.016,
-       0.008,
-       0.004
+       0.009,
+       0.003
       ]
      },
      {
@@ -26552,21 +28884,21 @@
        0,
        0,
        0,
-       0.001,
-       0.003,
-       0.009,
+       0,
+       0.002,
+       0.007,
        0.017,
-       0.038,
-       0.074,
-       0.125,
-       0.15,
-       0.14,
-       0.119,
-       0.097,
-       0.08,
-       0.066,
-       0.044,
-       0.026,
+       0.039,
+       0.073,
+       0.124,
+       0.152,
+       0.145,
+       0.117,
+       0.099,
+       0.081,
+       0.063,
+       0.043,
+       0.027,
        0.012
       ]
      },
@@ -26579,7 +28911,7 @@
       "gf": 15,
       "ga": 25,
       "pts": 17,
-      "xp": 41.3,
+      "xp": 41.2,
       "title": 0,
       "top4": 0,
       "rel": 0.14,
@@ -26591,18 +28923,18 @@
        0,
        0.001,
        0.003,
-       0.01,
-       0.019,
-       0.047,
-       0.081,
-       0.115,
-       0.138,
+       0.007,
+       0.021,
+       0.042,
+       0.087,
+       0.117,
        0.131,
-       0.119,
-       0.108,
-       0.089,
-       0.071,
-       0.045,
+       0.134,
+       0.117,
+       0.109,
+       0.093,
+       0.067,
+       0.049,
        0.024
       ]
      },
@@ -26615,10 +28947,10 @@
       "gf": 11,
       "ga": 21,
       "pts": 17,
-      "xp": 40.3,
+      "xp": 40.4,
       "title": 0,
       "top4": 0,
-      "rel": 0.175,
+      "rel": 0.168,
       "pos": [
        0,
        0,
@@ -26627,19 +28959,19 @@
        0,
        0,
        0.002,
-       0.006,
+       0.008,
        0.015,
-       0.035,
-       0.069,
-       0.103,
-       0.12,
-       0.125,
-       0.131,
+       0.033,
+       0.07,
+       0.104,
        0.118,
-       0.101,
-       0.082,
-       0.061,
-       0.033
+       0.134,
+       0.127,
+       0.116,
+       0.105,
+       0.084,
+       0.055,
+       0.029
       ]
      },
      {
@@ -26654,7 +28986,7 @@
       "xp": 38.8,
       "title": 0,
       "top4": 0,
-      "rel": 0.24,
+      "rel": 0.243,
       "pos": [
        0,
        0,
@@ -26662,20 +28994,20 @@
        0,
        0,
        0,
-       0.001,
+       0.002,
        0.006,
        0.012,
-       0.028,
-       0.054,
+       0.029,
+       0.056,
+       0.088,
+       0.107,
+       0.113,
+       0.123,
+       0.118,
+       0.102,
+       0.102,
        0.083,
-       0.112,
-       0.119,
-       0.117,
-       0.116,
-       0.111,
-       0.1,
-       0.084,
-       0.056
+       0.057
       ]
      },
      {
@@ -26690,7 +29022,43 @@
       "xp": 37.3,
       "title": 0,
       "top4": 0,
-      "rel": 0.327,
+      "rel": 0.329,
+      "pos": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0.001,
+       0.003,
+       0.007,
+       0.018,
+       0.037,
+       0.06,
+       0.085,
+       0.102,
+       0.111,
+       0.124,
+       0.124,
+       0.127,
+       0.112,
+       0.091
+      ]
+     },
+     {
+      "t": "Sassuolo",
+      "p": 15,
+      "w": 3,
+      "d": 3,
+      "l": 9,
+      "gf": 18,
+      "ga": 33,
+      "pts": 12,
+      "xp": 36.4,
+      "title": 0,
+      "top4": 0,
+      "rel": 0.378,
       "pos": [
        0,
        0,
@@ -26700,18 +29068,18 @@
        0,
        0.001,
        0.002,
-       0.007,
-       0.016,
-       0.041,
-       0.064,
-       0.082,
-       0.106,
-       0.11,
-       0.122,
-       0.123,
+       0.006,
+       0.014,
+       0.033,
+       0.051,
+       0.073,
+       0.09,
+       0.108,
+       0.116,
        0.127,
-       0.113,
-       0.087
+       0.134,
+       0.13,
+       0.114
       ]
      },
      {
@@ -26726,43 +29094,7 @@
       "xp": 36.3,
       "title": 0,
       "top4": 0,
-      "rel": 0.379,
-      "pos": [
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0,
-       0.002,
-       0.005,
-       0.015,
-       0.033,
-       0.053,
-       0.072,
-       0.09,
-       0.109,
-       0.116,
-       0.126,
-       0.135,
-       0.135,
-       0.11
-      ]
-     },
-     {
-      "t": "Sassuolo",
-      "p": 15,
-      "w": 3,
-      "d": 3,
-      "l": 9,
-      "gf": 18,
-      "ga": 33,
-      "pts": 12,
-      "xp": 36.3,
-      "title": 0,
-      "top4": 0,
-      "rel": 0.387,
+      "rel": 0.38,
       "pos": [
        0,
        0,
@@ -26773,17 +29105,17 @@
        0.001,
        0.002,
        0.005,
-       0.014,
-       0.028,
-       0.057,
-       0.07,
-       0.091,
-       0.101,
-       0.118,
-       0.127,
+       0.012,
+       0.034,
+       0.055,
+       0.072,
+       0.088,
+       0.102,
+       0.116,
        0.135,
+       0.136,
        0.133,
-       0.118
+       0.111
       ]
      },
      {
@@ -26795,10 +29127,10 @@
       "gf": 11,
       "ga": 26,
       "pts": 11,
-      "xp": 32.8,
+      "xp": 32.7,
       "title": 0,
       "top4": 0,
-      "rel": 0.586,
+      "rel": 0.595,
       "pos": [
        0,
        0,
@@ -26807,19 +29139,19 @@
        0,
        0,
        0,
-       0,
+       0.001,
        0.001,
        0.004,
        0.01,
        0.022,
-       0.037,
-       0.053,
-       0.072,
-       0.092,
-       0.123,
-       0.149,
-       0.196,
-       0.242
+       0.036,
+       0.051,
+       0.071,
+       0.093,
+       0.117,
+       0.148,
+       0.199,
+       0.248
       ]
      },
      {
@@ -26834,7 +29166,7 @@
       "xp": 31.7,
       "title": 0,
       "top4": 0,
-      "rel": 0.651,
+      "rel": 0.653,
       "pos": [
        0,
        0,
@@ -26843,19 +29175,19 @@
        0,
        0,
        0,
-       0.001,
+       0,
        0.001,
        0.003,
-       0.007,
+       0.009,
        0.019,
-       0.031,
-       0.04,
-       0.063,
-       0.079,
-       0.106,
-       0.138,
-       0.2,
-       0.313
+       0.029,
+       0.046,
+       0.06,
+       0.077,
+       0.104,
+       0.14,
+       0.202,
+       0.311
       ]
      }
     ]
