@@ -39,7 +39,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      # always start from the newest main, not the commit the run was queued on: a queued run that
+      # starts from an older copy would use an X login token that has already been swapped for a new one
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       - uses: actions/setup-node@v5
         with:
