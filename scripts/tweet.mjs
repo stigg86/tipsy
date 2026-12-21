@@ -315,7 +315,9 @@ let tok = null;
 for (const rt of [unseal(), process.env.X_REFRESH_TOKEN.trim()].filter(Boolean)) { tok = await refresh(rt); if (tok) break; }
 if (!tok) { console.log("X wouldn't refresh the login. Generate a new OAuth 2.0 token with a refresh token and update X_REFRESH_TOKEN."); process.exit(1); }
 if (tok.refresh_token) fs.writeFileSync(TOK, seal(tok.refresh_token));
-if (CHECK) { console.log("X login OK, new refresh token saved"); process.exit(0); }
+console.log(`X login OK. Token permissions: ${tok.scope || "(not given)"}`);
+if (!/tweet\.write/.test(tok.scope || "tweet.write")) console.log("This token can't post: it was made without the tweet.write permission. Generate a new one with tweet.write, users.read, tweet.read and offline.access.");
+if (CHECK) { const me = await fetch("https://api.x.com/2/users/me", { headers: { Authorization: "Bearer " + tok.access_token } }); console.log(`Logged in as: ${me.status} ${(await me.text()).slice(0, 200)}`); process.exit(0); }
 
 const save = () => { state.posts = state.posts.slice(-150); fs.writeFileSync(STATE, JSON.stringify(state, null, 1)); };
 async function tweet(body) {
