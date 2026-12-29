@@ -29,7 +29,8 @@ const FOOT = `\n\n18+ BeGambleAware`;
 // every link says which post it came from (GoatCounter shows these under Campaigns)
 const utm = type => `utm_source=x&utm_medium=social&utm_campaign=${type}`;
 // the date makes each day's address new, so X fetches that day's preview card instead of reusing an old one
-const link = type => `tipsy-tips.com/tips/?${utm(type)}&d=${today}`;
+const linkDay = new Date(process.env.NOW_ISO || Date.now()).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+const link = type => `tipsy-tips.com/tips/?${utm(type)}&d=${linkDay}`;
 const recordLink = type => `tipsy-tips.com/?${utm(type)}#record`;
 const SITE = link("reply");
 
