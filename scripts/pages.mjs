@@ -47,7 +47,7 @@ ${schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script
 ${body.trim()}
 </main>
 <footer>
-<nav aria-label="Footer">${nav(path)}<a href="https://x.com/tipsy__tips" rel="noopener">@tipsy__tips on X</a></nav>
+<nav aria-label="Footer">${nav(path)}<a href="https://x.com/tipsy__tips" rel="noopener">@tipsy__tips on X</a><a href="https://instagram.com/tipsy____tips" rel="noopener">@tipsy____tips on Instagram</a></nav>
 <div class="rg"><span class="age18" aria-label="18 plus only">18+</span><span>Tipsy is for adults only. These are model estimates, not certainties, and no bet is ever risk-free. Never stake what you can't afford to lose. Need help? <a href="https://www.begambleaware.org" rel="noopener">BeGambleAware.org</a> · <a href="https://www.gamcare.org.uk" rel="noopener">GamCare.org.uk</a> · National Gambling Helpline 0808 8020 133.</span></div>
 Tipsy gives free football tips. It does not take bets.
 </footer>
@@ -187,10 +187,10 @@ const ABOUT = `
 <p>Tipsy doesn't take bets, hold money or sell tips. It isn't a bookmaker and it isn't linked to one. The tips are model estimates, and no tip is a sure thing. See <a href="/how-it-works/">how it works</a> for exactly how they're calculated.</p>
 
 <h2>Updates</h2>
-<p>The site updates itself several times a day as prices, team news and results come in. The daily tips are also posted on X at <a href="https://x.com/tipsy__tips" rel="noopener">@tipsy__tips</a>. Posts there are made automatically from the same data.</p>
+<p>The site updates itself several times a day as prices, team news and results come in. The daily tips are also posted on X at <a href="https://x.com/tipsy__tips" rel="noopener">@tipsy__tips</a> and on Instagram at <a href="https://instagram.com/tipsy____tips" rel="noopener">@tipsy____tips</a>. Posts there are made automatically from the same data.</p>
 
 <h2>Contact</h2>
-<p>For questions, corrections or feedback, send a message to <a href="https://x.com/tipsy__tips" rel="noopener">@tipsy__tips on X</a>.</p>
+<p>For questions, corrections or feedback, send a message to <a href="https://x.com/tipsy__tips" rel="noopener">@tipsy__tips on X</a> or <a href="https://instagram.com/tipsy____tips" rel="noopener">@tipsy____tips on Instagram</a>.</p>
 
 <h2>Gambling responsibly</h2>
 <p>Tipsy is for adults (18+, or 21+ where that's the law). If betting stops being fun, there's free, confidential help on our <a href="/responsible-gambling/">safer gambling page</a>.</p>
@@ -373,7 +373,7 @@ tipsBody += `<p class="mute">How these are worked out: <a href="/how-it-works/">
 
 // ---------------- write ----------------
 const today = ukDay(NOW);
-const org = { "@type": "Organization", name: "Tipsy", url: SITE + "/", sameAs: ["https://x.com/tipsy__tips"] };
+const org = { "@type": "Organization", name: "Tipsy", url: SITE + "/", sameAs: ["https://x.com/tipsy__tips", "https://instagram.com/tipsy____tips"] };
 const PAGES = [
   { path: "/how-it-works/", title: "How Tipsy works – the football tips model explained", desc: "How Tipsy's football tips are calculated: expected goals, xG, form, injuries and bookmaker prices, plus value bets, corners, cards, goalscorers and how the record is kept.", body: HOW, schema: { "@context": "https://schema.org", "@type": "Article", headline: "How Tipsy works out its football tips", publisher: org, dateModified: today } },
   { path: "/about/", title: "About Tipsy – free, data-driven football tips", desc: "Tipsy is a free, independent football tips site covering the Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and the Champions League, with a public record of every result.", body: ABOUT, schema: { "@context": "https://schema.org", "@type": "AboutPage", mainEntity: org } },
