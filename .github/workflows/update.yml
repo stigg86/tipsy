@@ -86,11 +86,19 @@ jobs:
           TWEET_NOW: ${{ github.event.inputs.tweet_now == 'true' && '1' || '' }}
         run: node scripts/tweet.mjs
 
+      - name: Instagram cards (Tip of the day, top tips, receipts, Monday record) for Muse to post
+        continue-on-error: true
+        run: |
+          node scripts/igcards.mjs
+          for n in $(cat .card/ig/list.txt); do
+            google-chrome --headless=new --disable-gpu --no-sandbox --hide-scrollbars --window-size=1080,1350 --virtual-time-budget=8000 --screenshot=cards/$n.png "file://$PWD/.card/ig/$n.html" || { echo "render failed: $n"; rm -f cards/$n.txt cards/$n.png; }
+          done
+
       - name: Commit if changed
         run: |
           git config user.name "tipsy-bot"
           git config user.email "tipsy-bot@users.noreply.github.com"
-          git add data/ tips/ assets/cards/ index.html how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt 404.html
+          git add data/ tips/ assets/cards/ cards/ index.html how-it-works/ about/ responsible-gambling/ sitemap.xml robots.txt 404.html
           git diff --cached --quiet && echo "No changes" && exit 0
           git commit -m "Update tips data"
           # another run may have pushed meanwhile: replay our commit on top (our files win) and retry
