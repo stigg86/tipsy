@@ -28,7 +28,8 @@ const STATE = "data/x-posted.json";
 const FOOT = `\n\n18+ BeGambleAware`;
 // every link says which post it came from (GoatCounter shows these under Campaigns)
 const utm = type => `utm_source=x&utm_medium=social&utm_campaign=${type}`;
-const link = type => `tipsy-tips.com/tips/?${utm(type)}`;
+// the date makes each day's address new, so X fetches that day's preview card instead of reusing an old one
+const link = type => `tipsy-tips.com/tips/?${utm(type)}&d=${today}`;
 const recordLink = type => `tipsy-tips.com/?${utm(type)}#record`;
 const SITE = link("reply");
 
