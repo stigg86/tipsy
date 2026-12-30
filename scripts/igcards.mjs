@@ -76,6 +76,12 @@ function add(name, html, text) {
   jobs.push(name);
 }
 const posted = (type, day) => state.posts.find(p => p.type === type && p.day === day && !p.meta?.manual);
+// The X text lists legs in kick-off order, the saved legs may be in another order: pair them by team names, never by position.
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const pairLegs = (lines, legs) => { const left = [...legs];
+  return lines.map(l => { const t = norm(l.t); let i = left.findIndex(x => x.e && t.includes(norm(x.e.h)) && t.includes(norm(x.e.a)));
+    if (i < 0) i = left.findIndex(x => x.e && (t.includes(norm(x.e.h)) || t.includes(norm(x.e.a))));
+    return { ...l, leg: i < 0 ? null : left.splice(i, 1)[0] }; }); };
 const legLines = text => text.split("\n").filter(l => / @ \d/.test(l) && !/fold/.test(l)).map(l => { const m = noFlags(l).match(/^(.*) @ ([\d.]+)$/); return m ? { t: m[1], o: m[2] } : null; }).filter(Boolean);
 
 // ---- Tip of the day
@@ -96,7 +102,7 @@ const tp = posted("tips", TODAY);
 if (tp && !tp.meta?.os) {
   const legs = legLines(tp.text), head = noFlags(tp.text.split("\n")[0]);
   const fold = (tp.text.match(/(\d+)-fold best odds @ ([\d.]+) with ([^\n]+)/) || []);
-  const rows = legs.map((l, i) => { const e = HID.get(tp.meta.legs?.[i]?.id); return `<div class="row"><div><div class="t">${esc(l.t)}</div><div class="s">${e ? `${esc(e.lg)} · ${time(e.date)} · model estimate ${Math.round(e.tip.p * 100)}%` : ""}</div></div><div class="o">${l.o}</div></div>`; }).join("");
+  const rows = pairLegs(legs, (tp.meta.legs || []).map(l => ({ l, e: HID.get(l.id) }))).map(x => { const l = x, e = x.leg?.e; return `<div class="row"><div><div class="t">${esc(l.t)}</div><div class="s">${e ? `${esc(e.lg)} · ${time(e.date)} · model estimate ${Math.round(e.tip.p * 100)}%` : ""}</div></div><div class="o">${l.o}</div></div>`; }).join("");
   add(`${TODAY}-tips`, shell("Today's top tips", `<div class="when">${esc(dayTitle(TODAY))}</div><h1>${esc(head.replace(/\s*[⚽📈🎯✨]+$/u, ""))}</h1>
 <div class="panel">${rows}</div>
 ${fold[1] ? `<div class="acca"><div class="l">${fold[1]}-fold with ${esc(fold[3])}<b>@ ${fold[2]}</b></div><div class="r">£10 would return<b>£${(10 * +fold[2]).toFixed(2)}</b></div></div>` : ""}
@@ -113,12 +119,14 @@ for (const D of [YDAY, TODAY]) {
   const tWon = tR === true, aWon = aR && aR.every(Boolean);
   if (!tWon && !aWon) continue;                                  // nothing worth showing
   const lines = pa ? legLines(pa.text) : [];
-  const legRow = (x, i, r) => `<div class="row"><div><div class="t">${esc(lines[i]?.t || x.l.key)}</div><div class="s">${esc(x.e.h)} ${x.e.res.hg}–${x.e.res.ag} ${esc(x.e.a)}</div></div><div class="o"><span>${lines[i]?.o || ""}</span><span class="${r ? "tick" : "cross"}">${r ? "✓" : "✗"}</span></div></div>`;
+  const legRow = (x, line, r) => `<div class="row"><div><div class="t">${esc(line.t)}</div><div class="s">${esc(x.e.h)} ${x.e.res.hg}–${x.e.res.ag} ${esc(x.e.a)}</div></div><div class="o"><span>${line.o}</span><span class="${r ? "tick" : "cross"}">${r ? "✓" : "✗"}</span></div></div>`;
   const fold = pa ? (pa.text.match(/(\d+)-fold best odds @ ([\d.]+) with ([^\n]+)/) || []) : [];
   const head = aWon ? `${A.length} from ${A.length}<em>.</em>` : `Tip of the day<br><em>landed.</em>`;
   let inner = `<div class="when">${esc(dayTitle(D))} · tipped before kick-off</div><h1>${head}</h1>`;
   if (pt) inner += `<div class="panel ${tWon ? "hi" : ""}"><div class="s" style="font-size:22px;color:#8aa39a;margin-bottom:4px">⭐ Tip of the day</div><div class="row"><div><div class="t">${esc(pt.meta.what)}</div><div class="s">${esc(T.h)} ${T.res.hg}–${T.res.ag} ${esc(T.a)}</div></div><div class="o"><span>${pt.meta.b ? pt.meta.b.toFixed(2) : ""}</span><span class="${tWon ? "tick" : "cross"}">${tWon ? "✓" : "✗"}</span></div></div></div>`;
-  if (A.length) inner += `<div class="panel"><div class="s" style="font-size:22px;color:#8aa39a;margin-bottom:4px">Acca${fold[1] ? `: ${fold[1]}-fold @ ${fold[2]} with ${esc(fold[3])}` : ""}</div>${A.map((x, i) => legRow(x, i, aR[i])).join("")}</div>`;
+  const paired = pairLegs(lines, A.map((x, i) => ({ ...x, r: aR[i] })));
+  if (A.length && paired.some(x => !x.leg)) { console.log(`receipts ${D}: couldn't pair every leg with its match, skipped`); continue; }
+  if (A.length) inner += `<div class="panel"><div class="s" style="font-size:22px;color:#8aa39a;margin-bottom:4px">Acca${fold[1] ? `: ${fold[1]}-fold @ ${fold[2]} with ${esc(fold[3])}` : ""}</div>${paired.map(x => legRow(x.leg, x, x.leg.r)).join("")}</div>`;
   if (aWon && fold[2]) inner += `<div class="acca"><div class="l">${fold[1]}-fold landed<b>@ ${fold[2]}</b></div><div class="r">£10 returned<b>£${(10 * +fold[2]).toFixed(2)}</b></div></div>`;
   const parts = [tWon ? `⭐ Tip of the day landed: ${pt.meta.what} (${T.h} ${T.res.hg}–${T.res.ag} ${T.a}) @ ${pt.meta.b?.toFixed(2)}` : pt ? `⭐ Tip of the day lost: ${pt.meta.what} (${T.h} ${T.res.hg}–${T.res.ag} ${T.a})` : null,
     aWon ? `✅ Acca landed: ${A.length}-fold @ ${fold[2]}, £10 returned £${(10 * +fold[2]).toFixed(2)}` : A.length ? `❌ Acca lost (${aR.filter(Boolean).length} of ${A.length} legs won)` : null].filter(Boolean);
