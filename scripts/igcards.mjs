@@ -121,6 +121,8 @@ for (const D of [YDAY, TODAY]) {
   const lines = pa ? legLines(pa.text) : [];
   const legRow = (x, line, r) => `<div class="row"><div><div class="t">${esc(line.t)}</div><div class="s">${esc(x.e.h)} ${x.e.res.hg}–${x.e.res.ag} ${esc(x.e.a)}</div></div><div class="o"><span>${line.o}</span><span class="${r ? "tick" : "cross"}">${r ? "✓" : "✗"}</span></div></div>`;
   const fold = pa ? (pa.text.match(/(\d+)-fold best odds @ ([\d.]+) with ([^\n]+)/) || []) : [];
+  // price from the post's "N-fold @ X" line, or (single-leg days have no such line) the price saved with the post
+  const accaPrice = [fold[2] && +fold[2], pa?.meta?.price].find(v => Number.isFinite(v) && v > 1) || null;
   const head = aWon ? `${A.length} from ${A.length}<em>.</em>` : `Tip of the day<br><em>landed.</em>`;
   let inner = `<div class="when">${esc(dayTitle(D))} · tipped before kick-off</div><h1>${head}</h1>`;
   if (pt) inner += `<div class="panel ${tWon ? "hi" : ""}"><div class="s" style="font-size:22px;color:#8aa39a;margin-bottom:4px">⭐ Tip of the day</div><div class="row"><div><div class="t">${esc(pt.meta.what)}</div><div class="s">${esc(T.h)} ${T.res.hg}–${T.res.ag} ${esc(T.a)}</div></div><div class="o"><span>${pt.meta.b ? pt.meta.b.toFixed(2) : ""}</span><span class="${tWon ? "tick" : "cross"}">${tWon ? "✓" : "✗"}</span></div></div></div>`;
@@ -129,7 +131,7 @@ for (const D of [YDAY, TODAY]) {
   if (A.length) inner += `<div class="panel"><div class="s" style="font-size:22px;color:#8aa39a;margin-bottom:4px">Acca${fold[1] ? `: ${fold[1]}-fold @ ${fold[2]} with ${esc(fold[3])}` : ""}</div>${paired.map(x => legRow(x.leg, x, x.leg.r)).join("")}</div>`;
   if (aWon && fold[2]) inner += `<div class="acca"><div class="l">${fold[1]}-fold landed<b>@ ${fold[2]}</b></div><div class="r">£10 returned<b>£${(10 * +fold[2]).toFixed(2)}</b></div></div>`;
   const parts = [tWon ? `⭐ Tip of the day landed: ${pt.meta.what} (${T.h} ${T.res.hg}–${T.res.ag} ${T.a}) @ ${pt.meta.b?.toFixed(2)}` : pt ? `⭐ Tip of the day lost: ${pt.meta.what} (${T.h} ${T.res.hg}–${T.res.ag} ${T.a})` : null,
-    aWon ? `✅ Acca landed: ${A.length}-fold @ ${fold[2]}, £10 returned £${(10 * +fold[2]).toFixed(2)}` : A.length ? `❌ Acca lost (${aR.filter(Boolean).length} of ${A.length} legs won)` : null].filter(Boolean);
+    aWon ? `✅ Acca landed: ${A.length}-fold${accaPrice ? ` @ ${accaPrice.toFixed(2)}, £10 returned £${(10 * accaPrice).toFixed(2)}` : ""}` : A.length ? `❌ Acca lost (${aR.filter(Boolean).length} of ${A.length} legs won)` : null].filter(Boolean);
   add(`${D}-receipts`, shell("✅ Receipts", inner, true, A.length >= 4 ? "compact" : ""), caption(`Receipts for ${dayTitle(D)} 🧾\n\n${parts.join("\n")}\n\nEvery tip was posted before kick-off, and losses stay on the record too.`));
 }
 
